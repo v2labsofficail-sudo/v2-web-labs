@@ -199,9 +199,9 @@ export const structuredData = {
     sameAs: siteConfig.socialLinks,
     logo: {
       "@type": "ImageObject",
-      "url": absoluteUrl("/logo-cover-v2labs.jpeg"),
-      "width": "512",
-      "height": "512"
+      url: absoluteUrl("/logo-cover-v2labs.jpeg"),
+      width: 512,
+      height: 512,
     },
     image: absoluteUrl("/logo-cover-v2labs.jpeg"),
     description: siteConfig.defaultDescription,
@@ -253,7 +253,7 @@ export const structuredData = {
     },
   },
   professionalService: {
-    "@type": "ProfessionalService",
+    "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": `${siteConfig.url}/#professional-service`,
     name: siteConfig.name,
     url: siteConfig.url,
@@ -271,7 +271,6 @@ export const structuredData = {
       { "@type": "AdministrativeArea", name: "Golden Nest" },
       { "@type": "AdministrativeArea", name: "Indralok" },
       { "@type": "AdministrativeArea", name: "Navghar" },
-      { "@type": "City", name: "Bhayandar" },
       { "@type": "City", name: "Thane" },
       { "@type": "City", name: "Mumbai" },
       { "@type": "City", name: "Vasai" },

@@ -39,7 +39,7 @@ const PILL_ROWS: ServicePill[][] = [
       floatR: -1.2,
     },
     {
-      label: "AI & AUTOMATION",
+      label: "AI WORKFLOW SYSTEMS",
       type: "filled",
       href: "/services/ai-automation",
       duration: 4.4,
@@ -105,7 +105,7 @@ const PILL_ROWS: ServicePill[][] = [
       floatR: -1.1,
     },
     {
-      label: "BRANDING",
+      label: "BRAND SYSTEMS",
       type: "outlined",
       href: "/services/ui-ux-brand",
       duration: 4.9,
@@ -158,13 +158,13 @@ export default function OurServicesBanner() {
         {/* Top Header: "OUR SERVICES" + "WORK WITH US" in solid Black */}
         <div className="flex flex-row items-start justify-between gap-4 mb-8 sm:mb-10 md:mb-12">
           <div>
-            <h2 className="text-[clamp(3.4rem,8.5vw,7.6rem)] font-black uppercase tracking-[-0.03em] leading-[0.88] text-black drop-shadow-sm select-none">
+            <p className="text-[clamp(3.4rem,8.5vw,7.6rem)] font-black uppercase tracking-[-0.03em] leading-[0.88] text-black drop-shadow-sm select-none">
               OUR <br />
               SERVICES
-            </h2>
+            </p>
           </div>
 
-          {/* Stacked "WORK WITH US" link in Black */}
+          {/* Stacked "WORK WITH V2 LABS" link in Black */}
           <div className="pt-2 sm:pt-4 text-right">
             <Link
               href="/contact"
@@ -174,7 +174,7 @@ export default function OurServicesBanner() {
                 WORK
               </span>
               <span className="font-black text-xs sm:text-sm md:text-base tracking-[0.18em] uppercase underline underline-offset-4 decoration-2 decoration-black/90 leading-snug flex items-center gap-1.5">
-                <span>WITH US</span>
+                <span>WITH V2 LABS</span>
                 <span className="inline-block transition-transform duration-300 group-hover:translate-x-1 font-mono text-sm sm:text-base">
                   →
                 </span>

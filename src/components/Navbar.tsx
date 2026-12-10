@@ -155,6 +155,7 @@ const serviceMenuContent = {
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [hasOpenedDrawer, setHasOpenedDrawer] = useState(false);
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
@@ -204,6 +205,7 @@ export default function Navbar() {
         <div className="flex justify-between items-center w-full max-w-[1240px] mx-auto">
           <Link 
             href="/" 
+            aria-label="V2 Labs Global Homepage"
             className={`flex items-center group active:scale-[0.98] transition-all duration-300 ${
               isScrolled ? "scale-90 origin-left" : "scale-100"
             }`}
@@ -214,6 +216,7 @@ export default function Navbar() {
           <nav className="hidden min-[901px]:flex items-center gap-1">
             <Link 
               href="/" 
+            aria-label="V2 Labs Global Homepage"
               className={`px-4 py-2 rounded-xl text-[0.94rem] font-bold  transition-all duration-300 relative group overflow-hidden ${
                 pathname === "/" 
                   ? "text-[#0055DA] bg-[#0055DA]/[0.04]" 
@@ -409,7 +412,10 @@ export default function Navbar() {
           <button 
             type="button"
             className="min-[901px]:hidden p-2 text-slate-800 cursor-pointer select-none transition-all active:scale-95 relative z-[1010] shrink-0" 
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            onClick={() => {
+              setHasOpenedDrawer(true);
+              setIsMenuOpen(!isMenuOpen);
+            }}
             aria-label="Toggle menu"
           >
             <div className="w-6 h-5 flex flex-col justify-between relative overflow-hidden">
@@ -420,6 +426,8 @@ export default function Navbar() {
           </button>
         </div>
       </header>
+      {hasOpenedDrawer && (
+        <>
 
       <div 
         className={`fixed inset-0 bg-slate-950/20  z-[1050] transition-all duration-500 min-[901px]:hidden ${
@@ -565,6 +573,8 @@ export default function Navbar() {
           </div>
         </div>
       </aside>
+        </>
+      )}
 
       <StartProjectModal isOpen={isProjectModalOpen} onClose={() => setIsProjectModalOpen(false)} />
     </>

@@ -13,7 +13,7 @@ export default function Footer() {
           
           {/* Column 1: Brand & Bio (4 cols) */}
           <div className="lg:col-span-4 flex flex-col items-start">
-            <Link href="/" className="mb-4 inline-block">
+            <Link href="/" aria-label="V2 Labs Global Footer Home" className="mb-4 inline-block">
               <Logo dark={true} className="h-9 sm:h-10" />
             </Link>
             <p className="text-white !text-white text-sm leading-relaxed mb-6 max-w-sm" style={{ color: "#FFFFFF" }}>
@@ -92,9 +92,9 @@ export default function Footer() {
 
           {/* Column 2: Solutions (3 cols) */}
           <div className="lg:col-span-3 flex flex-col">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-white mb-4">
               Solutions
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/services/website-development" className="text-neutral-200 hover:text-white transition-colors">
@@ -141,9 +141,9 @@ export default function Footer() {
 
           {/* Column 3: Company (2 cols) */}
           <div className="lg:col-span-2 flex flex-col">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-white mb-4">
               Company
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/about" className="text-neutral-200 hover:text-white transition-colors">
@@ -162,7 +162,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/careers" className="text-neutral-200 hover:text-white transition-colors">
-                  Careers
+                  Careers at V2 Labs
                 </Link>
               </li>
               <li>
@@ -182,7 +182,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/contact" className="text-neutral-200 hover:text-white transition-colors">
-                  Contact
+                  Contact Mira Bhayandar Office
                 </Link>
               </li>
             </ul>
@@ -190,9 +190,9 @@ export default function Footer() {
 
           {/* Column 4: Contact & Location (3 cols) */}
           <div className="lg:col-span-3 flex flex-col">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-white mb-4">
               Contact
-            </h4>
+            </p>
             <div className="space-y-3.5 text-sm">
               <p className="flex flex-col">
                 <span className="text-[11px] font-bold text-neutral-300 uppercase tracking-wider mb-0.5">Email</span>

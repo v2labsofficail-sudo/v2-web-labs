@@ -104,7 +104,7 @@ export default function WhyChooseUsSection() {
             The V2 Standard
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
-            Why Choose Us?
+            Why Choose V2 Labs Global
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
             A single, senior engineering hub built to eliminate agency drag and deliver production-grade results.
@@ -240,9 +240,9 @@ export default function WhyChooseUsSection() {
             <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#0055DA]">
               V2 Web Labs
             </span>
-            <h3 className="text-2xl font-black text-slate-900 mt-1 mb-2">
+            <p className="text-2xl font-black text-slate-900 mt-1 mb-2">
               Why Choose Us?
-            </h3>
+            </p>
             <p className="text-slate-600 text-xs leading-relaxed mb-4 max-w-sm mx-auto">
               Clean engineering, direct Slack collaboration, and 100% code ownership.
             </p>
@@ -250,7 +250,7 @@ export default function WhyChooseUsSection() {
               href="/contact"
               className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#0055DA] text-white text-xs font-bold uppercase tracking-wider"
             >
-              <span>Start Your Project</span>
+              <span>Discuss Your Software Project</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -272,9 +272,9 @@ export default function WhyChooseUsSection() {
                       <div className="w-7 h-7 rounded-md bg-blue-50 text-[#0055DA] flex items-center justify-center shrink-0">
                         <Icon className="w-3.5 h-3.5" />
                       </div>
-                      <h4 className="font-bold text-slate-900 text-xs sm:text-sm">
+                      <p className="font-bold text-slate-900 text-xs sm:text-sm">
                         {item.title}
-                      </h4>
+                      </p>
                     </div>
                     <p className="text-slate-500 text-[11px] sm:text-xs leading-relaxed">
                       {item.desc}
