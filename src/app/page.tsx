@@ -522,9 +522,9 @@ export default function Home() {
         </section>
       </ScrollReveal>
 
-      {/* LOCAL PRESENCE */}
+      {/* LOCAL PRESENCE (Desktop Only) */}
       <ScrollReveal>
-        <section className="py-14 sm:py-20 bg-[#FEFEF3] border-t border-slate-200/80 text-slate-900 relative overflow-hidden">
+        <section className="hidden lg:block py-14 sm:py-20 bg-[#FEFEF3] border-t border-slate-200/80 text-slate-900 relative overflow-hidden">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
             <div className="max-w-3xl mb-10">
               <div className="inline-flex items-center gap-2 bg-[#0055DA]/[0.08] px-4 py-1.5 rounded-full text-[0.7rem] font-black uppercase text-[#0055DA] tracking-[0.18em] mb-4 border border-[#0055DA]/20">
@@ -575,16 +575,19 @@ export default function Home() {
 
       {/* SECTION 6: FAQ */}
       <ScrollReveal>
-        <section id="info" className="py-14 md:py-20 bg-white border border-slate-200/80 shadow-sm my-10 md:my-14 rounded-[40px] relative mx-4 md:mx-10">
-          <div className="max-w-[850px] mx-auto px-5 relative z-10 flex flex-col items-center">
-            <div className="text-center mb-8">
-              <p className="text-[#111111] font-extrabold uppercase text-[0.8rem] tracking-[0.15em] mb-3">
+        <section id="info" className="py-16 sm:py-22 bg-[#FEFEF3] border-t border-slate-200/70 relative">
+          <div className="max-w-[820px] mx-auto px-5 relative z-10 flex flex-col items-center">
+            <div className="text-center mb-10">
+              <p className="text-[#0055DA] font-extrabold uppercase text-xs tracking-[0.2em] mb-3">
                 FAQ
               </p>
-              <h2 className="text-[2.2rem] lg:text-[2.8rem] font-extrabold text-[#0F172A] tracking-tight leading-tight mb-4">
-                Frequently Asked <AlternatingText italicLast>Questions</AlternatingText>
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-slate-950 tracking-[-0.025em] leading-[1.1] mb-4">
+                Frequently Asked{" "}
+                <em className="font-serif italic font-normal tracking-normal pr-0.5 text-[#0055DA]">
+                  Questions
+                </em>
               </h2>
-              <p className="text-[1.05rem] text-[#111111] max-w-[620px] mx-auto leading-[1.6]">
+              <p className="text-sm sm:text-base text-slate-600 max-w-[580px] mx-auto leading-relaxed font-medium">
                 Clear answers about our development timelines, ERP and CRM capabilities, code ownership, and pricing.
               </p>
             </div>

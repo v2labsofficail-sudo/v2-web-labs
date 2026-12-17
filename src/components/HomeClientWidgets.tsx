@@ -471,41 +471,42 @@ export function HomeFaqAccordion({ items }: { items: { question: string; answer:
   const [openFaq, setOpenFaq] = React.useState<number | null>(0);
 
   return (
-    <div className="w-full flex flex-col gap-4">
+    <div className="w-full flex flex-col gap-3.5">
       {items.map((faq, idx) => {
         const isOpen = openFaq === idx;
         return (
           <div
             key={faq.question}
-            className={`rounded-2xl border p-4 sm:p-5 transition-all duration-300 relative overflow-hidden group ${
+            className={`rounded-2xl border bg-white transition-colors duration-200 overflow-hidden ${
               isOpen
-                ? "bg-white border-[#111111]/30 shadow-[0_15px_35px_rgba(17,97,237,0.06)] pl-7 sm:pl-8"
-                : "bg-white border-black/[0.03] shadow-sm hover:border-[#111111]/20 hover:bg-white hover:shadow-[0_10px_25px_rgba(17,97,237,0.04)]"
+                ? "border-[#0055DA] shadow-[0_10px_28px_rgba(0,85,218,0.07)]"
+                : "border-slate-200/90 hover:border-slate-300 shadow-[0_2px_8px_rgba(15,23,42,0.02)]"
             }`}
           >
-            <span
-              className={`absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-[#0055DA] to-[#111111] transition-transform duration-300 origin-left ${
-                isOpen ? "scale-x-100" : "scale-x-0"
-              }`}
-            />
             <button
               type="button"
               onClick={() => setOpenFaq(isOpen ? null : idx)}
               aria-expanded={isOpen}
-              className="w-full flex items-center justify-between text-left cursor-pointer select-none group"
+              className="w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer select-none group"
             >
-              <h3 className="pr-4 font-bold text-slate-800 text-sm sm:text-base group-hover:text-[#111111] transition-colors duration-200">
+              <h3
+                className={`font-bold text-sm sm:text-base leading-snug transition-colors duration-200 ${
+                  isOpen
+                    ? "text-[#0055DA]"
+                    : "text-slate-950 group-hover:text-[#0055DA]"
+                }`}
+              >
                 {faq.question}
               </h3>
               <span
-                className={`flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full border transition-all duration-300 ${
+                className={`flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full transition-colors duration-200 ${
                   isOpen
-                    ? "bg-[#111111] text-white border-transparent"
-                    : "bg-[#111111]/[0.05] text-[#111111] border-transparent group-hover:bg-[#111111] group-hover:text-white"
+                    ? "bg-[#0055DA] text-white"
+                    : "bg-slate-100 text-slate-700 group-hover:bg-[#0055DA]/10 group-hover:text-[#0055DA]"
                 }`}
               >
                 <ChevronDown
-                  className={`w-4 h-4 transform transition-transform duration-300 ${
+                  className={`w-4 h-4 transform transition-transform duration-200 ${
                     isOpen ? "rotate-180" : ""
                   }`}
                   aria-hidden="true"
@@ -518,7 +519,7 @@ export function HomeFaqAccordion({ items }: { items: { question: string; answer:
               }`}
             >
               <div className="overflow-hidden">
-                <p className="text-xs sm:text-sm leading-relaxed text-[#111111] font-medium pt-3 pr-2 mt-3 border-t border-slate-100">
+                <p className="text-xs sm:text-sm leading-relaxed text-slate-600 font-medium px-5 sm:px-6 pb-5 pt-3 border-t border-slate-100">
                   {faq.answer}
                 </p>
               </div>

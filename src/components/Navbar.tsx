@@ -131,7 +131,7 @@ const serviceMenuContent = {
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hasOpenedDrawer, setHasOpenedDrawer] = useState(false);
-  const [isServicesOpen, setIsServicesOpen] = useState(true);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
   const pathname = usePathname();
@@ -154,9 +154,19 @@ export default function Navbar() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsMenuOpen(false);
+      setIsServicesOpen(false);
     }, 0);
     return () => clearTimeout(timer);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isMenuOpen]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -210,13 +220,13 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsProjectModalOpen(true)}
-              className="inline-flex items-center gap-2 bg-[#5B8DEF] hover:bg-[#0055DA] text-white font-semibold text-xs sm:text-[0.84rem] px-3.5 sm:px-5 py-2.5 rounded-xl shadow-[0_4px_14px_rgba(91,141,239,0.28)] hover:shadow-[0_6px_20px_rgba(0,85,218,0.32)] active:scale-[0.98] transition-all duration-200 cursor-pointer whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-2 bg-[#5B8DEF] hover:bg-[#0055DA] text-white font-semibold text-xs sm:text-[0.84rem] px-5 py-2.5 rounded-xl shadow-[0_4px_14px_rgba(91,141,239,0.28)] hover:shadow-[0_6px_20px_rgba(0,85,218,0.32)] active:scale-[0.98] transition-all duration-200 cursor-pointer whitespace-nowrap"
             >
               <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M2 3L6.5 13L9.5 6.5L2 3Z" fill="#0F172A" />
                 <path d="M8.5 3L14 3L10.5 10L8.5 3Z" fill="white" />
               </svg>
-              <span>Book a 20-min call</span>
+              <span>Book a call</span>
             </button>
 
             <button
@@ -269,194 +279,229 @@ export default function Navbar() {
       </button>
 
       {hasOpenedDrawer && (
-        <>
-          <div
-            className={`fixed inset-0 bg-slate-950/25 z-[1050] transition-all duration-300 ${
-              isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-            }`}
-            style={{ visibility: isMenuOpen ? "visible" : "hidden" }}
-            onClick={() => setIsMenuOpen(false)}
-          />
+        <aside
+          aria-label="Site Navigation"
+          className={`fixed inset-0 z-[1100] bg-[#FEFEF3] flex flex-col overflow-y-auto transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            isMenuOpen
+              ? "opacity-100 pointer-events-auto"
+              : "opacity-0 pointer-events-none"
+          }`}
+          style={{ visibility: isMenuOpen ? "visible" : "hidden" }}
+        >
+          {/* Top Bar inside Full-Screen Menu */}
+          <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-4 flex items-center justify-between shrink-0">
+            <Link
+              href="/"
+              onClick={() => setIsMenuOpen(false)}
+              className="flex items-center"
+            >
+              <Logo showTagline={false} dark={false} className="h-8 sm:h-9" />
+            </Link>
 
-          <aside
-            aria-label="Site Navigation"
-            className={`fixed top-4 right-4 w-[calc(100%-2rem)] max-w-[390px] max-h-[calc(100vh-2rem)] bg-white z-[1100] border border-slate-200/80 rounded-[24px] shadow-[0_24px_64px_rgba(15,23,42,0.14)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col overflow-hidden ${
-              isMenuOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-3 pointer-events-none"
-            }`}
-            style={{ visibility: isMenuOpen ? "visible" : "hidden" }}
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen(false)}
+              className="w-10 h-10 rounded-full hover:bg-slate-200/60 text-slate-900 flex items-center justify-center active:scale-95 transition-all cursor-pointer"
+              aria-label="Close navigation menu"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Centered Minimal Navigation Stack */}
+          <nav
+            aria-label="Full Screen Menu"
+            className="flex-1 flex flex-col items-center justify-center px-5 py-6 text-center max-w-[680px] w-full mx-auto"
           >
-            <div className="flex flex-col h-full px-6 py-6 overflow-y-auto">
-              <div className="flex justify-between items-center mb-5 border-b border-slate-100 pb-4">
-                <Link href="/" className="flex items-center" onClick={() => setIsMenuOpen(false)}>
-                  <Logo showTagline={false} dark={false} className="h-8" />
-                </Link>
+            <div className="flex flex-col items-center gap-2.5 sm:gap-3 w-full">
+              {/* Home */}
+              <Link
+                href="/"
+                onClick={() => setIsMenuOpen(false)}
+                className={`text-[1.45rem] sm:text-[1.85rem] lg:text-[2rem] font-bold tracking-tight leading-snug transition-colors ${
+                  pathname === "/"
+                    ? "text-[#0055DA]"
+                    : "text-slate-950 hover:text-[#0055DA]"
+                }`}
+              >
+                Home
+              </Link>
+
+              {/* About Us */}
+              <Link
+                href="/about"
+                onClick={() => setIsMenuOpen(false)}
+                className={`text-[1.45rem] sm:text-[1.85rem] lg:text-[2rem] font-bold tracking-tight leading-snug transition-colors ${
+                  pathname === "/about"
+                    ? "text-[#0055DA]"
+                    : "text-slate-950 hover:text-[#0055DA]"
+                }`}
+              >
+                About Us
+              </Link>
+
+              {/* Services Dropdown Toggle + Expandable Menu (Mobile & Desktop) */}
+              <div className="w-full flex flex-col items-center">
                 <button
                   type="button"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/60 text-slate-500 hover:text-slate-950 active:scale-95 transition-all cursor-pointer"
-                  aria-label="Close menu"
+                  onClick={() => setIsServicesOpen((prev) => !prev)}
+                  aria-expanded={isServicesOpen}
+                  className={`inline-flex items-center gap-2 text-[1.45rem] sm:text-[1.85rem] lg:text-[2rem] font-bold tracking-tight leading-snug transition-colors cursor-pointer ${
+                    pathname.startsWith("/services") || isServicesOpen
+                      ? "text-[#0055DA]"
+                      : "text-slate-950 hover:text-[#0055DA]"
+                  }`}
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
+                  <span>Services</span>
+                  <svg
+                    className={`w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-200 ${
+                      isServicesOpen ? "rotate-180" : ""
+                    }`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
-              </div>
 
-              {/* Primary Links */}
-              <div className="flex flex-col gap-2 mb-5">
-                <p className="text-[#0055DA] font-bold text-[0.68rem] uppercase tracking-widest mb-1 px-1">
-                  Navigation
-                </p>
-
-                {/* Our Services */}
-                <div className="rounded-2xl border border-slate-200/70 bg-slate-50/50 overflow-hidden">
-                  <div className="flex items-center justify-between pr-2">
-                    <Link
-                      href="/services"
-                      onClick={() => setIsMenuOpen(false)}
-                      className={`flex-1 flex items-center gap-3 py-3 px-4 font-semibold text-[0.94rem] transition-colors ${
-                        pathname.startsWith("/services") ? "text-[#0055DA]" : "text-slate-900 hover:text-[#0055DA]"
-                      }`}
-                    >
-                      <span className="text-slate-400">
-                        <Icons.Website />
+                {isServicesOpen && (
+                  <div className="mt-3 mb-2 w-full max-w-[580px] rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 shadow-[0_14px_40px_rgba(15,23,42,0.06)] text-left animate-fadeIn">
+                    <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                      <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#0055DA]">
+                        Our Services
                       </span>
-                      <span>Our Services</span>
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => setIsServicesOpen((prev) => !prev)}
-                      aria-label="Toggle services list"
-                      className="p-2 rounded-lg text-slate-500 hover:text-[#0055DA] hover:bg-white transition-colors cursor-pointer"
-                    >
-                      <svg className={`w-4 h-4 transition-transform duration-200 ${isServicesOpen ? "rotate-180 text-[#0055DA]" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </button>
-                  </div>
+                      <Link
+                        href="/services"
+                        onClick={() => setIsMenuOpen(false)}
+                        className="text-xs font-bold text-slate-900 hover:text-[#0055DA] transition-colors"
+                      >
+                        All Services &rarr;
+                      </Link>
+                    </div>
 
-                  {isServicesOpen && (
-                    <div className="px-3 pb-3 pt-1.5 grid gap-1 border-t border-slate-200/60 bg-white">
-                      {services.map((s) => (
-                        <div key={s.href}>
+                    {/* Featured Web Development Cluster */}
+                    <div className="mb-3 pb-3 border-b border-slate-100">
+                      <Link
+                        href="/services/web-development"
+                        onClick={() => setIsMenuOpen(false)}
+                        className="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-950 hover:text-[#0055DA] transition-colors mb-2"
+                      >
+                        <span>Web Development</span>
+                        <span>&rarr;</span>
+                      </Link>
+                      <div className="flex flex-wrap gap-1.5">
+                        {services
+                          .find((s) => s.slug === "web-platform")
+                          ?.subServices?.map((sub) => (
+                            <Link
+                              key={sub.href}
+                              href={sub.href}
+                              onClick={() => setIsMenuOpen(false)}
+                              className="px-3 py-1.5 rounded-lg bg-[#0055DA]/[0.06] hover:bg-[#0055DA] text-[#0055DA] hover:text-white text-[11px] font-bold transition-colors"
+                            >
+                              {sub.name}
+                            </Link>
+                          ))}
+                      </div>
+                    </div>
+
+                    {/* Other Core Services */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      {services
+                        .filter((s) => s.slug !== "web-platform")
+                        .map((s) => (
                           <Link
+                            key={s.href}
                             href={s.href}
                             onClick={() => setIsMenuOpen(false)}
                             className="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-50 transition-colors group"
                           >
-                            <div className="flex items-center gap-2.5">
-                              <span className="text-slate-400 group-hover:text-[#0055DA] transition-colors shrink-0">
-                                {s.icon}
+                            <div className="min-w-0">
+                              <span className="block text-xs font-bold text-slate-900 group-hover:text-[#0055DA] truncate">
+                                {s.name}
                               </span>
-                              <div>
-                                <span className="block text-xs font-bold text-slate-900 group-hover:text-[#0055DA]">{s.name}</span>
-                                <span className="block text-[0.7rem] text-slate-500">{s.desc}</span>
-                              </div>
+                              <span className="block text-[10px] text-slate-500 truncate">
+                                {s.desc}
+                              </span>
                             </div>
-                            <span className="text-xs text-slate-300 group-hover:text-[#0055DA]">&rarr;</span>
+                            <span className="text-xs text-slate-300 group-hover:text-[#0055DA] ml-2">
+                              &rarr;
+                            </span>
                           </Link>
-
-                          {s.subServices && s.subServices.length > 0 && (
-                            <div className="ml-6 pl-3 mt-1 mb-2 border-l-2 border-[#0055DA]/20 grid gap-0.5">
-                              {s.subServices.map((sub) => (
-                                <Link
-                                  key={sub.href}
-                                  href={sub.href}
-                                  onClick={() => setIsMenuOpen(false)}
-                                  className="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-slate-50 transition-colors group"
-                                >
-                                  <span className="text-[11px] font-semibold text-slate-700 group-hover:text-[#0055DA]">
-                                    {sub.name}
-                                  </span>
-                                  <span className="text-[10px] text-slate-300 group-hover:text-[#0055DA]">&rarr;</span>
-                                </Link>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      ))}
+                        ))}
                     </div>
-                  )}
-                </div>
-
-                {[
-                  { name: "About Us", href: "/about", icon: <Icons.About /> },
-                  { name: "Contact", href: "/contact", icon: <Icons.Contact /> },
-                ].map((item) => {
-                  const isActive = pathname === item.href;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setIsMenuOpen(false)}
-                      className={`w-full flex items-center gap-3.5 py-3 px-4 rounded-2xl font-semibold border transition-all duration-200 group ${
-                        isActive
-                          ? "bg-[#0055DA]/[0.06] border-[#0055DA]/20 text-[#0055DA]"
-                          : "bg-white border-slate-200/70 text-slate-900 hover:bg-slate-50 hover:text-[#0055DA]"
-                      }`}
-                    >
-                      <div className={`shrink-0 transition-colors ${isActive ? "text-[#0055DA]" : "text-slate-400 group-hover:text-[#0055DA]"}`}>
-                        {item.icon}
-                      </div>
-                      <span className="flex-1 text-[0.94rem]">{item.name}</span>
-                      <svg className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#0055DA]" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </Link>
-                  );
-                })}
+                  </div>
+                )}
               </div>
 
-              {/* Other Pages */}
-              <div className="border-t border-slate-100 pt-4 mb-5">
-                <p className="text-slate-400 font-bold text-[0.66rem] uppercase tracking-widest mb-2.5 px-1">
-                  Other Pages
-                </p>
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    { name: "Home", href: "/" },
-                    { name: "Case Studies", href: "/work" },
-                    { name: "Plans & Pricing", href: "/plans" },
-                    { name: "Insights & Blog", href: "/blog" },
-                    { name: "Careers", href: "/careers" },
-                    { name: "Live Demo", href: "/request-a-demo" },
-                  ].map((item) => {
-                    const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setIsMenuOpen(false)}
-                        className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
-                          isActive
-                            ? "bg-[#0055DA]/[0.06] border-[#0055DA]/20 text-[#0055DA]"
-                            : "bg-slate-50/70 border-slate-200/70 text-slate-700 hover:bg-white hover:text-[#0055DA]"
-                        }`}
-                      >
-                        {item.name}
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
+              {/* Work */}
+              <Link
+                href="/work"
+                onClick={() => setIsMenuOpen(false)}
+                className={`text-[1.45rem] sm:text-[1.85rem] lg:text-[2rem] font-bold tracking-tight leading-snug transition-colors ${
+                  pathname.startsWith("/work")
+                    ? "text-[#0055DA]"
+                    : "text-slate-950 hover:text-[#0055DA]"
+                }`}
+              >
+                Work
+              </Link>
 
-              {/* Bottom CTA */}
-              <div className="border-t border-slate-100 pt-4 mt-auto">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    setIsProjectModalOpen(true);
-                  }}
-                  className="block w-full bg-[#0055DA] hover:bg-[#0044B3] text-white text-center py-3 rounded-xl font-bold text-sm shadow-sm active:scale-[0.99] transition-all cursor-pointer"
-                >
-                  Start a Project
-                </button>
-              </div>
+              {/* Plans */}
+              <Link
+                href="/plans"
+                onClick={() => setIsMenuOpen(false)}
+                className={`text-[1.45rem] sm:text-[1.85rem] lg:text-[2rem] font-bold tracking-tight leading-snug transition-colors ${
+                  pathname.startsWith("/plans")
+                    ? "text-[#0055DA]"
+                    : "text-slate-950 hover:text-[#0055DA]"
+                }`}
+              >
+                Plans
+              </Link>
+
+              {/* Blogs */}
+              <Link
+                href="/blog"
+                onClick={() => setIsMenuOpen(false)}
+                className={`text-[1.45rem] sm:text-[1.85rem] lg:text-[2rem] font-bold tracking-tight leading-snug transition-colors ${
+                  pathname.startsWith("/blog")
+                    ? "text-[#0055DA]"
+                    : "text-slate-950 hover:text-[#0055DA]"
+                }`}
+              >
+                Blogs
+              </Link>
+
+              {/* Contact Us */}
+              <Link
+                href="/contact"
+                onClick={() => setIsMenuOpen(false)}
+                className={`text-[1.45rem] sm:text-[1.85rem] lg:text-[2rem] font-bold tracking-tight leading-snug transition-colors ${
+                  pathname === "/contact"
+                    ? "text-[#0055DA]"
+                    : "text-slate-950 hover:text-[#0055DA]"
+                }`}
+              >
+                Contact Us
+              </Link>
             </div>
-          </aside>
-        </>
+          </nav>
+        </aside>
       )}
 
       <StartProjectModal isOpen={isProjectModalOpen} onClose={() => setIsProjectModalOpen(false)} />
