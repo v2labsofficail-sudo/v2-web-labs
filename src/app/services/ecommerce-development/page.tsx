@@ -85,6 +85,7 @@ export default function EcommerceDevelopmentPage() {
         }
       ]}
       currentSlug="ecommerce-development"
+      parentCategory={{ label: "Web Development", href: "/services/web-development" }}
     />
   );
 }

@@ -97,17 +97,17 @@ export default function Footer() {
             </p>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/services/website-development" className="text-neutral-200 hover:text-white transition-colors">
-                  Website Development
+                <Link href="/services/web-development" className="text-neutral-200 hover:text-white transition-colors">
+                  Web Development
                 </Link>
               </li>
               <li>
-                <Link href="/services/wordpress-development" className="text-neutral-200 hover:text-white transition-colors">
+                <Link href="/services/web-development/wordpress" className="text-neutral-200 hover:text-white transition-colors">
                   WordPress Development
                 </Link>
               </li>
               <li>
-                <Link href="/services/shopify-development" className="text-neutral-200 hover:text-white transition-colors">
+                <Link href="/services/web-development/shopify" className="text-neutral-200 hover:text-white transition-colors">
                   Shopify &amp; E-commerce
                 </Link>
               </li>
@@ -168,21 +168,6 @@ export default function Footer() {
               <li>
                 <Link href="/blog" className="text-neutral-200 hover:text-white transition-colors">
                   Insights &amp; Blog
-                </Link>
-              </li>
-              <li>
-                <Link href="/locations/mira-bhayandar" className="text-neutral-200 hover:text-white transition-colors">
-                  Mira Bhayandar HQ
-                </Link>
-              </li>
-              <li>
-                <Link href="/locations/bhayandar" className="text-neutral-200 hover:text-white transition-colors">
-                  Bhayandar Hub
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-neutral-200 hover:text-white transition-colors">
-                  Contact Mira Bhayandar Office
                 </Link>
               </li>
             </ul>

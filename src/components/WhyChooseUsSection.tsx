@@ -80,7 +80,7 @@ export default function WhyChooseUsSection() {
   return (
     <section
       id="why-choose-us"
-      className="relative w-full py-16 sm:py-24 bg-white border-t border-slate-200/80 overflow-hidden text-slate-900 select-none"
+      className="relative w-full py-16 sm:py-24 bg-[#FEFEF3] border-t border-slate-200/80 overflow-hidden text-slate-900 select-none"
     >
       {/* Crisp subtle background grid */}
       <div
@@ -104,7 +104,7 @@ export default function WhyChooseUsSection() {
             The V2 Standard
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
-            Why Choose V2 Labs Global
+            Why Choose V2 Labs <em className="font-serif italic font-normal tracking-normal pr-0.5 text-[#0055DA]">Global</em>
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
             A single, senior engineering hub built to eliminate agency drag and deliver production-grade results.

@@ -6,7 +6,7 @@ import Image from "next/image";
 import AlternatingText from "@/components/AlternatingText";
 import FaqSection from "@/components/FaqSection";
 import ScrollReveal from "@/components/ScrollReveal";
-import { CheckCircle2, ChevronRight, Server, Database, Globe, HelpCircle, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Server, Database, Globe, HelpCircle, ShieldCheck } from "lucide-react";
 
 export default function BhayandarPage() {
   const LOCAL_SERVICES = [
@@ -31,7 +31,7 @@ export default function BhayandarPage() {
   ];
 
   return (
-    <div className="bg-white min-h-screen text-slate-900 font-Outfit relative overflow-hidden pb-24">
+    <div className="bg-[#FEFEF3] min-h-screen text-slate-900 font-Outfit relative overflow-hidden pb-24">
       {/* Mesh gradients */}
       <div className="absolute top-[8%] left-[5%] w-[450px] h-[450px] bg-[#111111]/[0.03] rounded-full blur-[140px] pointer-events-none select-none -z-10 animate-float" />
       <div className="absolute top-[32%] right-[5%] w-[550px] h-[550px] bg-[#2A2A2A]/[0.02] rounded-full blur-[160px] pointer-events-none select-none -z-10 animate-pulse" />
@@ -40,16 +40,6 @@ export default function BhayandarPage() {
       <div className="absolute right-[-40px] top-[2%] w-[350px] h-[350px] bg-[radial-gradient(#111111_3px,transparent_3px)] [background-size:24px_24px] opacity-[0.15] -z-10 pointer-events-none select-none" />
 
       <div className="max-w-[1100px] mx-auto px-6 pt-16">
-        
-        {/* Breadcrumbs */}
-        <nav className="flex items-center gap-2.5 text-xs font-bold text-slate-400 mb-8 uppercase tracking-widest relative z-10">
-          <Link href="/" className="hover:text-[#0055DA] transition-colors">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <Link href="/locations/mira-bhayandar" className="hover:text-[#0055DA] transition-colors">Locations</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-800">Bhayandar</span>
-        </nav>
-
         {/* Hero Section */}
         <header className="mb-20 relative z-10">
           <div className="inline-flex items-center gap-2 bg-[#111111]/[0.08] px-4 py-1.5 rounded-full text-[0.7rem] font-black uppercase text-[#111111] tracking-[0.18em] mb-6 border border-[#111111]/20 shadow-sm">
@@ -58,7 +48,7 @@ export default function BhayandarPage() {
           </div>
 
           <h1 className="text-[2.5rem] sm:text-[4rem] font-black leading-[1.08] text-slate-900 tracking-tight mb-6 max-w-[850px]">
-            Web Development &amp; Custom <AlternatingText>Software in Bhayandar</AlternatingText>
+            Web Development &amp; Custom <AlternatingText italicLast>Software in Bhayandar</AlternatingText>
           </h1>
 
           <p className="text-[#111111] text-base sm:text-lg lg:text-[1.08rem] leading-[1.8] max-w-[800px] font-medium mb-8">
@@ -112,36 +102,35 @@ export default function BhayandarPage() {
 
             {/* Right Card: Verified Business Data (NAP Alignment) */}
             <div className="lg:col-span-5 flex items-stretch">
-              <div className="relative rounded-[36px] bg-[#020713] p-8 sm:p-10 text-left text-white overflow-hidden shadow-2xl flex flex-col justify-between border border-white/5 w-full">
-                <div className="absolute top-0 right-0 w-80 h-80 bg-[#0055DA] opacity-15 rounded-full blur-3xl -mr-28 -mt-28 pointer-events-none" />
-                <div className="absolute inset-0 bg-[radial-gradient(#111111_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.06] pointer-events-none" />
+              <div className="relative rounded-[36px] bg-white p-8 sm:p-10 text-left text-slate-900 overflow-hidden shadow-sm flex flex-col justify-between border border-slate-200/80 w-full">
+                <div className="absolute top-0 right-0 w-80 h-80 bg-[#0055DA] opacity-[0.04] rounded-full blur-3xl -mr-28 -mt-28 pointer-events-none" />
 
                 <div className="relative z-10">
-                  <span className="inline-block bg-white/[0.08] text-white border border-white/10 font-extrabold text-[0.62rem] uppercase tracking-wider px-3.5 py-1 rounded-md mb-6">
+                  <span className="inline-block bg-[#0055DA]/[0.08] text-[#0055DA] border border-[#0055DA]/20 font-extrabold text-[0.62rem] uppercase tracking-wider px-3.5 py-1 rounded-md mb-6">
                     Bhayandar Entity NAP
                   </span>
-                  <h3 className="text-2xl font-black tracking-tight leading-tight mb-6 text-white">
+                  <h3 className="text-2xl font-black tracking-tight leading-tight mb-6 text-slate-950">
                     V2 Labs Global Studio
                   </h3>
                   
-                  <div className="space-y-4 text-xs font-semibold text-slate-350">
-                    <div className="flex flex-col gap-1 border-b border-white/5 pb-3">
-                      <span className="text-[0.62rem] text-slate-450 uppercase tracking-widest block">Address</span>
-                      <span className="text-white text-sm">Mira Bhayandar, Maharashtra, 401105, India</span>
+                  <div className="space-y-4 text-xs font-semibold text-slate-700">
+                    <div className="flex flex-col gap-1 border-b border-slate-200/70 pb-3">
+                      <span className="text-[0.62rem] text-slate-500 uppercase tracking-widest block">Address</span>
+                      <span className="text-slate-900 text-sm">Mira Bhayandar, Maharashtra, 401105, India</span>
                     </div>
-                    <div className="flex flex-col gap-1 border-b border-white/5 pb-3">
-                      <span className="text-[0.62rem] text-slate-450 uppercase tracking-widest block">Email</span>
-                      <span className="text-white text-sm">contact@v2labsglobal.com</span>
+                    <div className="flex flex-col gap-1 border-b border-slate-200/70 pb-3">
+                      <span className="text-[0.62rem] text-slate-500 uppercase tracking-widest block">Email</span>
+                      <span className="text-slate-900 text-sm">contact@v2labsglobal.com</span>
                     </div>
                     <div className="flex flex-col gap-1 pb-1">
-                      <span className="text-[0.62rem] text-slate-450 uppercase tracking-widest block">Contact Phone</span>
-                      <span className="text-white text-sm">+91-7021827910</span>
+                      <span className="text-[0.62rem] text-slate-500 uppercase tracking-widest block">Contact Phone</span>
+                      <span className="text-slate-900 text-sm">+91-7021827910</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="relative z-10 pt-6 border-t border-white/5">
-                  <p className="text-[0.68rem] text-slate-400 leading-relaxed font-semibold">
+                <div className="relative z-10 pt-6 border-t border-slate-200/70">
+                  <p className="text-[0.68rem] text-slate-500 leading-relaxed font-semibold">
                     *Registered Service Area Business serving the entire Bhayandar, Mira Bhayandar, and Mumbai Metropolitan areas.
                   </p>
                 </div>
@@ -227,33 +216,33 @@ export default function BhayandarPage() {
 
         {/* High-Converting CTA Box */}
         <section className="relative z-10">
-          <div className="relative rounded-[40px] bg-[#020713] p-10 sm:p-16 text-center text-white overflow-hidden shadow-2xl border border-white/5">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-[#111111] opacity-15 rounded-full blur-3xl -mr-28 -mt-28 pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#0055DA] opacity-10 rounded-full blur-3xl -ml-28 -mb-28 pointer-events-none" />
+          <div className="relative rounded-[40px] bg-white p-10 sm:p-16 text-center text-slate-900 overflow-hidden shadow-sm border border-slate-200/80">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-[#0055DA] opacity-[0.04] rounded-full blur-3xl -mr-28 -mt-28 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#0055DA] opacity-[0.04] rounded-full blur-3xl -ml-28 -mb-28 pointer-events-none" />
 
             <div className="relative z-10 max-w-[680px] mx-auto">
-              <span className="inline-block bg-white/[0.06] text-white border border-white/10 font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-lg mb-6">
+              <span className="inline-block bg-[#0055DA]/[0.08] text-[#0055DA] border border-[#0055DA]/20 font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-lg mb-6">
                 Start Your Tech Blueprint
               </span>
 
-              <h2 className="text-2xl sm:text-[2.2rem] font-black tracking-tight leading-tight mb-4 text-white">
-                Launch Your Custom Platform Today
+              <h2 className="text-2xl sm:text-[2.2rem] font-black tracking-tight leading-tight mb-4 text-slate-950">
+                Launch Your Custom Platform <em className="font-serif italic font-normal tracking-normal pr-0.5 text-[#0055DA]">Today</em>
               </h2>
 
-              <p className="text-[#94A3B8] text-xs sm:text-sm leading-relaxed mb-10 font-semibold">
+              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-10 font-semibold">
                 Work directly with our Bhayandar software engineers to architect static web interfaces, database syncs, or custom CRM portals. Schedule a free quote.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex w-full sm:w-auto items-center justify-center px-10 py-4 bg-[#0055DA] hover:bg-[#0044B3] shadow-[0_6px_25px_rgba(0,85,218,0.3)] text-white font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 text-xs uppercase tracking-widest"
+                  className="inline-flex w-full sm:w-auto items-center justify-center px-10 py-4 bg-[#0055DA] hover:bg-[#0044B3] shadow-[0_6px_25px_rgba(0,85,218,0.2)] text-white font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 text-xs uppercase tracking-widest"
                 >
                   Start Your Project
                 </Link>
                 <Link
                   href="/work"
-                  className="inline-flex w-full sm:w-auto items-center justify-center px-10 py-4 bg-white/5 border border-white/10 hover:border-white/30 text-white font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 text-xs uppercase tracking-widest"
+                  className="inline-flex w-full sm:w-auto items-center justify-center px-10 py-4 bg-slate-50 border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 text-xs uppercase tracking-widest"
                 >
                   See Our Case Studies
                 </Link>

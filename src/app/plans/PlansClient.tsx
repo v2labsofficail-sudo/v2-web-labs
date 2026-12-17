@@ -4,12 +4,12 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import AlternatingText from "@/components/AlternatingText";
 import ScrollReveal from "@/components/ScrollReveal";
+import PricingTiersGrid from "@/components/PricingTiersGrid";
 import { pricingCategories } from "@/lib/site-data";
 import {
   Globe,
   ShoppingCart,
   Database,
-  Check,
   ArrowRight,
   Star,
   Zap,
@@ -147,7 +147,7 @@ export default function PlansClient({ activeTab }: { activeTab: string }) {
   }, [activeTab]);
 
   return (
-    <div className="bg-[#FAFBFD] min-h-screen text-slate-900 pb-20 pt-28">
+    <div className="bg-[#FEFEF3] min-h-screen text-slate-900 pb-20 pt-28">
       {/* Top Banner Grid */}
       <section className="max-w-6xl mx-auto px-6 mb-16 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#0055DA]/[0.02] rounded-full blur-[100px] pointer-events-none -z-10" />
@@ -161,7 +161,19 @@ export default function PlansClient({ activeTab }: { activeTab: string }) {
               {currentMeta.tag}
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-[3.2rem] font-black text-slate-950 tracking-tight leading-[1.1] mb-6 font-Outfit">
-              {currentMeta.title}
+              {(() => {
+                const parts = currentMeta.title.trim().split(/\s+/);
+                if (parts.length <= 1) return currentMeta.title;
+                const lastWord = parts.pop();
+                return (
+                  <>
+                    {parts.join(" ")}{" "}
+                    <em className="font-serif italic font-normal tracking-normal pr-0.5 text-[#0055DA]">
+                      {lastWord}
+                    </em>
+                  </>
+                );
+              })()}
             </h1>
             <p className="text-slate-600 text-lg sm:text-xl font-bold font-Outfit mb-8">
               {currentMeta.subtitle}
@@ -355,114 +367,14 @@ export default function PlansClient({ activeTab }: { activeTab: string }) {
           if (category.id !== activeTab) return null;
 
           return (
-            <div key={category.id} className="relative">
-              <div
-                onScroll={handleScroll}
-                className={`flex md:grid gap-8 items-stretch mx-auto overflow-x-auto md:overflow-x-visible snap-x snap-mandatory scroll-smooth no-scrollbar pb-8 md:pb-0 px-4 md:px-0 ${
-                  category.plans.length === 2
-                    ? "md:grid-cols-2 max-w-3xl"
-                    : "md:grid-cols-3 max-w-5xl"
-                }`}
-              >
-                {category.plans.map((plan, idx) => {
-                  const isPopular = plan.popular;
-                  const isCustom = plan.price.toLowerCase().includes("custom");
-
-                  return (
-                    <div
-                      key={plan.name}
-                      id={`card-${category.id}-${idx}`}
-                      className={`snap-center snap-always shrink-0 w-[85vw] sm:w-[350px] md:w-auto relative rounded-3xl border p-8 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 select-none bg-white ${
-                        isPopular
-                          ? "border-[#0055DA] shadow-[0_20px_50px_rgba(0,85,218,0.07)] scale-[1.03] md:-translate-y-1.5 z-10"
-                          : "border-slate-200/70 shadow-[0_8px_30px_rgba(15,23,42,0.01)] hover:border-[#0055DA]/20 hover:shadow-[0_20px_40px_rgba(0,85,218,0.03)]"
-                      }`}
-                    >
-                      {isPopular && (
-                        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-gradient-to-r from-[#0055DA] to-[#0044B3] text-white text-[9px] font-black uppercase tracking-widest rounded-full shadow-[0_4px_12px_rgba(0,85,218,0.25)] border border-[#0055DA]/10">
-                          Most Popular
-                        </span>
-                      )}
-
-                      <div className="flex-1">
-                        {/* Title & Description */}
-                        <div className="mb-6">
-                          <h3 className="text-xl font-black tracking-tight text-[#0F172A] mb-2.5 font-Outfit">
-                            {plan.name}
-                          </h3>
-                          <p className="text-slate-500 text-xs font-semibold leading-relaxed mb-5 min-h-[40px]">
-                            {plan.description}
-                          </p>
-
-                          {/* Price Tag */}
-                          <div className="flex items-baseline mb-2">
-                            <span className="text-3xl sm:text-4xl font-black tracking-tight text-slate-950 font-Outfit">
-                              {plan.price}
-                            </span>
-                            {!isCustom && (
-                              <span className="text-slate-400 text-[10px] font-extrabold ml-1.5 uppercase tracking-wider">
-                                One-Time
-                              </span>
-                            )}
-                          </div>
-                        </div>
-
-                        {/* Divider */}
-                        <div className="h-px bg-slate-100 mb-6" />
-
-                        {/* Plan features checkmarks */}
-                        <ul className="space-y-4 mb-8">
-                          {plan.features.map((feature) => (
-                            <li key={feature} className="flex items-start gap-3">
-                              <div
-                                className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 ${
-                                  isPopular
-                                    ? "bg-[#0055DA]/10 text-[#0055DA]"
-                                    : "bg-slate-100 text-slate-600"
-                                }`}
-                              >
-                                <Check className="w-3.5 h-3.5" strokeWidth={3.5} />
-                              </div>
-                              <span className="text-slate-600 text-xs font-semibold leading-relaxed">
-                                {feature}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Book/Call to Action */}
-                      <Link
-                        href={`/contact?subject=${encodeURIComponent(plan.contactSubject)}&message=${encodeURIComponent(
-                          `Hi V2 Labs Global Team, I am interested in the ${plan.name} under ${category.name} (${plan.price}). I'd love to learn more and discuss our roadmap.`
-                        )}`}
-                        className={`w-full text-center py-4 rounded-2xl font-black text-xs uppercase tracking-widest transition-all duration-300 shadow-sm ${
-                          isPopular
-                            ? "bg-[#0055DA] hover:bg-[#0044B3] text-white hover:shadow-[0_10px_25px_rgba(0,85,218,0.25)]"
-                            : "bg-slate-100 hover:bg-[#0055DA] text-slate-800 hover:text-white border border-slate-200/50 hover:border-[#0055DA]/10"
-                        }`}
-                      >
-                        {plan.ctaText}
-                      </Link>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Mobile Dots Indicator */}
-              <div className="flex justify-center gap-2 mt-4 md:hidden">
-                {category.plans.map((_, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => scrollToCard(idx)}
-                    className={`w-2.5 h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      activePlanIdx === idx ? "bg-[#0055DA] w-6" : "bg-slate-300"
-                    }`}
-                    aria-label={`Go to plan ${idx + 1}`}
-                  />
-                ))}
-              </div>
-            </div>
+            <PricingTiersGrid
+              key={category.id}
+              category={category}
+              activePlanIdx={activePlanIdx}
+              onScroll={handleScroll}
+              onSelectDot={scrollToCard}
+              cardIdPrefix="card"
+            />
           );
         })}
       </section>
@@ -501,16 +413,15 @@ export default function PlansClient({ activeTab }: { activeTab: string }) {
       {/* Call to action bottom card */}
       <section className="max-w-6xl mx-auto px-6 relative z-10 select-none">
         <ScrollReveal>
-          <div className="max-w-5xl mx-auto rounded-3xl bg-slate-950 text-white p-8 sm:p-12 relative overflow-hidden shadow-[0_20px_50px_rgba(15,23,42,0.15)] flex flex-col md:flex-row items-center justify-between gap-8 border border-white/5">
+          <div className="max-w-5xl mx-auto rounded-3xl bg-white text-slate-900 p-8 sm:p-12 relative overflow-hidden shadow-sm flex flex-col md:flex-row items-center justify-between gap-8 border border-slate-200/80">
             {/* Background elements */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(0,85,218,0.15)_0%,transparent_60%)] pointer-events-none" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-[#0055DA]/5 rounded-full blur-[80px] pointer-events-none -z-10" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(0,85,218,0.04)_0%,transparent_60%)] pointer-events-none" />
 
             <div className="relative z-10 text-center md:text-left max-w-xl">
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-3 font-Outfit leading-tight">
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-3 font-Outfit leading-tight text-slate-950">
                 {currentMeta.ctaTitle}
               </h2>
-              <p className="text-slate-400 text-sm font-semibold mb-2">
+              <p className="text-slate-600 text-sm font-semibold mb-2">
                 {currentMeta.ctaSubtitle}
               </p>
               <div className="text-[10px] text-slate-500 font-extrabold uppercase tracking-widest mt-4">

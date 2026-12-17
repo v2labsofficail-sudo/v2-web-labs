@@ -3,7 +3,7 @@ import Link from "next/link";
 import { caseStudies } from "@/lib/project-data";
 import RelatedServiceLinks from "@/components/RelatedServiceLinks";
 import AlternatingText from "@/components/AlternatingText";
-import { CheckCircle2, ChevronRight, Server, Database, Globe, ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Server, Database, Globe, ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
 
 type CaseStudyPageProps = {
   params: Promise<{
@@ -26,22 +26,12 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   }
 
   return (
-    <div className="bg-white min-h-screen text-slate-900 font-Outfit relative overflow-hidden pb-24">
+    <div className="bg-[#FEFEF3] min-h-screen text-slate-900 font-Outfit relative overflow-hidden pb-24">
       {/* Background gradients */}
       <div className="absolute top-[8%] left-[5%] w-[450px] h-[450px] bg-[#111111]/[0.03] rounded-full blur-[140px] pointer-events-none select-none -z-10 animate-float" />
       <div className="absolute top-[32%] right-[5%] w-[550px] h-[550px] bg-[#2A2A2A]/[0.02] rounded-full blur-[160px] pointer-events-none select-none -z-10 animate-pulse" />
 
       <div className="max-w-[1100px] mx-auto px-6 pt-16">
-        
-        {/* Breadcrumbs */}
-        <nav className="flex items-center gap-2.5 text-xs font-bold text-slate-400 mb-8 uppercase tracking-widest relative z-10">
-          <Link href="/" className="hover:text-[#0055DA] transition-colors">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <Link href="/work" className="hover:text-[#0055DA] transition-colors">Work</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-slate-800">{project.title}</span>
-        </nav>
-
         {/* Hero Header */}
         <header className="mb-16 relative z-10">
           <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -54,7 +44,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           </div>
 
           <h1 className="text-[2.5rem] sm:text-[4rem] font-black leading-[1.08] text-slate-900 tracking-tight mb-6 max-w-[850px]">
-            {project.title}: <AlternatingText>Engineering Case Study</AlternatingText>
+            {project.title}: <AlternatingText italicLast>Engineering Case Study</AlternatingText>
           </h1>
 
           <p className="text-[#111111] text-base sm:text-lg lg:text-[1.08rem] leading-[1.8] max-w-[800px] font-medium mb-8">
@@ -222,20 +212,20 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
         {/* Contextual Link & High-Converting CTA Box */}
         <section className="relative z-10 mb-16">
-          <div className="relative rounded-[40px] bg-[#020713] p-10 sm:p-16 text-center text-white overflow-hidden shadow-2xl border border-white/5">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-[#111111] opacity-15 rounded-full blur-3xl -mr-28 -mt-28 pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#0055DA] opacity-10 rounded-full blur-3xl -ml-28 -mb-28 pointer-events-none" />
+          <div className="relative rounded-[40px] bg-white p-10 sm:p-16 text-center text-slate-900 overflow-hidden shadow-sm border border-slate-200/80">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-[#0055DA] opacity-[0.04] rounded-full blur-3xl -mr-28 -mt-28 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#0055DA] opacity-[0.04] rounded-full blur-3xl -ml-28 -mb-28 pointer-events-none" />
 
             <div className="relative z-10 max-w-[680px] mx-auto">
-              <span className="inline-block bg-white/[0.06] text-white border border-white/10 font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-lg mb-6">
+              <span className="inline-block bg-[#0055DA]/[0.08] text-[#0055DA] border border-[#0055DA]/20 font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-lg mb-6">
                 System Integration Success
               </span>
 
-              <h2 className="text-2xl sm:text-[2.2rem] font-black tracking-tight leading-tight mb-4 text-white">
-                Interested in building a similar solution?
+              <h2 className="text-2xl sm:text-[2.2rem] font-black tracking-tight leading-tight mb-4 text-slate-950">
+                Interested in building a similar <em className="font-serif italic font-normal tracking-normal pr-0.5 text-[#0055DA]">solution?</em>
               </h2>
 
-              <p className="text-[#94A3B8] text-xs sm:text-sm leading-relaxed mb-10 font-semibold">
+              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-10 font-semibold">
                 Explore our main services in {" "}
                 <Link href={project.serviceLink} className="text-[#0055DA] hover:underline font-bold">
                   {project.serviceName}
@@ -246,13 +236,13 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex w-full sm:w-auto items-center justify-center px-10 py-4 bg-[#0055DA] hover:bg-[#0044B3] shadow-[0_6px_25px_rgba(0,85,218,0.3)] text-white font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 text-xs uppercase tracking-widest"
+                  className="inline-flex w-full sm:w-auto items-center justify-center px-10 py-4 bg-[#0055DA] hover:bg-[#0044B3] shadow-[0_6px_25px_rgba(0,85,218,0.2)] text-white font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 text-xs uppercase tracking-widest"
                 >
                   Discuss Your Project
                 </Link>
                 <Link
                   href="/work"
-                  className="inline-flex w-full sm:w-auto items-center justify-center px-10 py-4 bg-white/5 border border-white/10 hover:border-white/30 text-white font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 text-xs uppercase tracking-widest"
+                  className="inline-flex w-full sm:w-auto items-center justify-center px-10 py-4 bg-slate-50 border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 text-xs uppercase tracking-widest"
                 >
                   See All Case Studies
                 </Link>

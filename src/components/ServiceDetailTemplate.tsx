@@ -32,6 +32,10 @@ export type ServiceDetailProps = {
   techStack: string[];
   faqs: FaqItem[];
   currentSlug: string;
+  parentCategory?: {
+    label: string;
+    href: string;
+  };
 };
 
 export default function ServiceDetailTemplate({
@@ -45,9 +49,10 @@ export default function ServiceDetailTemplate({
   techStack,
   faqs,
   currentSlug,
+  parentCategory,
 }: ServiceDetailProps) {
   return (
-    <div className="bg-white min-h-screen text-slate-900 font-Outfit relative overflow-hidden pb-24">
+    <div className="bg-[#FEFEF3] min-h-screen text-slate-900 font-Outfit relative overflow-hidden pb-24">
       {/* Background Soft Mesh Gradients */}
       <div className="absolute top-[6%] left-[4%] w-[450px] h-[450px] bg-[#0055DA]/[0.03] rounded-full blur-[140px] pointer-events-none select-none -z-10" />
       <div className="absolute top-[28%] right-[4%] w-[550px] h-[550px] bg-[#0055DA]/[0.02] rounded-full blur-[160px] pointer-events-none select-none -z-10" />
@@ -59,22 +64,25 @@ export default function ServiceDetailTemplate({
         {/* SECTION 1: HERO */}
         {/* ========================================================================= */}
         <header className="mb-20 relative z-10">
-          {/* Breadcrumb nav */}
-          <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6 font-medium" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[#0055DA] transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/services" className="hover:text-[#0055DA] transition-colors">Services</Link>
-            <span>/</span>
-            <span className="text-slate-900 font-semibold">{badge}</span>
-          </nav>
-
           <div className="inline-flex items-center gap-2 bg-[#0055DA]/[0.08] px-4 py-1.5 rounded-full text-[0.7rem] font-black uppercase text-[#0055DA] tracking-[0.18em] mb-6 border border-[#0055DA]/20 shadow-sm">
             <span className="w-1.5 h-1.5 bg-[#0055DA] rounded-full animate-ping"></span>
             {badge}
           </div>
 
           <h1 className="text-[2.5rem] sm:text-[3.5rem] lg:text-[4rem] font-black leading-[1.08] text-slate-950 tracking-tight mb-6 max-w-[900px]">
-            {h1}
+            {(() => {
+              const parts = h1.trim().split(/\s+/);
+              if (parts.length <= 1) return h1;
+              const lastWord = parts.pop();
+              return (
+                <>
+                  {parts.join(" ")}{" "}
+                  <em className="font-serif italic font-normal tracking-normal pr-0.5 text-[#0055DA]">
+                    {lastWord}
+                  </em>
+                </>
+              );
+            })()}
           </h1>
 
           <p className="text-lg sm:text-xl font-bold text-slate-800 mb-5 max-w-[850px] leading-snug">
@@ -220,14 +228,14 @@ export default function ServiceDetailTemplate({
         {/* ========================================================================= */}
         {/* SECTION 5: TECH STACK BADGES */}
         {/* ========================================================================= */}
-        <section className="mb-24 relative z-10 py-10 px-8 rounded-3xl bg-slate-950 text-white">
+        <section className="mb-24 relative z-10 py-10 px-8 rounded-3xl bg-white border border-slate-200/80 shadow-sm text-slate-900">
           <div className="text-center mb-6">
-            <p className="text-xs uppercase tracking-widest text-[#38BDF8] font-bold mb-2">Technologies &amp; Frameworks</p>
-            <h2 className="text-xl sm:text-2xl font-bold">Built With Modern, Production-Grade Standards</h2>
+            <p className="text-xs uppercase tracking-widest text-[#0055DA] font-bold mb-2">Technologies &amp; Frameworks</p>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-950">Built With Modern, Production-Grade Standards</h2>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             {techStack.map((tech, idx) => (
-              <span key={idx} className="px-4 py-2 bg-white/10 border border-white/20 rounded-full text-xs font-bold text-slate-200">
+              <span key={idx} className="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-xs font-bold text-slate-800">
                 {tech}
               </span>
             ))}

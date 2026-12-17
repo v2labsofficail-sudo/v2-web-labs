@@ -58,7 +58,7 @@ const FIX_OPTIONS = [
 
 export default function ProjectInquiryForm({ variant = "page", onClose }: ProjectInquiryFormProps) {
   const [currentStep, setCurrentStep] = useState(1);
-  const TOTAL_STEPS = 7;
+  const TOTAL_STEPS = 6;
 
   const [formData, setFormData] = useState({
     name: "",
@@ -104,31 +104,30 @@ export default function ProjectInquiryForm({ variant = "page", onClose }: Projec
   const validateStep = (step: number): boolean => {
     if (step === 1) {
       if (!formData.name.trim()) {
-        setErrorMessage("Please enter what we should call you.");
+        setErrorMessage("Please enter your full name.");
+        return false;
+      }
+      const phoneDigits = formData.phone.replace(/\D/g, "");
+      if (!phoneDigits || phoneDigits.length < 7) {
+        setErrorMessage("Please enter a valid mobile number.");
         return false;
       }
     } else if (step === 2) {
-      const phoneDigits = formData.phone.replace(/\D/g, "");
-      if (!phoneDigits || phoneDigits.length < 7) {
-        setErrorMessage("Please enter a valid phone number.");
-        return false;
-      }
-    } else if (step === 3) {
       if (formData.services.length === 0) {
         setErrorMessage("Please select at least one capability you are looking for.");
         return false;
       }
-    } else if (step === 4) {
+    } else if (step === 3) {
       if (!formData.industry && !formData.businessDesc.trim()) {
         setErrorMessage("Please choose your industry or write a brief business description.");
         return false;
       }
-    } else if (step === 5) {
+    } else if (step === 4) {
       if (!formData.brandName.trim()) {
         setErrorMessage("Please enter what your brand or company is called.");
         return false;
       }
-    } else if (step === 6) {
+    } else if (step === 5) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
         setErrorMessage("Please enter a valid work email address.");
@@ -138,7 +137,7 @@ export default function ProjectInquiryForm({ variant = "page", onClose }: Projec
         setErrorMessage("Please enter your current website URL.");
         return false;
       }
-    } else if (step === 7) {
+    } else if (step === 6) {
       if (!formData.adSpend) {
         setErrorMessage("Please select your monthly ad spend.");
         return false;
@@ -170,7 +169,7 @@ export default function ProjectInquiryForm({ variant = "page", onClose }: Projec
   };
 
   const handleSubmit = async () => {
-    if (!validateStep(7)) return;
+    if (!validateStep(6)) return;
 
     setSubmitting(true);
     setErrorMessage("");
@@ -367,73 +366,27 @@ export default function ProjectInquiryForm({ variant = "page", onClose }: Projec
 
       {/* Step Form Panes */}
       <div className="min-h-[290px] flex flex-col justify-start">
-        {/* STEP 1: What should we call you? */}
+        {/* STEP 1: Name & Required Mobile Number */}
         {currentStep === 1 && (
           <div>
             <h2 className="text-2xl sm:text-[28px] font-black uppercase tracking-tight text-neutral-950 leading-tight mb-2">
-              WHAT SHOULD WE CALL YOU?
+              LET&apos;S START WITH YOUR DETAILS
             </h2>
             <p className="text-neutral-600 text-sm font-medium mb-6">
-              Let’s start with your name so our team knows who we are speaking with.
+              Enter your name and mobile number so our engineering team can connect with you within 24 hours.
             </p>
-            <div className="mb-8">
-              <label className="block text-xs font-black uppercase text-neutral-900 tracking-wider mb-2">
-                Your Full Name <span style={{ color: BRAND_BLUE }}>*</span>
-              </label>
-              <input
-                type="text"
-                value={formData.name}
-                onChange={(e) => {
-                  setErrorMessage("");
-                  setFormData((prev) => ({ ...prev, name: e.target.value }));
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    handleNext();
-                  }
-                }}
-                placeholder="e.g. Alex Sharma"
-                className="w-full bg-white border-2 border-black rounded-2xl px-4 py-3.5 text-neutral-900 font-semibold placeholder:text-neutral-400 focus:outline-none text-base shadow-sm"
-                autoFocus
-              />
-            </div>
-          </div>
-        )}
-
-        {/* STEP 2: What's your phone number? */}
-        {currentStep === 2 && (
-          <div>
-            <h2 className="text-2xl sm:text-[28px] font-black uppercase tracking-tight text-neutral-950 leading-tight mb-2">
-              WHAT'S YOUR PHONE NUMBER?
-            </h2>
-            <p className="text-neutral-600 text-sm font-medium mb-6">
-              Two quick picks or a short 10-minute discovery call — let's stay in touch.
-            </p>
-            <div className="mb-8">
-              <label className="block text-xs font-black uppercase text-neutral-900 tracking-wider mb-2">
-                Mobile / WhatsApp <span style={{ color: BRAND_BLUE }}>*</span>
-              </label>
-              <div className="flex gap-2">
-                <select
-                  value={formData.phoneCode}
-                  onChange={(e) => setFormData((prev) => ({ ...prev, phoneCode: e.target.value }))}
-                  className="bg-white border-2 border-black rounded-2xl px-3 py-3.5 font-bold text-neutral-900 focus:outline-none text-sm cursor-pointer"
-                >
-                  <option value="+91">🇮🇳 +91</option>
-                  <option value="+1">🇺🇸 +1</option>
-                  <option value="+44">🇬🇧 +44</option>
-                  <option value="+971">🇦🇪 +971</option>
-                  <option value="+61">🇦🇺 +61</option>
-                  <option value="+65">🇸🇬 +65</option>
-                  <option value="+49">🇩🇪 +49</option>
-                </select>
+            <div className="space-y-5 mb-8">
+              <div>
+                <label className="block text-xs font-black uppercase text-neutral-900 tracking-wider mb-2">
+                  Your Full Name <span style={{ color: BRAND_BLUE }}>*</span>
+                </label>
                 <input
-                  type="tel"
-                  value={formData.phone}
+                  type="text"
+                  required
+                  value={formData.name}
                   onChange={(e) => {
                     setErrorMessage("");
-                    setFormData((prev) => ({ ...prev, phone: e.target.value }));
+                    setFormData((prev) => ({ ...prev, name: e.target.value }));
                   }}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
@@ -441,20 +394,58 @@ export default function ProjectInquiryForm({ variant = "page", onClose }: Projec
                       handleNext();
                     }
                   }}
-                  placeholder="98765 43210"
-                  className="flex-1 bg-white border-2 border-black rounded-2xl px-4 py-3.5 text-neutral-900 font-semibold placeholder:text-neutral-400 focus:outline-none text-base"
-                  autoFocus
+                  placeholder="e.g. Alex Sharma"
+                  className="w-full bg-white border-2 border-black rounded-2xl px-4 py-3.5 text-neutral-900 font-semibold placeholder:text-neutral-400 focus:outline-none text-base shadow-sm"
+                  autoFocus={variant === "modal"}
                 />
               </div>
-              <p className="text-[11px] text-neutral-500 mt-2 font-medium flex items-center gap-1.5">
-                <span>🔒</span> Direct contact only. Strictly zero sales spam.
-              </p>
+
+              <div>
+                <label className="block text-xs font-black uppercase text-neutral-900 tracking-wider mb-2">
+                  Mobile Number <span style={{ color: BRAND_BLUE }}>*</span>
+                </label>
+                <div className="flex gap-2">
+                  <select
+                    value={formData.phoneCode}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, phoneCode: e.target.value }))}
+                    className="bg-white border-2 border-black rounded-2xl px-3 py-3.5 font-bold text-neutral-900 focus:outline-none text-sm cursor-pointer"
+                  >
+                    <option value="+91">🇮🇳 +91</option>
+                    <option value="+1">🇺🇸 +1</option>
+                    <option value="+44">🇬🇧 +44</option>
+                    <option value="+971">🇦🇪 +971</option>
+                    <option value="+61">🇦🇺 +61</option>
+                    <option value="+65">🇸🇬 +65</option>
+                    <option value="+49">🇩🇪 +49</option>
+                  </select>
+                  <input
+                    type="tel"
+                    required
+                    value={formData.phone}
+                    onChange={(e) => {
+                      setErrorMessage("");
+                      setFormData((prev) => ({ ...prev, phone: e.target.value }));
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        handleNext();
+                      }
+                    }}
+                    placeholder="98765 43210"
+                    className="flex-1 bg-white border-2 border-black rounded-2xl px-4 py-3.5 text-neutral-900 font-semibold placeholder:text-neutral-400 focus:outline-none text-base shadow-sm"
+                  />
+                </div>
+                <p className="text-[11px] text-neutral-500 mt-2 font-medium">
+                  Required for direct project updates &amp; quick discovery call. Zero spam.
+                </p>
+              </div>
             </div>
           </div>
         )}
 
-        {/* STEP 3: What are you looking for? */}
-        {currentStep === 3 && (
+        {/* STEP 2: What are you looking for? */}
+        {currentStep === 2 && (
           <div>
             <h2 className="text-2xl sm:text-[28px] font-black uppercase tracking-tight text-neutral-950 leading-tight mb-2">
               WHAT ARE YOU LOOKING FOR?
@@ -486,8 +477,8 @@ export default function ProjectInquiryForm({ variant = "page", onClose }: Projec
           </div>
         )}
 
-        {/* STEP 4: Tell us about your business */}
-        {currentStep === 4 && (
+        {/* STEP 3: Tell us about your business */}
+        {currentStep === 3 && (
           <div>
             <h2 className="text-2xl sm:text-[28px] font-black uppercase tracking-tight text-neutral-950 leading-tight mb-2">
               TELL US ABOUT YOUR BUSINESS
@@ -541,8 +532,8 @@ export default function ProjectInquiryForm({ variant = "page", onClose }: Projec
           </div>
         )}
 
-        {/* STEP 5: What's your brand called? */}
-        {currentStep === 5 && (
+        {/* STEP 4: What's your brand called? */}
+        {currentStep === 4 && (
           <div>
             <h2 className="text-2xl sm:text-[28px] font-black uppercase tracking-tight text-neutral-950 leading-tight mb-2">
               WHAT'S YOUR BRAND CALLED?
@@ -575,8 +566,8 @@ export default function ProjectInquiryForm({ variant = "page", onClose }: Projec
           </div>
         )}
 
-        {/* STEP 6: Where can we reach you? */}
-        {currentStep === 6 && (
+        {/* STEP 5: Where can we reach you? */}
+        {currentStep === 5 && (
           <div>
             <h2 className="text-2xl sm:text-[28px] font-black uppercase tracking-tight text-neutral-950 leading-tight mb-2">
               WHERE CAN WE REACH YOU?
@@ -652,8 +643,8 @@ export default function ProjectInquiryForm({ variant = "page", onClose }: Projec
           </div>
         )}
 
-        {/* STEP 7: Where is your brand today? (Exact Replica of User Image in Blue) */}
-        {currentStep === 7 && (
+        {/* STEP 6: Where is your brand today? */}
+        {currentStep === 6 && (
           <div>
             <h2 className="text-2xl sm:text-[28px] font-black uppercase tracking-tight text-neutral-950 leading-tight mb-2">
               WHERE IS YOUR BRAND TODAY?
@@ -776,7 +767,7 @@ export default function ProjectInquiryForm({ variant = "page", onClose }: Projec
           )}
 
           <span className="text-[11px] text-neutral-400 font-semibold tracking-wider uppercase ml-auto">
-            7-STEP BRAND INQUIRY
+            6-STEP PROJECT INQUIRY
           </span>
         </div>
       </div>

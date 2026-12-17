@@ -85,6 +85,7 @@ export default function ShopifyDevelopmentPage() {
         }
       ]}
       currentSlug="shopify-development"
+      parentCategory={{ label: "Web Development", href: "/services/web-development" }}
     />
   );
 }

@@ -85,6 +85,7 @@ export default function WordPressDevelopmentPage() {
         }
       ]}
       currentSlug="wordpress-development"
+      parentCategory={{ label: "Web Development", href: "/services/web-development" }}
     />
   );
 }

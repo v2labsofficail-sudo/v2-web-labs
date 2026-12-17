@@ -257,7 +257,7 @@ export default function SaasProductPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-16 md:py-24 relative overflow-hidden select-none">
+    <div className="min-h-screen bg-[#FEFEF3] py-16 md:py-24 relative overflow-hidden select-none">
       {/* Background Soft Mesh Gradients - Premium Blue Themes */}
       <div className="absolute top-[5%] left-[-10%] w-[500px] h-[500px] bg-[#111111]/[0.035] rounded-full blur-[130px] pointer-events-none -z-10" />
       <div className="absolute top-[45%] right-[-10%] w-[600px] h-[600px] bg-[#2A2A2A]/[0.02] rounded-full blur-[150px] pointer-events-none -z-10 animate-pulse duration-[8s]" />
@@ -273,7 +273,7 @@ export default function SaasProductPage() {
               SaaS Engine Studio
             </div>
             <h1 className="text-[clamp(2.2rem,5.5vw,4.2rem)] font-black leading-[1.1] text-[#0F172A] mb-8 tracking-tight">
-              SaaS Product Development & <AlternatingText>MVP Engineering</AlternatingText>
+              SaaS Product Development & <AlternatingText italicLast>MVP Engineering</AlternatingText>
             </h1>
             <p className="text-[#111111] text-base sm:text-[1.1rem] leading-[1.7] max-w-[620px] mb-12">
               From MVPs to enterprise-grade platforms, V2 Labs Global develops high-performance software products with modern architecture, automation, and scalable infrastructure.
@@ -352,7 +352,7 @@ export default function SaasProductPage() {
         </section>
 
         {/* Client/Integration Tech Marquee Section - WIDER SPACING */}
-        <section className="w-[100vw] relative left-1/2 right-1/2 -mx-[50vw] py-10 bg-white border-y border-slate-100 overflow-hidden select-none mb-20 md:mb-28">
+        <section className="w-[100vw] relative left-1/2 right-1/2 -mx-[50vw] py-10 bg-[#FEFEF3] border-y border-slate-200/60 overflow-hidden select-none mb-20 md:mb-28">
           <div className="relative flex max-w-[100vw] overflow-hidden">
             <div className="flex animate-marquee whitespace-nowrap gap-8">
               {Array.from({ length: 2 }).map((_, i) => (
@@ -712,7 +712,7 @@ export default function SaasProductPage() {
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8 text-center">
             {stats.map((stat, idx) => (
               <div key={idx} className="flex flex-col items-center">
-                <span className="text-[2.2rem] md:text-[2.8rem] font-black text-[#111111] tracking-tight mb-1 bg-[#0055DA] hover:bg-[#0044B3] bg-clip-text text-transparent">{stat.value}</span>
+                <span className="text-[2.2rem] md:text-[2.8rem] font-black text-[#0055DA] tracking-tight mb-1">{stat.value}</span>
                 <span className="text-[#111111] text-[0.68rem] md:text-[0.75rem] font-black uppercase tracking-widest leading-snug">{stat.label}</span>
               </div>
             ))}

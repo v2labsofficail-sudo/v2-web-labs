@@ -35,7 +35,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   const standardPosts = filteredPosts.length > 1 ? filteredPosts.slice(1) : (featuredPost && query ? [] : filteredPosts);
 
   return (
-    <div className="bg-white min-h-screen text-slate-900 pb-20">
+    <div className="bg-[#FEFEF3] min-h-screen text-slate-900 pb-20">
       {/* Hero Section */}
       <ScrollReveal>
         <section className="max-w-6xl mx-auto px-6 pt-16 pb-8">
@@ -43,7 +43,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
             Insights Hub
           </p>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none max-w-4xl text-slate-900">
-            Content architecture for <AlternatingText>SEO, growth, and industry authority.</AlternatingText>
+            Content architecture for <AlternatingText italicLast>SEO, growth, and industry authority.</AlternatingText>
           </h1>
           <p className="mt-6 max-w-3xl text-slate-600 text-base sm:text-lg leading-8 font-semibold">
             Actionable articles on AI workflow systems, custom ERPs, high-performance frontend engineering, and conversion design.

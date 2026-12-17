@@ -44,7 +44,7 @@ export default function WebPlatformPage() {
   ] as const;
 
   return (
-    <div className="bg-white min-h-screen text-slate-900 font-Outfit relative overflow-hidden pb-24">
+    <div className="bg-[#FEFEF3] min-h-screen text-slate-900 font-Outfit relative overflow-hidden pb-24">
       {/* Background Soft Mesh Gradients for Premium Studio Feel */}
       <div className="absolute top-[8%] left-[5%] w-[450px] h-[450px] bg-[#111111]/[0.03] rounded-full blur-[140px] pointer-events-none select-none -z-10 animate-float" />
       <div className="absolute top-[32%] right-[5%] w-[550px] h-[550px] bg-[#2A2A2A]/[0.02] rounded-full blur-[160px] pointer-events-none select-none -z-10 animate-pulse duration-[12s]" />
@@ -64,7 +64,7 @@ export default function WebPlatformPage() {
           </div>
 
           <h1 className="text-[2.5rem] sm:text-[4rem] font-black leading-[1.08] text-slate-900 tracking-tight mb-6 max-w-[850px]">
-            High-Performance Web <AlternatingText>Development Services</AlternatingText>
+            High-Performance Web <AlternatingText italicLast>Development Services</AlternatingText>
           </h1>
 
           <p className="text-[#111111] text-base sm:text-lg lg:text-[1.08rem] leading-[1.8] max-w-[800px] font-medium">
@@ -75,6 +75,74 @@ export default function WebPlatformPage() {
         {/* ========================================================================= */}
         {/* SECTION 2: DEVELOPMENT PILLARS & TECH STACKS */}
         {/* ========================================================================= */}
+        {/* ========================================================================= */}
+        {/* CONNECTED WEB DEVELOPMENT PLATFORMS */}
+        {/* ========================================================================= */}
+        <section className="mb-20 relative z-10">
+          <div className="mb-8">
+            <div className="inline-block bg-[#0055DA]/[0.08] text-[#0055DA] px-4 py-1.5 rounded-full text-[0.7rem] font-black uppercase tracking-widest mb-3">
+              Web Platforms
+            </div>
+            <h2 className="text-2xl sm:text-[2rem] font-black text-[#0F172A] tracking-tight">
+              Choose Your Web Development Stack
+            </h2>
+            <p className="text-slate-600 text-sm mt-2 max-w-[650px]">
+              Explore our specialized engineering tracks across custom Next.js builds, WordPress, Shopify, and scalable e-commerce portals.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                name: "Custom Websites",
+                tag: "Next.js & React",
+                desc: "Sub-second custom websites engineered with modern React, clean SEO markup, and headless CMS speed.",
+                href: "/services/web-development/custom-website",
+              },
+              {
+                name: "WordPress Development",
+                tag: "Themes & WooCommerce",
+                desc: "Bespoke lightweight WordPress themes, custom plugins, headless GraphQL setups, and core security.",
+                href: "/services/web-development/wordpress",
+              },
+              {
+                name: "Shopify Development",
+                tag: "D2C & Shopify Plus",
+                desc: "Custom Liquid 2.0 storefronts, Razorpay/Cashfree integrations, ERP sync, and checkout conversion tuning.",
+                href: "/services/web-development/shopify",
+              },
+              {
+                name: "E-Commerce Platforms",
+                tag: "B2B & Multi-Vendor",
+                desc: "Custom storefronts, bulk pricing tiers, GST billing workflows, and automated shipping logistics.",
+                href: "/services/web-development/ecommerce",
+              },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group rounded-3xl border border-slate-200 bg-white p-6 flex flex-col justify-between shadow-xs hover:border-[#0055DA] hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(0,85,218,0.08)] transition-all duration-300"
+              >
+                <div>
+                  <span className="inline-block text-[10px] font-black uppercase tracking-widest text-[#0055DA] bg-[#0055DA]/[0.08] px-3 py-1 rounded-full mb-3">
+                    {item.tag}
+                  </span>
+                  <h3 className="text-lg font-black text-slate-950 group-hover:text-[#0055DA] transition-colors mb-2">
+                    {item.name}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed font-medium mb-4">
+                    {item.desc}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-900 group-hover:text-[#0055DA]">
+                  <span>Explore</span>
+                  <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <section className="mb-24 relative z-10">
           <div className="text-center md:text-left mb-12">
             <div className="inline-block bg-[#111111]/[0.08] text-[#111111] px-4 py-1.5 rounded-full text-[0.7rem] font-black uppercase tracking-widest mb-3">

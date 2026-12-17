@@ -1,39 +1,8 @@
-/* Explicit Mona Sans and Mona Sans Semi font-face declarations */
-@font-face {
-  font-family: 'Mona Sans';
-  src: url('https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2') format('woff2-variations'),
-       url('https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 900;
-  font-stretch: 75% 125%;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Mona Sans Semi';
-  src: url('https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2') format('woff2-variations'),
-       url('https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2') format('woff2');
-  font-weight: 500 700;
-  font-stretch: 75% 125%;
-  font-style: normal;
-  font-display: swap;
-}
-
 @import "tailwindcss";
 
 @theme {
   --animate-marquee: marquee 35s linear infinite;
   --animate-marquee-reverse: marquee-reverse 35s linear infinite;
-  --font-sans: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mona: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', sans-serif;
-  --font-roboto: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', sans-serif;
-  --font-montserrat: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', sans-serif;
-  --font-inter: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', sans-serif;
-  --font-league-spartan: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', sans-serif;
-  --font-outfit: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', sans-serif;
-  --font-poppins: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', sans-serif;
-  --font-system: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-webflow-icons: 'webflow-icons';
 
   @keyframes marquee {
     0% { transform: translateX(0); }
@@ -45,82 +14,93 @@
   }
 }
 
+@theme inline {
+  --font-sans: var(--font-next-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-next-display), var(--font-next-sans), sans-serif;
+  --font-heading: var(--font-next-display), var(--font-next-sans), sans-serif;
+  --font-body: var(--font-next-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-next-serif), Georgia, serif;
+  --font-outfit: var(--font-next-display), var(--font-next-sans), sans-serif;
+  --font-poppins: var(--font-next-sans), sans-serif;
+  --font-inter: var(--font-next-sans), sans-serif;
+  --font-montserrat: var(--font-next-sans), sans-serif;
+  --font-roboto: var(--font-next-sans), sans-serif;
+  --font-league-spartan: var(--font-next-display), var(--font-next-sans), sans-serif;
+  --font-mona: var(--font-next-sans), sans-serif;
+  --font-system: var(--font-next-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-webflow-icons: 'webflow-icons';
+}
+
 :root {
-  --font-mona: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', sans-serif;
-  --font-body: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', sans-serif;
-  --font-roboto: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', sans-serif;
-  --font-montserrat: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', sans-serif;
-  --font-inter: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', sans-serif;
-  --font-poppins: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', sans-serif;
+  --font-heading: var(--font-next-display), var(--font-next-sans), sans-serif;
+  --font-display: var(--font-next-display), var(--font-next-sans), sans-serif;
+  --font-body: var(--font-next-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-editorial: var(--font-next-serif), Georgia, serif;
 }
 
-*, *::before, *::after, input, button, select, textarea {
-  font-family: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+@layer base {
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #FEFEF3;
+    color: #0F172A;
+  }
+
+  input, button, select, textarea {
+    font-family: inherit;
+    font-feature-settings: inherit;
+  }
+
+  p, li, td, th, label, blockquote, figcaption {
+    font-family: var(--font-body);
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
 }
 
-.font-poppins,
-.font-inter,
-.font-montserrat,
-.font-league-spartan,
-.font-outfit,
-.font-sans,
-[class*="font-"] {
-  font-family: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+@layer utilities {
+  .font-Outfit,
+  .font-outfit,
+  .font-display,
+  .font-heading,
+  .font-league-spartan,
+  :is(p, span, div):is(.text-3xl, .text-4xl, .text-5xl, .text-6xl, .text-7xl) {
+    font-family: var(--font-display);
+  }
+
+  .font-sans,
+  .font-body,
+  .font-inter,
+  .font-poppins,
+  .font-montserrat,
+  .font-roboto,
+  .font-mona,
+  .font-system {
+    font-family: var(--font-body);
+  }
+
+  .font-serif,
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
 }
 
-html, body {
-  width: 100%;
-  min-height: 100vh;
-  overflow-x: hidden;
-  font-family: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  font-size: 16px;
-  line-height: 1.6;
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  background-color: #FFFFFF;
-  color: #0F172A;
-}
-
-/* Perfect readable p tag styling with Mona Sans */
-p {
-  font-family: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  font-weight: 400;
-  line-height: 1.65;
-  letter-spacing: -0.01em;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Mona Sans', 'Mona Sans Variable', 'Mona Sans Semi', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  letter-spacing: -0.025em;
-}
-
-/* Weight Utility Classes - Supports all variations: light, bold, semi, black */
-.font-extralight { font-weight: 200 !important; }
-.font-light { font-weight: 300 !important; }
-.font-normal { font-weight: 400 !important; }
-.font-medium { font-weight: 500 !important; }
-.font-semibold { font-weight: 600 !important; }
-.font-bold { font-weight: 700 !important; }
-.font-extrabold { font-weight: 800 !important; }
-.font-black { font-weight: 900 !important; }
-
-#hero h1 span,
-#hero h2 span {
-  background: none !important;
-  -webkit-background-clip: unset !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-
-h1:not(#hero h1) span:not(.text-white):not(.text-slate-100):not(.text-slate-200),
-h2:not(#hero h2) span:not(.text-white):not(.text-slate-100):not(.text-slate-200),
 .text-brand-gradient {
-  background: linear-gradient(to right, #0055DA, #0F172A);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #0055DA;
   display: inline-block;
 }
 

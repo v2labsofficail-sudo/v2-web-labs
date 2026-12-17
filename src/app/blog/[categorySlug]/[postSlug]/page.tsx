@@ -148,7 +148,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
   const ctaInfo = categoryCtaConfig[post.categorySlug as keyof typeof categoryCtaConfig];
 
   return (
-    <div className="bg-white min-h-screen text-slate-900 pb-24">
+    <div className="bg-[#FEFEF3] min-h-screen text-slate-900 pb-24">
       {/* Injecting SEO Schema scripts */}
       <script
         type="application/ld+json"
@@ -175,23 +175,6 @@ export default async function BlogPostPage({ params }: PostPageProps) {
       <div className="border-b border-slate-100 bg-slate-50/50">
         <ScrollReveal>
           <div className="max-w-4xl mx-auto px-6 pt-12 pb-10">
-            {/* Breadcrumbs navigation */}
-            <nav className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-400 mb-6 uppercase tracking-wider">
-              <Link href="/" className="hover:text-[#0055DA] transition-colors">Home</Link>
-              <span>/</span>
-              <Link href="/blog" className="hover:text-[#0055DA] transition-colors">Blog</Link>
-              <span>/</span>
-              {categoryInfo && (
-                <>
-                  <Link href={`/blog/category/${post.categorySlug}`} className="hover:text-[#0055DA] transition-colors">
-                    {categoryInfo.name}
-                  </Link>
-                  <span>/</span>
-                </>
-              )}
-              <span className="text-slate-500 line-clamp-1 max-w-[200px] sm:max-w-xs">{post.title}</span>
-            </nav>
-
             {/* Tags / Badges */}
             <div className="flex flex-wrap gap-2 mb-4">
               {post.tags.map((tag) => (

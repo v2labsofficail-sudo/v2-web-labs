@@ -1,9 +1,30 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, Inter, Instrument_Serif } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GoogleTagManager from "@/components/GoogleTagManager";
 import { buildOgImageUrl, siteConfig, structuredData } from "@/lib/seo";
 import "./globals.css";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-next-display",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-next-sans",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-next-serif",
+  display: "swap",
+});
 
 
 const defaultOgImage = buildOgImageUrl(
@@ -94,9 +115,11 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${plusJakartaSans.variable} ${inter.variable} ${instrumentSerif.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <GoogleTagManager gtmId={gtmId} />
         <script
           type="application/ld+json"
@@ -105,7 +128,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+      <body
+        className={`${inter.className} antialiased`}
+        style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}
+      >
         {gtmId ? (
           <noscript>
             <iframe

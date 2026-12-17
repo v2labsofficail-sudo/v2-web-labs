@@ -5,6 +5,7 @@ import AlternatingText from "@/components/AlternatingText";
 import Link from "next/link";
 import { serviceItems, pricingCategories } from "@/lib/site-data";
 import ScrollReveal from "@/components/ScrollReveal";
+import PricingTiersGrid from "@/components/PricingTiersGrid";
 import { 
   Globe, 
   Cpu, 
@@ -15,7 +16,6 @@ import {
   Target,
   ArrowRight,
   Sparkles,
-  Check,
   ShoppingCart,
   PenTool
 } from "lucide-react";
@@ -72,7 +72,7 @@ export default function ServicesPage() {
 
 
   return (
-    <div className="bg-white min-h-screen text-slate-900">
+    <div className="bg-[#FEFEF3] min-h-screen text-slate-900">
       {/* Hero Section */}
       <ScrollReveal>
         <section className="max-w-6xl mx-auto px-6 pt-20 pb-12">
@@ -80,7 +80,7 @@ export default function ServicesPage() {
             Service Hub
           </p>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none max-w-4xl text-slate-950">
-            Growth services built for product teams that need <AlternatingText>speed, clarity, and revenue impact.</AlternatingText>
+            Growth services built for product teams that need <AlternatingText italicLast>speed, clarity, and revenue impact.</AlternatingText>
           </h1>
           <p className="mt-6 max-w-3xl text-slate-700 text-base sm:text-lg leading-8 font-medium">
             V2Labs Global helps companies launch and scale with search-friendly websites,
@@ -127,17 +127,31 @@ export default function ServicesPage() {
                       </p>
                     </div>
 
-                    {/* Highlight Tags */}
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      {service.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2.5 py-1 text-xs font-extrabold bg-slate-100 text-slate-600 rounded-lg group-hover:bg-[#0055DA]/5 group-hover:text-[#0055DA] transition-colors duration-300 border border-slate-200/30"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                    {/* Highlight Tags or Connected Sub-Services */}
+                    {service.subServices && service.subServices.length > 0 ? (
+                      <div className="flex flex-wrap gap-2 mb-6">
+                        {service.subServices.map((sub) => (
+                          <Link
+                            key={sub.href}
+                            href={sub.href}
+                            className="px-3 py-1 text-xs font-extrabold bg-[#0055DA]/[0.07] text-[#0055DA] hover:bg-[#0055DA] hover:text-white rounded-lg transition-colors duration-200 border border-[#0055DA]/15"
+                          >
+                            {sub.name} &rarr;
+                          </Link>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="flex flex-wrap gap-2 mb-6">
+                        {service.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-2.5 py-1 text-xs font-extrabold bg-slate-100 text-slate-600 rounded-lg group-hover:bg-[#0055DA]/5 group-hover:text-[#0055DA] transition-colors duration-300 border border-slate-200/30"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   {/* Actions footer */}
@@ -163,24 +177,30 @@ export default function ServicesPage() {
         </section>
       </ScrollReveal>
 
-      {/* Interactive Plans Section */}
+      {/* Interactive One-Time Project Plans Section */}
       <ScrollReveal>
-        <section className="max-w-6xl mx-auto px-6 pb-32 border-t border-slate-100 pt-24">
-          <div className="text-center mb-16">
-            <p className="text-sm font-black uppercase tracking-[0.2em] text-[#0055DA] mb-4">
-              Flexible Packages
+        <section className="max-w-6xl mx-auto px-6 pb-28 border-t border-slate-200/70 pt-20">
+          <div className="text-center mb-12">
+            <p className="text-xs sm:text-sm font-black uppercase tracking-[0.2em] text-[#0055DA] mb-3">
+              One-Time Project Packages
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-none text-slate-950 mb-6">
-              Transparent plans tailored for <AlternatingText>your scale.</AlternatingText>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-slate-950 mb-4">
+              Transparent Plans Tailored{" "}
+              <span className="block sm:inline">
+                for Your{" "}
+                <em className="font-serif italic font-normal tracking-normal pr-0.5 text-[#0055DA]">
+                  Scale
+                </em>
+              </span>
             </h2>
-            <p className="max-w-2xl mx-auto text-slate-600 text-base font-semibold">
-              Select a category below to explore our standardized solution tiers. Every plan is fully custom-extensible to meet your specific roadmap needs.
+            <p className="max-w-2xl mx-auto text-slate-600 text-sm sm:text-base font-medium">
+              Clear one-time project pricing with 100% source code ownership — starting from ₹2,999 one-time.
             </p>
           </div>
 
           {/* Interactive Categories Tabs */}
-          <div className="flex justify-center mb-16">
-            <div className="inline-flex p-1.5 bg-slate-100 rounded-2xl border border-slate-200/50 shadow-inner">
+          <div className="flex justify-center mb-10">
+            <div className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 bg-white rounded-2xl border border-slate-200/80 shadow-xs">
               {pricingCategories.map((category) => {
                 const isActive = activeTab === category.id;
                 const TabIcon = category.id === "web-development" ? Globe : 
@@ -190,14 +210,15 @@ export default function ServicesPage() {
                 return (
                   <button
                     key={category.id}
+                    type="button"
                     onClick={() => setActiveTab(category.id)}
-                    className={`flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 ${
+                    className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-200 cursor-pointer ${
                       isActive
-                        ? "bg-white text-[#0055DA] shadow-[0_4px_20px_rgba(0,85,218,0.08)] border border-slate-200/20 scale-[1.02]"
-                        : "text-slate-500 hover:text-slate-900 hover:bg-white/40 cursor-pointer"
+                        ? "bg-[#0055DA] text-white shadow-xs"
+                        : "text-slate-600 hover:text-slate-950 hover:bg-slate-50"
                     }`}
                   >
-                    <TabIcon className={`w-4 h-4 transition-transform duration-300 ${isActive ? "scale-110" : ""}`} />
+                    <TabIcon className="w-4 h-4" />
                     {category.name}
                   </button>
                 );
@@ -206,15 +227,12 @@ export default function ServicesPage() {
           </div>
 
           {/* Category Description */}
-          <div className="text-center mb-12 animate-fadeIn">
+          <div className="text-center mb-10">
             {pricingCategories.map((category) => {
               if (category.id !== activeTab) return null;
               return (
                 <div key={category.id}>
-                  <p className="text-slate-600 text-sm font-extrabold uppercase tracking-widest mb-1">
-                    {category.name} Solutions
-                  </p>
-                  <p className="text-slate-500 text-sm font-semibold max-w-xl mx-auto">
+                  <p className="text-slate-500 text-sm font-medium max-w-xl mx-auto">
                     {category.description}
                   </p>
                 </div>
@@ -222,107 +240,19 @@ export default function ServicesPage() {
             })}
           </div>
 
-          {/* Tiers Grid */}
+          {/* 3-Column Tiers Grid */}
           {pricingCategories.map((category) => {
             if (category.id !== activeTab) return null;
 
             return (
-              <div key={category.id} className="relative">
-                <div
-                  onScroll={handleScroll}
-                  className="flex md:grid gap-8 md:grid-cols-3 items-stretch max-w-5xl mx-auto overflow-x-auto md:overflow-x-visible snap-x snap-mandatory scroll-smooth no-scrollbar pb-8 md:pb-0 px-4 md:px-0"
-                >
-                  {category.plans.map((plan, idx) => {
-                    const isPopular = plan.popular;
-                    return (
-                      <div
-                        key={plan.name}
-                        id={`service-card-${category.id}-${idx}`}
-                        className={`snap-center snap-always shrink-0 w-[85vw] sm:w-[350px] md:w-auto relative rounded-3xl border p-8 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 select-none bg-white ${
-                          isPopular
-                            ? "border-[#0055DA] shadow-[0_20px_50px_rgba(0,85,218,0.08)] scale-[1.03] md:-translate-y-1.5 z-10"
-                            : "border-slate-200/80 shadow-[0_10px_30px_rgba(15,23,42,0.01)] hover:border-[#0055DA]/20 hover:shadow-[0_20px_40px_rgba(0,85,218,0.04)]"
-                        }`}
-                      >
-                        {isPopular && (
-                          <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-[#0055DA] to-[#0044B3] text-white text-[10px] font-black uppercase tracking-widest rounded-full shadow-[0_4px_12px_rgba(0,85,218,0.25)] border border-[#0055DA]/20">
-                            Most Popular
-                          </span>
-                        )}
-
-                        <div className="flex-1">
-                          {/* Title and Price */}
-                          <div className="mb-6">
-                            <h3 className="text-xl font-black tracking-tight text-slate-900 mb-2 font-Outfit">
-                              {plan.name}
-                            </h3>
-                            <p className="text-slate-500 text-xs font-semibold leading-relaxed mb-4 min-h-[40px]">
-                              {plan.description}
-                            </p>
-                            <div className="flex items-baseline">
-                              <span className="text-3xl sm:text-4xl font-black tracking-tight text-slate-950">
-                                {plan.price}
-                              </span>
-                              {plan.price.startsWith("$") && (
-                                <span className="text-slate-400 text-xs font-bold ml-1.5 uppercase tracking-wider">
-                                  / Project
-                                </span>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* Divider */}
-                          <div className="h-px bg-slate-100 mb-6" />
-
-                          {/* Features List */}
-                          <ul className="space-y-4 mb-8">
-                            {plan.features.map((feature) => (
-                              <li key={feature} className="flex items-start gap-3">
-                                <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 ${
-                                  isPopular ? "bg-[#0055DA]/10 text-[#0055DA]" : "bg-slate-100 text-slate-600"
-                                }`}>
-                                  <Check className="w-3.5 h-3.5" strokeWidth={3} />
-                                </div>
-                                <span className="text-slate-600 text-xs font-semibold leading-relaxed">
-                                  {feature}
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        {/* Call to action */}
-                        <Link
-                          href={`/contact?subject=${encodeURIComponent(plan.contactSubject)}&message=${encodeURIComponent(
-                            `Hi V2 Labs Global Team, I am interested in the ${plan.name} under ${category.name} (${plan.price}). I'd love to learn more and discuss our roadmap.`
-                          )}`}
-                          className={`w-full text-center py-4 rounded-2xl font-black text-xs uppercase tracking-widest transition-all duration-300 shadow-sm ${
-                            isPopular
-                              ? "bg-[#0055DA] hover:bg-[#0044B3] text-white hover:shadow-[0_10px_25px_rgba(0,85,218,0.25)]"
-                              : "bg-slate-100 text-slate-800 hover:bg-[#0055DA] hover:text-white border border-slate-200/50 hover:border-[#0055DA]"
-                          }`}
-                        >
-                          {plan.ctaText}
-                        </Link>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* Mobile Dots Indicator */}
-                <div className="flex justify-center gap-2 mt-4 md:hidden">
-                  {category.plans.map((_, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => scrollToCard(idx)}
-                      className={`w-2.5 h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                        activePlanIdx === idx ? "bg-[#0055DA] w-6" : "bg-slate-300"
-                      }`}
-                      aria-label={`Go to plan ${idx + 1}`}
-                    />
-                  ))}
-                </div>
-              </div>
+              <PricingTiersGrid
+                key={category.id}
+                category={category}
+                activePlanIdx={activePlanIdx}
+                onScroll={handleScroll}
+                onSelectDot={scrollToCard}
+                cardIdPrefix="service-card"
+              />
             );
           })}
         </section>

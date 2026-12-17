@@ -1,16 +1,17 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight, Bot, Globe, Layers, PhoneCall, TrendingUp } from "lucide-react";
 import { buildFaqJsonLd, siteConfig } from "@/lib/seo";
 import ScrollReveal from "@/components/ScrollReveal";
 import AlternatingText from "@/components/AlternatingText";
-import OurServicesBanner from "@/components/OurServicesBanner";
+import ServicesFanCarousel from "@/components/ServicesFanCarousel";
 import WhyChooseUsSection from "@/components/WhyChooseUsSection";
+import ClientTestimonials from "@/components/ClientTestimonials";
 import {
   AnimatedHubImage,
   AnimatedLaptopImage,
   DigitalDominanceShowcase,
-  HeroFloatingPills,
   HomeFaqAccordion,
   MouseTrackingAnimation,
 } from "@/components/HomeClientWidgets";
@@ -50,54 +51,6 @@ const HOME_FAQS = [
     question: "How does V2 Labs Global handle pricing and ongoing support?",
     answer:
       "We offer transparent milestone-based project pricing and optional monthly support retainers. Post-launch plans cover security patches, server monitoring, feature updates, and performance checks.",
-  },
-];
-
-const CORE_SERVICE_CARDS = [
-  {
-    title: "Custom Website Development",
-    badge: "🌐",
-    description:
-      "We build responsive websites using Next.js, React, TypeScript, and WordPress. Each site targets sub-second loads, clean semantic HTML, and strong Core Web Vitals.",
-    links: [
-      { label: "Custom Website Development in Mumbai", href: "/services/website-development" },
-      { label: "Custom WordPress Engineering", href: "/services/wordpress-development" },
-    ],
-  },
-  {
-    title: "E-Commerce Website Development",
-    badge: "🛍️",
-    description:
-      "We create high-converting online stores on Shopify and headless storefronts. Builds connect Indian payment gateways, shipping APIs, and live inventory sync.",
-    links: [{ label: "Shopify & E-Commerce Development", href: "/services/shopify-development" }],
-  },
-  {
-    title: "AI Automation Services",
-    badge: "🤖",
-    description:
-      "We design AI automation workflows, WhatsApp assistants, and LLM tools. Teams use these systems to qualify leads, route tickets, and cut manual data entry.",
-    links: [{ label: "AI Automation & Agent Solutions", href: "/services/ai-automation" }],
-  },
-  {
-    title: "ERP Software Development",
-    badge: "📊",
-    description:
-      "We engineer custom ERP software for billing, warehouse tracking, procurement, and staff workflows. You avoid recurring per-seat license fees as your company scales.",
-    links: [{ label: "Custom ERP Software Development", href: "/services/erp-development" }],
-  },
-  {
-    title: "CRM Development Services",
-    badge: "🧩",
-    description:
-      "Our custom CRM systems organize customer records, sales pipelines, and automated follow-ups. Sales teams track deals cleanly without paying for bloated third-party seats.",
-    links: [{ label: "Custom CRM Platform Development", href: "/services/crm-development" }],
-  },
-  {
-    title: "SaaS & Custom Software Development",
-    badge: "🚀",
-    description:
-      "We build multi-tenant SaaS MVPs, REST APIs, and role-based cloud dashboards. Founders launch reliable products in structured sprints with clean TypeScript codebases.",
-    links: [{ label: "SaaS & MVP Product Engineering", href: "/services/saas-development" }],
   },
 ];
 
@@ -213,8 +166,8 @@ export default function Home() {
   };
 
   return (
-    <div className="w-full relative overflow-hidden bg-white">
-      <div className="absolute inset-0 bg-white -z-20 pointer-events-none" />
+    <div className="w-full relative overflow-hidden bg-[#FEFEF3]">
+      <div className="absolute inset-0 bg-[#FEFEF3] -z-20 pointer-events-none" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -225,87 +178,175 @@ export default function Home() {
       {/* HERO */}
       <section
         id="hero"
-        className="relative overflow-hidden text-white pt-6 sm:pt-10 pb-14 sm:pb-18 lg:pb-20 select-none border-b border-white/10"
-        style={{
-          background:
-            "radial-gradient(circle at 18% 25%, rgba(255, 255, 255, 0.18) 0%, transparent 48%), radial-gradient(circle at 85% 75%, rgba(0, 32, 110, 0.45) 0%, transparent 55%), #0055DA",
-        }}
+        className="relative overflow-hidden text-slate-900 pt-24 sm:pt-28 pb-12 sm:pb-16 lg:pb-20 select-none border-b border-slate-200/70 bg-[#DCECF7]"
       >
-        <div
-          className="absolute inset-0 pointer-events-none opacity-15"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(255, 255, 255, 0.8) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.8) 1px, transparent 1px)",
-            backgroundSize: "3.5rem 3.5rem",
-          }}
+        <Image
+          src="/images/hero-sky-bg.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center pointer-events-none select-none"
         />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#FEFEF3] pointer-events-none"
+        />
+
         <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="order-1 lg:col-span-7 flex flex-col items-start text-left pt-0">
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-black text-white leading-[1.12] tracking-tight mb-4 drop-shadow-sm">
-                <span className="block text-white">Web &amp; Software Development </span>
-                <span className="inline-block mt-2 px-4 py-1.5 rounded-2xl bg-white text-black font-black shadow-[0_12px_28px_rgba(0,0,0,0.35)] border-2 border-black/10">
-                  Company in Mumbai, India
+          {/* Top-Center Display Headline */}
+          <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-14">
+            <h1 className="text-[clamp(2.3rem,5.2vw,4.45rem)] font-extrabold text-slate-950 leading-[1.06] tracking-[-0.03em]">
+              <span className="block">Web &amp; Software Engineering.</span>
+              <span className="block mt-1">
+                Built for Business{" "}
+                <em className="font-serif italic font-normal tracking-normal pr-1 text-[#0055DA]">
+                  Growth
+                </em>
+              </span>
+            </h1>
+          </div>
+
+          {/* 3-Zone Editorial Web Agency Layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
+            {/* Bottom-Left: Agency Copy & Pill CTA */}
+            <div className="order-2 lg:order-1 lg:col-span-3 flex flex-col items-start text-left pb-2">
+              <p className="text-sm sm:text-[0.95rem] text-slate-700 leading-relaxed mb-6 max-w-[300px]">
+                <strong className="font-bold text-slate-950">Discover custom web platforms</strong>,
+                AI workflow systems, and ERP/CRM software built in Mumbai for speed, SEO, and lasting scale.
+              </p>
+
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-3.5 bg-white hover:bg-slate-50 text-slate-950 font-semibold text-sm pl-5 pr-2 py-2 rounded-full border border-slate-200/90 shadow-[0_10px_28px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_34px_rgba(0,85,218,0.12)] hover:-translate-y-0.5 transition-all duration-300"
+              >
+                <span>Start your project</span>
+                <span className="w-8 h-8 rounded-full bg-[#0055DA] text-white flex items-center justify-center shrink-0">
+                  <ArrowRight className="w-4 h-4" />
                 </span>
-              </h1>
+              </Link>
 
-              <p className="text-lg sm:text-xl md:text-2xl font-bold text-blue-100 mb-4 leading-snug max-w-2xl">
-                Custom Websites, AI Automation, ERP &amp; CRM Software Built for Business Growth
-              </p>
-
-              <p className="text-blue-50 text-sm sm:text-base leading-relaxed max-w-2xl mb-8">
-                Based in Mira Bhayandar, V2 Labs Global engineers fast custom websites, Shopify stores, autonomous AI agents, and custom ERP and CRM platforms for businesses across Mumbai and India.
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 w-full sm:w-auto">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-9 py-4 bg-white hover:bg-neutral-100 text-neutral-950 font-black text-sm uppercase tracking-wider rounded-full shadow-[0_14px_30px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 transition-all duration-300 border-2 border-white"
-                >
-                  <span>Schedule a Free Project Consultation</span>
+              <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-500">
+                <Link href="/plans" className="hover:text-[#0055DA] transition-colors">
+                  Plans &amp; Pricing &rarr;
                 </Link>
-
-                <Link
-                  href="/plans"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-neutral-950 hover:bg-black text-white font-bold text-sm uppercase tracking-wider rounded-full border-2 border-neutral-900 hover:border-white/50 shadow-[0_10px_24px_rgba(0,0,0,0.3)] hover:-translate-y-0.5 transition-all duration-300"
-                >
-                  <span>Compare Development Plans &amp; Pricing</span>
-                </Link>
-
                 <a
                   href="https://wa.me/917021827910?text=Hi%20V2%20Labs%20Global,%20I%20would%20like%20to%20discuss%20a%20project"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider rounded-full border border-white/30 backdrop-blur-md shadow-sm transition-all duration-300 hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-1.5 hover:text-[#0055DA] transition-colors"
                 >
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                   <span>WhatsApp Us</span>
                 </a>
               </div>
             </div>
 
-            <div className="order-2 lg:col-span-5 relative flex justify-center lg:justify-end items-start mt-8 lg:mt-0 lg:-translate-y-6 xl:-translate-y-10">
-              <div className="relative w-[280px] sm:w-[340px] lg:w-[400px] xl:w-[420px] aspect-[3/4] flex items-end justify-center select-none">
-                <div className="relative z-10 w-full h-full flex items-end justify-center overflow-visible pointer-events-none">
-                  <Image
-                    src="/images/hero_model_v2_transparent.png"
-                    alt="V2 Labs Global Web and Software Engineering Team in Mumbai"
-                    width={896}
-                    height={1200}
-                    priority
-                    className="w-full h-full object-contain object-bottom select-none drop-shadow-[0_20px_35px_rgba(0,0,0,0.35)]"
-                    sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 420px"
-                  />
+            {/* Center: Beanbag Celebration Visual */}
+            <div className="order-1 lg:order-2 lg:col-span-6 relative flex flex-col items-center justify-end">
+              <div className="relative z-10 flex flex-col items-center justify-end w-full">
+                <Image
+                  src="/images/hero-beanbag-cutout.png"
+                  alt="V2 Labs Global Web and Software Agency"
+                  width={760}
+                  height={820}
+                  priority
+                  sizes="(max-width: 640px) 320px, (max-width: 1024px) 440px, 500px"
+                  className="w-full max-w-[320px] sm:max-w-[420px] lg:max-w-[470px] h-auto object-contain select-none"
+                />
+                <div
+                  aria-hidden="true"
+                  className="w-[58%] h-5 -mt-2 rounded-full pointer-events-none"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse at center, rgba(15, 23, 42, 0.16) 0%, rgba(15, 23, 42, 0) 72%)",
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Bottom-Right: Solid White Agency Card */}
+            <div className="order-3 lg:col-span-3 flex justify-start lg:justify-end">
+              <div className="w-full lg:max-w-[290px] rounded-[28px] bg-white border border-slate-200 shadow-[0_20px_50px_rgba(15,23,42,0.08)] p-5 sm:p-6 text-left">
+                {/* Overlapping Capability Badges */}
+                <div className="flex items-center -space-x-2 mb-5">
+                  <span className="w-9 h-9 rounded-full bg-blue-50 border-2 border-white flex items-center justify-center text-[#0055DA] shadow-xs">
+                    <Globe className="w-4 h-4" />
+                  </span>
+                  <span className="w-9 h-9 rounded-full bg-emerald-50 border-2 border-white flex items-center justify-center text-emerald-600 shadow-xs">
+                    <Bot className="w-4 h-4" />
+                  </span>
+                  <span className="w-9 h-9 rounded-full bg-indigo-50 border-2 border-white flex items-center justify-center text-indigo-600 shadow-xs">
+                    <Layers className="w-4 h-4" />
+                  </span>
+                  <span className="w-9 h-9 rounded-full bg-amber-50 border-2 border-white flex items-center justify-center text-amber-600 shadow-xs">
+                    <TrendingUp className="w-4 h-4" />
+                  </span>
                 </div>
-                <HeroFloatingPills />
+
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-950 leading-[1.15] tracking-tight mb-2">
+                  Scale your
+                  <br />
+                  Digital{" "}
+                  <em className="font-serif italic font-normal text-[#0055DA]">
+                    Presence
+                  </em>
+                </h2>
+
+                <p className="text-xs sm:text-[0.8rem] text-slate-600 leading-relaxed mb-5">
+                  Websites, Shopify stores, AI agents, and custom ERP &amp; CRM systems engineered to convert.
+                </p>
+
+                <div className="h-1.5 w-full bg-slate-200/80 rounded-full overflow-hidden">
+                  <div className="h-full w-2/3 bg-[#0055DA] rounded-full" />
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* TRUSTED BY MARQUEE (2x for seamless CSS loop, second track aria-hidden) */}
+      <div className="border-b border-slate-200/60 bg-[#FEFEF3] py-8 md:py-10 relative overflow-hidden">
+        <div className="text-center mb-4 px-4">
+          <p className="text-sm sm:text-base font-bold tracking-widest text-[#111111] uppercase">
+            Brands &amp; Products We Have Worked With
+          </p>
+        </div>
+        <div className="relative flex max-w-[100vw] overflow-hidden">
+          <div className="absolute left-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-r from-[#FEFEF3] via-[#FEFEF3]/90 to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-l from-[#FEFEF3] via-[#FEFEF3]/90 to-transparent z-10 pointer-events-none" />
+          <div className="flex animate-marquee whitespace-nowrap items-center py-4">
+            {[0, 1].map((pass) =>
+              PARTNER_COMPANIES.map((company) => {
+                let logoHeight = "h-10 sm:h-12 md:h-14";
+                if (company.name === "Caldreplus") logoHeight = "h-12 sm:h-15 md:h-18";
+                else if (company.name === "Naya-Job") logoHeight = "h-14 sm:h-18 md:h-22";
+                return (
+                  <div
+                    key={`${pass}-${company.name}`}
+                    aria-hidden={pass === 1 ? true : undefined}
+                    className="mx-6 md:mx-10 flex items-center justify-center shrink-0 w-32 sm:w-40 md:w-48 h-16 sm:h-20 transition-all duration-300 select-none grayscale opacity-60 hover:grayscale-0 hover:opacity-100"
+                  >
+                    <Image
+                      src={company.logo}
+                      alt={pass === 0 ? `${company.name} logo` : ""}
+                      width={180}
+                      height={80}
+                      loading="lazy"
+                      style={{ width: "auto", height: "auto" }}
+                      className={`${logoHeight} object-contain`}
+                    />
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </div>
+      </div>
+
       {/* SECTION 1: INTRO */}
-      <section className="py-10 md:py-14 relative bg-white overflow-hidden border-b border-slate-100">
+      <section className="py-10 md:py-14 relative bg-[#FEFEF3] overflow-hidden border-b border-slate-200/60">
         <div className="max-w-[1200px] mx-auto px-4 flex flex-col md:flex-row items-center gap-12 lg:gap-20">
           <div className="flex-1 relative flex justify-center">
             <AnimatedHubImage />
@@ -341,85 +382,12 @@ export default function Home() {
       </section>
 
       <ScrollReveal>
-        <OurServicesBanner />
-      </ScrollReveal>
-
-      {/* SECTION 2: SERVICES */}
-      <ScrollReveal>
-        <section className="py-14 sm:py-20 bg-slate-50 border-t border-slate-200/60 relative overflow-hidden">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
-            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 bg-[#0055DA]/[0.08] px-4 py-1.5 rounded-full text-[0.7rem] font-black uppercase text-[#0055DA] tracking-[0.18em] mb-4 border border-[#0055DA]/20">
-                End-To-End Tech Capabilities
-              </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black text-slate-950 tracking-tight leading-tight mb-4">
-                Web, E-Commerce, AI, ERP, and CRM Development Services
-              </h2>
-              <p className="text-slate-700 text-base sm:text-lg leading-relaxed">
-                We deliver full-cycle web platforms, e-commerce stores, AI workflow automations, and custom enterprise tools built for measurable business outcomes.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-              {CORE_SERVICE_CARDS.map((service) => (
-                <article
-                  key={service.title}
-                  className="bg-white p-7 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-[#0055DA]/30 transition-all duration-300 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-12 h-12 rounded-2xl bg-[#0055DA]/10 text-[#0055DA] flex items-center justify-center font-black text-xl mb-5" aria-hidden="true">
-                      {service.badge}
-                    </div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-3 tracking-tight">
-                      {service.title}
-                    </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed mb-5">
-                      {service.description}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-3">
-                    {service.links.map((lnk) => (
-                      <Link
-                        key={lnk.href}
-                        href={lnk.href}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0055DA] uppercase tracking-wider hover:underline"
-                      >
-                        {lnk.label} &rarr;
-                      </Link>
-                    ))}
-                  </div>
-                </article>
-              ))}
-
-              <article className="bg-white p-7 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-[#0055DA]/30 transition-all duration-300 flex flex-col justify-between md:col-span-2 lg:col-span-3">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                  <div className="max-w-2xl">
-                    <div className="w-12 h-12 rounded-2xl bg-[#0055DA]/10 text-[#0055DA] flex items-center justify-center font-black text-xl mb-5" aria-hidden="true">
-                      📈
-                    </div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-3 tracking-tight">
-                      SEO &amp; Digital Growth
-                    </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">
-                      Improve organic visibility across Google Search and local Map Packs with technical SEO audits, schema markup, and structured content built for Mumbai and India markets.
-                    </p>
-                  </div>
-                  <Link
-                    href="/services/seo-services"
-                    className="inline-flex px-8 py-3.5 bg-[#0055DA] hover:bg-[#0047C2] text-white font-bold text-sm uppercase tracking-wider rounded-full shrink-0 shadow-md transition-all"
-                  >
-                    Technical SEO &amp; Local Growth &rarr;
-                  </Link>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
+        <ServicesFanCarousel />
       </ScrollReveal>
 
       {/* VISUAL SHOWCASE: ENGINEERING IMPACT */}
       <ScrollReveal>
-        <section className="py-10 md:py-14 bg-white relative overflow-hidden border-t border-slate-100">
+        <section className="py-10 md:py-14 bg-[#FEFEF3] relative overflow-hidden border-t border-slate-200/60">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-10 sm:gap-12 lg:gap-16">
             <div className="flex-1 relative flex justify-center w-full max-w-[580px] lg:max-w-none">
               <AnimatedLaptopImage />
@@ -427,7 +395,7 @@ export default function Home() {
             <div className="flex-1 w-full max-w-[580px] lg:max-w-none lg:pl-10">
               <p className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A] tracking-tight leading-[1.1] mb-6">
                 Extend Your{" "}
-                <AlternatingText>Engineering Impact</AlternatingText>
+                <AlternatingText italicLast>Engineering Impact</AlternatingText>
               </p>
               <p className="text-lg text-[#111111] mb-8 font-medium leading-relaxed max-w-[500px]">
                 Integrate custom analytics, automated CI/CD pipelines, and real-time uptime monitoring directly into your business applications.
@@ -461,11 +429,11 @@ export default function Home() {
 
       {/* VISUAL SHOWCASE: DIGITAL DOMINANCE */}
       <ScrollReveal>
-        <section className="py-10 md:py-14 bg-white text-slate-900 overflow-hidden border-t border-slate-100">
+        <section className="py-10 md:py-14 bg-[#FEFEF3] text-slate-900 overflow-hidden border-t border-slate-200/60">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-8 md:mb-10">
-              <p className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tighter uppercase font-Outfit text-slate-900">
-                Digital <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0055DA] to-[#0284C7]">Dominance.</span>
+              <p className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tighter uppercase font-Outfit text-slate-950">
+                Digital <span className="text-[#0055DA]">Dominance.</span>
               </p>
               <p className="text-slate-600 max-w-3xl mx-auto text-sm md:text-base leading-relaxed font-poppins font-medium">
                 From <strong className="text-slate-900 font-bold">Custom Web Development</strong> to <strong className="text-slate-900 font-bold">Performance Marketing</strong>, V2 Labs Global builds integrated growth systems tailored to your revenue goals.
@@ -483,7 +451,7 @@ export default function Home() {
 
       {/* SECTION 4: OUR PROCESS */}
       <ScrollReveal>
-        <section id="process" className="py-14 sm:py-20 bg-slate-50 border-t border-slate-200/60 relative overflow-hidden">
+        <section id="process" className="py-14 sm:py-20 bg-[#FEFEF3] border-t border-slate-200/60 relative overflow-hidden">
           <MouseTrackingAnimation />
           <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
             <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
@@ -513,48 +481,9 @@ export default function Home() {
         </section>
       </ScrollReveal>
 
-      {/* TRUSTED BY MARQUEE (2x for seamless CSS loop, second track aria-hidden) */}
-      <div className="border-y border-slate-100 bg-white py-8 md:py-10 relative overflow-hidden">
-        <div className="text-center mb-4 px-4">
-          <p className="text-sm sm:text-base font-bold tracking-widest text-[#111111] uppercase">
-            Brands &amp; Products We Have Worked With
-          </p>
-        </div>
-        <div className="relative flex max-w-[100vw] overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-r from-white via-white/90 to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-l from-white via-white/90 to-transparent z-10 pointer-events-none" />
-          <div className="flex animate-marquee whitespace-nowrap items-center py-4">
-            {[0, 1].map((pass) =>
-              PARTNER_COMPANIES.map((company) => {
-                let logoHeight = "h-10 sm:h-12 md:h-14";
-                if (company.name === "Caldreplus") logoHeight = "h-12 sm:h-15 md:h-18";
-                else if (company.name === "Naya-Job") logoHeight = "h-14 sm:h-18 md:h-22";
-                return (
-                  <div
-                    key={`${pass}-${company.name}`}
-                    aria-hidden={pass === 1 ? true : undefined}
-                    className="mx-6 md:mx-10 flex items-center justify-center shrink-0 w-32 sm:w-40 md:w-48 h-16 sm:h-20 transition-all duration-300 select-none grayscale opacity-60 hover:grayscale-0 hover:opacity-100"
-                  >
-                    <Image
-                      src={company.logo}
-                      alt={pass === 0 ? `${company.name} logo` : ""}
-                      width={180}
-                      height={80}
-                      loading="lazy"
-                      style={{ width: "auto", height: "auto" }}
-                      className={`${logoHeight} object-contain`}
-                    />
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </div>
-      </div>
-
       {/* SECTION 5: INDUSTRIES WE SERVE */}
       <ScrollReveal>
-        <section id="industries" className="py-10 md:py-14 bg-white px-4 md:px-12 lg:px-24 border-t border-slate-100">
+        <section id="industries" className="py-10 md:py-14 bg-[#FEFEF3] px-4 md:px-12 lg:px-24 border-t border-slate-200/60">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-8 md:mb-10">
               <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4">
@@ -595,16 +524,16 @@ export default function Home() {
 
       {/* LOCAL PRESENCE */}
       <ScrollReveal>
-        <section className="py-14 sm:py-20 bg-slate-900 text-white relative overflow-hidden">
+        <section className="py-14 sm:py-20 bg-[#FEFEF3] border-t border-slate-200/80 text-slate-900 relative overflow-hidden">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
             <div className="max-w-3xl mb-10">
-              <div className="inline-flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full text-[0.7rem] font-black uppercase text-blue-200 tracking-[0.18em] mb-4 border border-white/20">
+              <div className="inline-flex items-center gap-2 bg-[#0055DA]/[0.08] px-4 py-1.5 rounded-full text-[0.7rem] font-black uppercase text-[#0055DA] tracking-[0.18em] mb-4 border border-[#0055DA]/20">
                 Local Presence &bull; Regional Reach
               </div>
-              <p className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black text-white tracking-tight leading-tight mb-4">
-                Serving Businesses Across Mumbai and Maharashtra
+              <p className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black text-slate-950 tracking-tight leading-tight mb-4">
+                Serving Businesses Across Mumbai and <em className="font-serif italic font-normal tracking-normal pr-0.5 text-[#0055DA]">Maharashtra</em>
               </p>
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+              <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
                 Headquartered in Mira Bhayandar, V2 Labs Global delivers custom software development, e-commerce engineering, and technical SEO across the Mumbai Metropolitan Region and pan-India.
               </p>
             </div>
@@ -616,27 +545,32 @@ export default function Home() {
                 "Kurla", "Mumbai Central", "Grant Road", "Mahim", "Vapi", "Gujarat",
                 "Thane", "Navi Mumbai", "Pune", "Nashik", "Maharashtra", "Pan India",
               ].map((loc) => (
-                <div key={loc} className="bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-center text-xs font-bold text-slate-200">
+                <div key={loc} className="bg-slate-50 border border-slate-200/80 rounded-2xl px-4 py-3 text-center text-xs font-bold text-slate-800 hover:border-[#0055DA]/30 transition-colors">
                   📍 {loc}
                 </div>
               ))}
             </div>
 
-            <div className="mt-10 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
-              <p className="text-sm text-slate-300">
+            <div className="mt-10 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6">
+              <p className="text-sm text-slate-600">
                 Looking for a software engineering partner in Mumbai?
               </p>
               <div className="flex gap-4">
-                <Link href="/locations/mira-bhayandar" className="text-xs font-bold uppercase tracking-wider text-white hover:text-blue-300 transition-colors">
+                <Link href="/locations/mira-bhayandar" className="text-xs font-bold uppercase tracking-wider text-slate-900 hover:text-[#0055DA] transition-colors">
                   Mira Bhayandar Office Details &rarr;
                 </Link>
-                <Link href="/request-a-demo" className="text-xs font-bold uppercase tracking-wider text-[#38BDF8] hover:text-white transition-colors">
+                <Link href="/request-a-demo" className="text-xs font-bold uppercase tracking-wider text-[#0055DA] hover:text-[#0044B3] transition-colors">
                   Request a Live Product Walkthrough &rarr;
                 </Link>
               </div>
             </div>
           </div>
         </section>
+      </ScrollReveal>
+
+      {/* CLIENT TESTIMONIALS */}
+      <ScrollReveal>
+        <ClientTestimonials />
       </ScrollReveal>
 
       {/* SECTION 6: FAQ */}
@@ -648,7 +582,7 @@ export default function Home() {
                 FAQ
               </p>
               <h2 className="text-[2.2rem] lg:text-[2.8rem] font-extrabold text-[#0F172A] tracking-tight leading-tight mb-4">
-                Frequently Asked <AlternatingText>Questions</AlternatingText>
+                Frequently Asked <AlternatingText italicLast>Questions</AlternatingText>
               </h2>
               <p className="text-[1.05rem] text-[#111111] max-w-[620px] mx-auto leading-[1.6]">
                 Clear answers about our development timelines, ERP and CRM capabilities, code ownership, and pricing.
@@ -661,35 +595,68 @@ export default function Home() {
 
       {/* SECTION 7: CALL TO ACTION */}
       <ScrollReveal>
-        <section className="py-14 sm:py-20 bg-gradient-to-r from-[#0055DA] to-[#003899] text-white text-center relative overflow-hidden">
-          <div className="max-w-4xl mx-auto px-5 sm:px-8">
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black tracking-tight leading-tight mb-4">
-              Start Your Web or Software Project Today
-            </h2>
-            <p className="text-blue-100 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
-              Need a fast website, e-commerce storefront, AI workflow, or custom ERP/CRM system? Reach our Mira Bhayandar team at contact@v2labsglobal.com or +91 7021827910.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/contact"
-                className="px-8 py-4 bg-white text-slate-950 hover:bg-neutral-100 font-black text-sm uppercase tracking-wider rounded-full shadow-lg transition-transform hover:-translate-y-0.5"
-              >
-                Get Your Custom Project Quote
-              </Link>
-              <Link
-                href="/plans"
-                className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold text-sm uppercase tracking-wider rounded-full transition-transform hover:-translate-y-0.5"
-              >
-                View Retainers &amp; Project Packages
-              </Link>
-              <a
-                href="https://wa.me/917021827910"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm uppercase tracking-wider rounded-full transition-transform hover:-translate-y-0.5"
-              >
-                Chat on WhatsApp
-              </a>
+        <section className="relative overflow-hidden bg-gradient-to-r from-[#1E6BFF] to-[#0055DA] text-white pt-10 sm:pt-12 lg:pt-10 pb-0">
+          {/* Subtle technical blueprint lines matching CTA banner */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none opacity-10"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(255, 255, 255, 0.7) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.7) 1px, transparent 1px)",
+              backgroundSize: "4.5rem 4.5rem",
+            }}
+          />
+
+          <div className="relative z-10 max-w-[1220px] mx-auto px-5 sm:px-8 lg:px-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              {/* Left: Model Cutout anchored flush to bottom */}
+              <div className="order-2 lg:order-1 lg:col-span-5 flex justify-center lg:justify-start items-end self-end">
+                <Image
+                  src="/images/cta-model-cutout.png"
+                  alt="V2 Labs Global Client Success and Engineering"
+                  width={682}
+                  height={980}
+                  loading="lazy"
+                  sizes="(max-width: 640px) 260px, (max-width: 1024px) 320px, 380px"
+                  className="w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[360px] h-auto object-contain object-bottom select-none drop-shadow-[0_18px_36px_rgba(0,25,85,0.28)]"
+                />
+              </div>
+
+              {/* Right: Optimized Headline, Copy & Phone / Get a Quote CTA */}
+              <div className="order-1 lg:order-2 lg:col-span-7 text-left pb-4 lg:pb-12">
+                <h2 className="text-3xl sm:text-4xl lg:text-[3rem] font-black tracking-tight leading-[1.08] mb-4 text-white">
+                  <span className="block text-white">Need a website or software?</span>
+                  <span className="block mt-1 text-white">
+                    We&apos;ll build it{" "}
+                    <em className="font-serif italic font-normal tracking-normal pr-1 text-white">
+                      today!
+                    </em>
+                  </span>
+                </h2>
+
+                <p className="text-blue-100 text-sm sm:text-base max-w-xl mb-8 leading-relaxed">
+                  From high-converting Next.js websites and Shopify stores to AI workflow automations and custom ERP/CRM systems—launch faster with our Mumbai engineering team.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+                  <a
+                    href="tel:+917021827910"
+                    className="inline-flex items-center gap-3 text-white hover:text-blue-100 font-bold text-lg sm:text-2xl tracking-tight transition-colors"
+                  >
+                    <PhoneCall className="w-5 h-5 sm:w-6 sm:h-6 text-white shrink-0" />
+                    <span>+91 70218 27910</span>
+                  </a>
+
+                  <span className="text-sm font-medium text-blue-100/90">Or</span>
+
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center justify-center px-7 py-3.5 bg-white hover:bg-slate-50 text-[#0055DA] font-bold text-sm rounded-xl shadow-[0_10px_25px_rgba(0,25,85,0.22)] hover:-translate-y-0.5 transition-all duration-200"
+                  >
+                    Get a quote
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>

@@ -51,13 +51,13 @@ export default function PrivacyPage() {
   };
 
   return (
-    <div className="bg-white min-h-screen text-slate-900 font-Outfit relative overflow-hidden pb-24 select-none">
+    <div className="bg-[#FEFEF3] min-h-screen text-slate-900 font-Outfit relative overflow-hidden pb-24 select-none">
       {/* Background Soft Mesh Gradients */}
       <div className="absolute top-0 right-0 w-[550px] h-[550px] bg-[#111111]/[0.03] rounded-full blur-3xl -z-10" />
       <div className="absolute bottom-1/4 left-0 w-[450px] h-[450px] bg-[#111111]/[0.02] rounded-full blur-3xl -z-10" />
 
       {/* Header Section */}
-      <section className="relative pt-24 pb-12 bg-white border-b border-slate-100">
+      <section className="relative pt-24 pb-12 bg-[#FEFEF3] border-b border-slate-200/60">
         <div className="max-w-[1100px] mx-auto px-6 text-center">
           <p className="text-[#111111] font-extrabold text-[0.8rem] uppercase tracking-widest mb-4">
             LEGAL FRAMEWORK

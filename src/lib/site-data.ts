@@ -1,3 +1,9 @@
+export type SubServiceLink = {
+  name: string;
+  href: string;
+  desc: string;
+};
+
 export type ServiceItem = {
   slug: string;
   href: string;
@@ -7,19 +13,42 @@ export type ServiceItem = {
   blogCategory: string;
   image: string;
   tags: string[];
+  subServices?: SubServiceLink[];
 };
 
 export const serviceItems: ServiceItem[] = [
   {
     slug: "web-platform",
-    href: "/services/web-platform",
+    href: "/services/web-development",
     navLabel: "Web Development",
     title: "Web Development Services",
     summary:
-      "High-performance websites, Next.js platforms, headless commerce, and scalable web experiences.",
+      "High-performance custom websites, WordPress, Shopify stores, and scalable e-commerce platforms.",
     blogCategory: "web-development",
     image: "/images/services/web-platform.jpg",
-    tags: ["Next.js & React", "SEO & Web Vitals", "Headless CMS", "Performance Dev"],
+    tags: ["Next.js & React", "WordPress", "Shopify Stores", "E-Commerce"],
+    subServices: [
+      {
+        name: "Custom Websites",
+        href: "/services/web-development/custom-website",
+        desc: "Next.js & React speed builds",
+      },
+      {
+        name: "WordPress",
+        href: "/services/web-development/wordpress",
+        desc: "Custom themes, plugins & WooCommerce",
+      },
+      {
+        name: "Shopify",
+        href: "/services/web-development/shopify",
+        desc: "D2C storefronts & checkout tuning",
+      },
+      {
+        name: "E-Commerce",
+        href: "/services/web-development/ecommerce",
+        desc: "B2B/D2C portals & ERP inventory sync",
+      },
+    ],
   },
   {
     slug: "ai-automation",
@@ -140,11 +169,20 @@ export const blogStructureNotes = [
   "/blog/tag/[tag]",
 ] as const;
 
+export type PricingScopeRow = {
+  label: string;
+  cost: string;
+};
+
 export type PricingTier = {
   name: string;
   price: string;
   period?: string;
   description: string;
+  bestFor?: string;
+  includedHeading?: string;
+  scopeRows?: PricingScopeRow[];
+  badges?: string[];
   features: string[];
   popular?: boolean;
   ctaText: string;
@@ -162,58 +200,112 @@ export const pricingCategories: PricingCategory[] = [
   {
     id: "web-development",
     name: "Website Development",
-    description: "Modern, fast, responsive web systems that build trust and generate leads.",
+    description: "One-time custom website builds that load sub-second, build trust, and convert leads.",
     plans: [
       {
-        name: "Business Plan",
+        name: "Starter Website",
         price: "₹2,999",
-        description: "Ideal for Growing Businesses.",
-        popular: true,
+        period: "one-time",
+        description: "Launch fast, clean, and mobile-ready.",
+        bestFor: "Local businesses & landing pages needing quick online presence.",
+        includedHeading: "What's Included",
+        scopeRows: [
+          { label: "Single / Landing Page", cost: "₹2,999 one-time" },
+          { label: "Up to 3-Page Site", cost: "₹4,999 one-time" },
+          { label: "WordPress Starter Setup", cost: "₹5,999 one-time" },
+          { label: "Speed & SSL Setup", cost: "Included" },
+        ],
+        badges: ["7-Day Delivery", "One-Time Cost"],
         features: [
-          "Up to 7 Pages",
+          "Up to 3 Responsive Pages",
+          "Clean Modern UI Layout",
+          "Mobile-First Optimization",
+          "WhatsApp Quick Chat Button",
+          "Contact Form + Lead Alerts",
+          "SSL Certificate Setup",
+          "15 Days Launch Support",
+        ],
+        ctaText: "Choose Starter",
+        contactSubject: "Inquiry: Web Dev Starter Plan (₹2,999 One-Time)",
+      },
+      {
+        name: "Business Plan",
+        price: "₹7,999",
+        period: "one-time",
+        description: "High-converting build AND growth ready.",
+        bestFor: "Growing businesses wanting SEO speed, WordPress CMS, or lead capture.",
+        popular: true,
+        includedHeading: "Everything in Starter, plus",
+        scopeRows: [
+          { label: "Business Site (Up to 7 Pages)", cost: "₹7,999 one-time" },
+          { label: "Custom WordPress CMS", cost: "₹9,999 one-time" },
+          { label: "Shopify Basic Store", cost: "₹11,999 one-time" },
+          { label: "Next.js Fast Build", cost: "₹12,999 one-time" },
+        ],
+        badges: ["30-Day Support", "Full Source Code"],
+        features: [
+          "Up to 7 Custom Pages",
           "Premium UI Design",
-          "Mobile Optimized Layouts",
           "SEO Ready Architecture",
           "Google Analytics Integration",
           "Speed Optimized Build",
-          "SSL Certificate Integration",
           "WhatsApp Chat Sync",
-          "30 Days Support"
+          "SSL Certificate Integration",
+          "30 Days Priority Support",
         ],
-        ctaText: "Choose Business Plan",
-        contactSubject: "Inquiry: Web Dev Business Plan (₹2,999)"
+        ctaText: "Choose Business",
+        contactSubject: "Inquiry: Web Dev Business Plan (₹7,999 One-Time)",
       },
       {
         name: "Premium Plan",
-        price: "₹4,999",
-        description: "Best for Brands That Want to Scale.",
-        features: [
-          "Up to 10 Pages",
-          "Fully Custom Design",
-          "Blog Integration",
-          "Dynamic Interactive Sections",
-          "Advanced SEO Optimization",
-          "Search Console Setup",
-          "Performance Optimization",
-          "3 Months Priority Support"
+        price: "₹14,999",
+        period: "one-time",
+        description: "Custom web engineering at scale.",
+        bestFor: "Brands needing custom Next.js portals, dynamic CMS, and top SEO velocity.",
+        includedHeading: "Everything in Business, plus",
+        scopeRows: [
+          { label: "Dynamic Site (Up to 10 Pages)", cost: "₹14,999 one-time" },
+          { label: "Custom WordPress + Plugins", cost: "₹17,999 one-time" },
+          { label: "Custom Shopify 2.0 Store", cost: "₹19,999 one-time" },
+          { label: "Headless Next.js + API", cost: "₹24,999 one-time" },
         ],
-        ctaText: "Choose Premium Plan",
-        contactSubject: "Inquiry: Web Dev Premium Plan (₹4,999)"
-      }
-    ]
+        badges: ["3-Mo Support", "Custom Code"],
+        features: [
+          "Up to 10 Custom Pages",
+          "Fully Custom UI/UX System",
+          "Blog & CMS Integration",
+          "Dynamic Interactive Sections",
+          "Advanced SEO & Schema Setup",
+          "Search Console & Speed Audit",
+          "Performance Optimization",
+          "3 Months Priority Support",
+        ],
+        ctaText: "Choose Premium",
+        contactSubject: "Inquiry: Web Dev Premium Plan (₹14,999 One-Time)",
+      },
+    ],
   },
   {
     id: "branding",
     name: "Branding Package",
-    description: "Everything your new startup needs to launch, grow, and stand out.",
+    description: "Complete one-time brand identity, creatives, and launch kit for ambitious startups.",
     plans: [
       {
         name: "Starter Plan",
         price: "₹9,999",
-        description: "Launch Your Brand The Right Way.",
+        period: "one-time",
+        description: "Launch your brand the right way.",
+        bestFor: "Early startups needing a sharp visual identity & launch assets.",
+        includedHeading: "What's Included",
+        scopeRows: [
+          { label: "Logo & Brand Concept", cost: "₹4,999 one-time" },
+          { label: "Social Launch Pack (5 Posts)", cost: "₹2,999 one-time" },
+          { label: "1 Promo Video (30 sec)", cost: "₹3,999 one-time" },
+          { label: "Complete Starter Bundle", cost: "₹9,999 one-time" },
+        ],
+        badges: ["3 Revisions", "One-Time Cost"],
         features: [
           "Professional Logo Design",
-          "Brand Name Ideas (Optional)",
           "Tagline & Brand Concept",
           "Color Palette & Typography",
           "Business Card Design",
@@ -221,195 +313,246 @@ export const pricingCategories: PricingCategory[] = [
           "2 Banner / Cover Designs",
           "Brand Guidelines (Basic)",
           "1 Promo Video (Up to 30 sec)",
-          "1 Month Social Media Support",
-          "3 Revisions"
+          "3 Rounds of Revisions",
         ],
-        ctaText: "Choose Starter Plan",
-        contactSubject: "Inquiry: Branding Starter Plan (₹9,999)"
+        ctaText: "Choose Starter",
+        contactSubject: "Inquiry: Branding Starter Plan (₹9,999 One-Time)",
       },
       {
         name: "Growth Plan",
         price: "₹19,999",
-        description: "Build, Brand & Grow Your Startup.",
+        period: "one-time",
+        description: "Build, brand AND launch online.",
+        bestFor: "Growing startups needing full identity, website design, and launch reels.",
         popular: true,
+        includedHeading: "Everything in Starter, plus",
+        scopeRows: [
+          { label: "Advanced Brand Identity", cost: "₹9,999 one-time" },
+          { label: "5-Page Brand Website", cost: "₹4,999 one-time" },
+          { label: "2 Promo Reels (45 sec)", cost: "₹5,999 one-time" },
+          { label: "Complete Growth Bundle", cost: "₹19,999 one-time" },
+        ],
+        badges: ["5 Revisions", "Web + Brand"],
         features: [
-          "Everything in Starter Plan",
           "Advanced Logo & Brand Identity",
           "Brand Guidelines (Advanced)",
           "10 Social Media Post Designs",
           "5 Story / Highlight Covers",
-          "3 Banner / Web Designs",
           "2 Promo Videos (Up to 45 sec)",
           "Website Design (Up to 5 Pages)",
-          "Basic SEO Setup",
-          "Social Media Setup (1 Platform)",
+          "Basic SEO + Social Profile Setup",
           "Content Calendar (15 Days)",
-          "1 Month Social Media Management",
-          "Priority Support",
-          "5 Revisions"
+          "Priority Support & 5 Revisions",
         ],
-        ctaText: "Choose Growth Plan",
-        contactSubject: "Inquiry: Branding Growth Plan (₹19,999)"
+        ctaText: "Choose Growth",
+        contactSubject: "Inquiry: Branding Growth Plan (₹19,999 One-Time)",
       },
       {
         name: "Premium Plan",
         price: "₹29,999",
-        description: "Complete Branding & Growth Solution.",
+        period: "one-time",
+        description: "Complete branding & launch suite.",
+        bestFor: "Founders launching full D2C/B2B brands with web, store, and video creatives.",
+        includedHeading: "Everything in Growth, plus",
+        scopeRows: [
+          { label: "Premium Identity + Strategy", cost: "₹14,999 one-time" },
+          { label: "10-Page Site / E-Commerce", cost: "₹9,999 one-time" },
+          { label: "3 Promo Videos (60 sec)", cost: "₹7,999 one-time" },
+          { label: "All-In Premium Launch", cost: "₹29,999 one-time" },
+        ],
+        badges: ["Unlimited Revisions", "Full Launch"],
         features: [
-          "Everything in Growth Plan",
-          "Premium Logo & Brand Identity",
-          "Brand Strategy & Positioning",
-          "Unlimited Social Media Post Designs",
-          "Reel Covers & Thumbnail Designs",
+          "Premium Logo & Brand Strategy",
+          "All-Platform Social Launch Kit",
+          "Reel Covers & Ad Creative Pack",
           "5 Banner / Web / Ad Designs",
           "3 Promo Videos (Up to 60 sec)",
           "Website Design (Up to 10 Pages)",
-          "E-commerce / Landing Page",
+          "E-Commerce / Landing Page",
           "SEO Setup + Google Analytics",
-          "Social Media Setup (All Platforms)",
-          "Content Calendar (30 Days)",
-          "1 Month Social Media Management",
-          "Priority Support",
-          "Unlimited Revisions"
+          "Unlimited Design Revisions",
         ],
-        ctaText: "Choose Premium Plan",
-        contactSubject: "Inquiry: Branding Premium Plan (₹29,999)"
-      }
-    ]
+        ctaText: "Choose Premium",
+        contactSubject: "Inquiry: Branding Premium Plan (₹29,999 One-Time)",
+      },
+    ],
   },
   {
     id: "ecommerce",
     name: "E-Commerce Development",
-    description: "Sell more, manage easily, and grow faster with conversion-optimized storefronts.",
+    description: "One-time conversion-focused Shopify, WooCommerce, and custom online storefronts.",
     plans: [
       {
         name: "Starter Store",
         price: "₹4,999",
-        description: "Perfect for New Businesses.",
+        period: "one-time",
+        description: "Start selling online with zero friction.",
+        bestFor: "New D2C brands & local retailers launching their first catalog.",
+        includedHeading: "What's Included",
+        scopeRows: [
+          { label: "Shopify Starter Store", cost: "₹4,999 one-time" },
+          { label: "WooCommerce Store Setup", cost: "₹4,999 one-time" },
+          { label: "UPI / Razorpay Checkout", cost: "Included" },
+          { label: "Up to 20 Product Listings", cost: "Included" },
+        ],
+        badges: ["Up to 20 Products", "One-Time Cost"],
         features: [
-          "Up to 20 Products",
-          "Mobile Responsive Store",
-          "Secure Checkout",
-          "Razorpay / Payment Gateway Integration",
+          "Up to 20 Products Setup",
+          "Mobile Responsive Storefront",
+          "Secure Payment Checkout",
+          "Razorpay / UPI Integration",
           "WhatsApp Order Button",
           "Basic Product Categories",
-          "Basic SEO Setup",
-          "30 Days Support"
+          "On-Page Store SEO",
+          "30 Days Launch Support",
         ],
-        ctaText: "Choose Starter Store",
-        contactSubject: "Inquiry: E-Commerce Starter Store (₹4,999)"
+        ctaText: "Choose Starter",
+        contactSubject: "Inquiry: E-Commerce Starter Store (₹4,999 One-Time)",
       },
       {
         name: "Growth Store",
         price: "₹9,999",
-        description: "Best for Growing Brands.",
+        period: "one-time",
+        description: "Scale sales AND conversion rates.",
+        bestFor: "Growing D2C brands migrating to Shopify 2.0 or custom WooCommerce.",
         popular: true,
-        features: [
-          "Up to 105 Products",
-          "Premium UI/UX Design",
-          "Shopping Cart & Wishlist",
-          "Secure Payment Gateway Integration",
-          "Coupon System Configuration",
-          "Order Management Dashboard",
-          "Inventory Management Sync",
-          "Customer Login System",
-          "WhatsApp Chat Support",
-          "Speed Optimization Setup",
-          "SEO Optimized Build",
-          "60 Days Support"
+        includedHeading: "Everything in Starter, plus",
+        scopeRows: [
+          { label: "Shopify 2.0 Store Build", cost: "₹9,999 one-time" },
+          { label: "Custom WooCommerce", cost: "₹9,999 one-time" },
+          { label: "Inventory & Coupon Engine", cost: "Included" },
+          { label: "Speed & SEO Tuning", cost: "Included" },
         ],
-        ctaText: "Choose Growth Store",
-        contactSubject: "Inquiry: E-Commerce Growth Store (₹9,999)"
+        badges: ["Up to 105 Products", "60-Day Support"],
+        features: [
+          "Up to 105 Products Configured",
+          "Premium Storefront UI/UX",
+          "Shopping Cart, Wishlist & Coupons",
+          "Order & Inventory Management",
+          "Customer Account Login",
+          "Shiprocket / Shipping Sync",
+          "Speed Optimization Setup",
+          "60 Days Priority Support",
+        ],
+        ctaText: "Choose Growth",
+        contactSubject: "Inquiry: E-Commerce Growth Store (₹9,999 One-Time)",
       },
       {
         name: "Enterprise Store",
         price: "₹19,999",
-        description: "For Advanced Businesses.",
-        features: [
-          "Unlimited Products listing",
-          "Custom UI/UX Design",
-          "Advanced Filters & Search",
-          "Multi-Category Store Layout",
-          "Inventory Automation Flow",
-          "Customer Account Dashboard",
-          "Order Tracking Integration",
-          "Automatic Invoice Generation",
-          "Advanced SEO Optimization",
-          "Google Analytics Integration",
-          "Performance Optimization",
-          "3 Months Support"
+        period: "one-time",
+        description: "High-volume D2C & B2B commerce.",
+        bestFor: "Multi-category stores needing unlimited SKUs, GST invoices, and ERP sync.",
+        includedHeading: "Everything in Growth, plus",
+        scopeRows: [
+          { label: "Unlimited Catalog Store", cost: "₹19,999 one-time" },
+          { label: "Headless Next.js Store", cost: "₹29,999 one-time" },
+          { label: "Multi-Vendor / B2B Tiers", cost: "₹24,999 one-time" },
+          { label: "Auto GST Invoice & ERP", cost: "Included" },
         ],
-        ctaText: "Choose Enterprise Store",
-        contactSubject: "Inquiry: E-Commerce Enterprise Store (₹19,999)"
-      }
-    ]
+        badges: ["Unlimited Products", "3-Mo Support"],
+        features: [
+          "Unlimited Product Listings",
+          "Custom UI/UX Store Architecture",
+          "Advanced Filters & Live Search",
+          "Inventory Automation Flow",
+          "Live Order Tracking Portal",
+          "Automatic GST Invoice PDFs",
+          "Advanced SEO + GA4 Tracking",
+          "3 Months Priority Support",
+        ],
+        ctaText: "Choose Enterprise",
+        contactSubject: "Inquiry: E-Commerce Enterprise Store (₹19,999 One-Time)",
+      },
+    ],
   },
   {
     id: "erp-crm",
     name: "ERP & CRM Solutions",
-    description: "Automate operations, manage customers, and grow faster with smart business platforms.",
+    description: "One-time custom ERP, CRM, billing, and operations software built around your workflow.",
     plans: [
       {
         name: "Essential ERP",
         price: "₹15,000",
-        description: "Perfect for Startups & Small Businesses.",
+        period: "one-time",
+        description: "Streamline leads, staff, and billing.",
+        bestFor: "Small teams replacing messy spreadsheets with one clean dashboard.",
+        includedHeading: "What's Included",
+        scopeRows: [
+          { label: "Custom CRM & Lead Desk", cost: "₹15,000 one-time" },
+          { label: "Invoice & Expense Panel", cost: "Included" },
+          { label: "Staff & Attendance Portal", cost: "Included" },
+          { label: "30 Days Support", cost: "Included" },
+        ],
+        badges: ["30-Day Support", "One-Time Build"],
         features: [
-          "Customer Management",
-          "Lead Management Pipeline",
+          "Customer & Lead Pipeline",
           "Employee Management Portal",
           "Attendance Tracking System",
           "Invoice & Billing Engine",
           "Expense Tracking Panel",
-          "Dashboard Reports",
-          "30 Days Support"
+          "Role-Based Login Access",
+          "Summary Dashboard Reports",
+          "30 Days Launch Support",
         ],
-        ctaText: "Choose Essential ERP",
-        contactSubject: "Inquiry: Essential ERP Plan (₹15,000)"
+        ctaText: "Choose Essential",
+        contactSubject: "Inquiry: Essential ERP Plan (₹15,000 One-Time)",
       },
       {
         name: "Professional ERP",
         price: "₹35,000",
-        description: "Best for Growing Businesses.",
+        period: "one-time",
+        description: "Automate sales, stock, and HR.",
+        bestFor: "Growing distributors, manufacturers, and service companies scaling teams.",
         popular: true,
-        features: [
-          "Everything in Essential ERP",
-          "CRM Management Suite",
-          "Sales Pipeline Customization",
-          "Inventory Management Module",
-          "Purchase Management Flow",
-          "Vendor Management Dashboard",
-          "HR & Payroll Integration",
-          "Task Management System",
-          "Quotation System Module",
-          "Advanced Analytics Dashboard",
-          "Email Notification Service",
-          "API Integration Ready",
-          "60 Days Support"
+        includedHeading: "Everything in Essential, plus",
+        scopeRows: [
+          { label: "Full ERP + CRM Suite", cost: "₹35,000 one-time" },
+          { label: "Inventory & Vendor Ops", cost: "Included" },
+          { label: "HR, Payroll & Quotations", cost: "Included" },
+          { label: "REST API & Email Alerts", cost: "Included" },
         ],
-        ctaText: "Choose Professional ERP",
-        contactSubject: "Inquiry: Professional ERP Plan (₹35,000)"
+        badges: ["60-Day Support", "API Ready"],
+        features: [
+          "Full CRM + Sales Pipeline",
+          "Inventory & Purchase Module",
+          "Vendor & Supplier Dashboard",
+          "HR & Payroll Integration",
+          "Task & Quotation System",
+          "Advanced Analytics & Exports",
+          "Automated Email Notifications",
+          "60 Days Priority Support",
+        ],
+        ctaText: "Choose Professional",
+        contactSubject: "Inquiry: Professional ERP Plan (₹35,000 One-Time)",
       },
       {
         name: "Enterprise ERP",
         price: "Custom",
-        description: "For Advanced & Large Enterprises.",
-        features: [
-          "Everything in Professional ERP",
-          "Multi-Branch System Management",
-          "Advanced Role-based Permissions",
-          "Production Management Suite",
-          "Asset Management Dashboard",
-          "Customer Support Helpdesk",
-          "Workflow Automation Engine",
-          "Custom Advanced Reports",
-          "Advanced Sales Telemetry",
-          "Third-Party Software Integrations",
-          "Priority SLA Support",
-          "3 Months Priority Support"
+        period: "one-time",
+        description: "Multi-branch enterprise software.",
+        bestFor: "Multi-location enterprises needing production, asset telemetry, and custom SLAs.",
+        includedHeading: "Everything in Professional, plus",
+        scopeRows: [
+          { label: "Multi-Branch ERP Core", cost: "Custom quote" },
+          { label: "Production & Asset Suite", cost: "Custom quote" },
+          { label: "Workflow & WhatsApp Sync", cost: "Custom quote" },
+          { label: "3 Months Priority SLA", cost: "Included" },
         ],
-        ctaText: "Choose Enterprise ERP",
-        contactSubject: "Inquiry: Enterprise ERP Plan (Custom)"
-      }
-    ]
-  }
+        badges: ["Multi-Branch", "3-Mo SLA"],
+        features: [
+          "Multi-Branch System Control",
+          "Granular Role Permissions",
+          "Production Management Suite",
+          "Asset & Dispatch Telemetry",
+          "Customer Support Helpdesk",
+          "Custom Workflow Automation",
+          "Third-Party ERP/API Sync",
+          "3 Months Priority Support",
+        ],
+        ctaText: "Choose Enterprise",
+        contactSubject: "Inquiry: Enterprise ERP Plan (Custom One-Time)",
+      },
+    ],
+  },
 ];

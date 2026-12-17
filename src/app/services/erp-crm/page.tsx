@@ -324,7 +324,7 @@ export default function ErpCrmPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-16 md:py-24 relative overflow-hidden select-none">
+    <div className="min-h-screen bg-[#FEFEF3] py-16 md:py-24 relative overflow-hidden select-none">
       
       <div className="absolute top-[5%] left-[-10%] w-[500px] h-[500px] bg-[#635BFF]/[0.025] rounded-full blur-[130px] pointer-events-none -z-10" />
       <div className="absolute top-[45%] right-[-10%] w-[600px] h-[600px] bg-[#111111]/[0.02] rounded-full blur-[150px] pointer-events-none -z-10 animate-pulse duration-[8s]" />
@@ -340,7 +340,7 @@ export default function ErpCrmPage() {
               Enterprise Software & Automation
             </div>
             <h1 className="text-[clamp(2.2rem,5.5vw,4.2rem)] font-black leading-[1.1] text-[#0F172A] mb-6 tracking-tight">
-              Custom ERP & CRM <AlternatingText>Software Development</AlternatingText>
+              Custom ERP & CRM <AlternatingText italicLast>Software Development</AlternatingText>
             </h1>
             <p className="text-[#111111] text-base sm:text-[1.1rem] leading-[1.7] max-w-[620px] mb-8 font-medium">
               Eliminate compounding per-user licensing fees and fragmented spreadsheets. V2 Labs Global engineers custom ERP and CRM platforms designed around your exact Standard Operating Procedures—with native GST compliance, multi-warehouse sync, and 100% private database ownership.
@@ -436,21 +436,20 @@ export default function ErpCrmPage() {
                 </div>
 
                 
-                <div className="p-4 rounded-2xl bg-slate-900 text-white mb-5 shadow-[0_10px_25px_rgba(99,91,255,0.18)] relative overflow-hidden">
-                  <div className="absolute right-0 bottom-0 w-28 h-28 bg-white/5 rounded-tl-full pointer-events-none" />
-                  <span className="text-[0.62rem] font-bold uppercase text-[#111111] tracking-widest block mb-2.5">Live Lead Ingestion Queue</span>
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-900 mb-5 relative overflow-hidden">
+                  <span className="text-[0.62rem] font-bold uppercase text-[#635BFF] tracking-widest block mb-2.5">Live Lead Ingestion Queue</span>
                   
                   
                   <div className="flex flex-col gap-2">
                     {leadList.map((lead) => (
-                      <div key={lead.id} className="flex items-center justify-between text-xs border-b border-white/5 pb-1.5 last:border-b-0 last:pb-0">
+                      <div key={lead.id} className="flex items-center justify-between text-xs border-b border-slate-200/70 pb-1.5 last:border-b-0 last:pb-0">
                         <div className="flex flex-col min-w-0">
-                          <span className="font-extrabold text-white truncate">{lead.name}</span>
-                          <span className="text-[0.58rem] text-[#111111]">{lead.source}</span>
+                          <span className="font-extrabold text-slate-900 truncate">{lead.name}</span>
+                          <span className="text-[0.58rem] text-slate-500">{lead.source}</span>
                         </div>
                         <div className="text-right shrink-0 flex items-center gap-2">
                           <span className="font-black text-[#635BFF]">{lead.value}</span>
-                          <span className={`text-[0.55rem] font-black px-1.5 py-0.2 rounded-full ${lead.status === "Synced" ? "bg-green-500/10 text-green-400" : "bg-blue-500/10 text-blue-400"}`}>{lead.status}</span>
+                          <span className={`text-[0.55rem] font-black px-1.5 py-0.2 rounded-full ${lead.status === "Synced" ? "bg-emerald-50 text-emerald-700" : "bg-blue-50 text-blue-700"}`}>{lead.status}</span>
                         </div>
                       </div>
                     ))}
@@ -482,7 +481,7 @@ export default function ErpCrmPage() {
         </section>
 
         
-        <section className="w-[100vw] relative left-1/2 right-1/2 -mx-[50vw] py-10 bg-white border-y border-slate-100 overflow-hidden select-none mb-20 md:mb-28">
+        <section className="w-[100vw] relative left-1/2 right-1/2 -mx-[50vw] py-10 bg-[#FEFEF3] border-y border-slate-200/60 overflow-hidden select-none mb-20 md:mb-28">
           <div className="relative flex max-w-[100vw] overflow-hidden">
             <div className="flex animate-marquee whitespace-nowrap gap-8">
               {Array.from({ length: 2 }).map((_, i) => (
@@ -684,7 +683,7 @@ export default function ErpCrmPage() {
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-4 items-center justify-center">
             {stats.map((st, idx) => (
               <div key={idx} className="flex flex-col items-center text-center p-3 rounded-2xl hover:bg-white transition-colors duration-300">
-                <span className="text-3xl md:text-4xl font-black text-[#0F172A] tracking-tight mb-2 block bg-gradient-to-r from-[#635BFF] to-[#111111] bg-clip-text text-transparent">{st.value}</span>
+                <span className="text-3xl md:text-4xl font-black text-[#0F172A] tracking-tight mb-2 block">{st.value}</span>
                 <span className="text-[0.68rem] font-extrabold uppercase text-[#111111] tracking-wider block max-w-[140px] leading-tight">{st.label}</span>
               </div>
             ))}
@@ -858,20 +857,20 @@ export default function ErpCrmPage() {
 
         {/* HIGH-CONVERTING ENTERPRISE CTA SECTION */}
         <section id="cta-enterprise" className="mb-20 md:mb-28 relative">
-          <div className="relative rounded-[40px] bg-[#020713] p-10 sm:p-16 text-center text-white overflow-hidden shadow-2xl border border-white/10">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-[#635BFF] opacity-15 rounded-full blur-3xl -mr-28 -mt-28 pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#0055DA] opacity-15 rounded-full blur-3xl -ml-28 -mb-28 pointer-events-none" />
+          <div className="relative rounded-[40px] bg-white p-10 sm:p-16 text-center text-slate-900 overflow-hidden shadow-sm border border-slate-200/80">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-[#635BFF] opacity-[0.04] rounded-full blur-3xl -mr-28 -mt-28 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#0055DA] opacity-[0.04] rounded-full blur-3xl -ml-28 -mb-28 pointer-events-none" />
 
             <div className="relative z-10 max-w-[720px] mx-auto">
-              <span className="inline-block bg-white/[0.08] text-white border border-white/15 font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
+              <span className="inline-block bg-[#0055DA]/[0.08] text-[#0055DA] border border-[#0055DA]/20 font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
                 Direct Engineering Partnership
               </span>
 
-              <h2 className="text-2xl sm:text-[2.5rem] font-black tracking-tight leading-tight mb-5 text-white">
-                Eliminate Software Lock-In & Automate Your Operations
+              <h2 className="text-2xl sm:text-[2.5rem] font-black tracking-tight leading-tight mb-5 text-slate-950">
+                Eliminate Software Lock-In &amp; Automate Your <em className="font-serif italic font-normal tracking-normal pr-0.5 text-[#0055DA]">Operations</em>
               </h2>
 
-              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-8 font-medium">
+              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-8 font-medium">
                 Speak directly with an enterprise database architect. We evaluate your operational bottlenecks, calculate your 3-year Total Cost of Ownership savings, and outline a phased deployment roadmap.
               </p>
 
@@ -895,7 +894,7 @@ export default function ErpCrmPage() {
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-6 text-[0.72rem] text-slate-400 font-semibold">
+              <div className="flex flex-wrap items-center justify-center gap-6 text-[0.72rem] text-slate-500 font-semibold">
                 <span>✓ Mutual Non-Disclosure Agreement (NDA) Protected</span>
                 <span>✓ Direct Technical Architecture Lead (No Sales Middlemen)</span>
                 <span>✓ Comprehensive Systems & Data Feasibility Audit</span>

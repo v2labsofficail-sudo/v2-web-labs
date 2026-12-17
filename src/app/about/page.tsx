@@ -76,7 +76,7 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="bg-white min-h-screen text-slate-900 font-Outfit relative overflow-hidden pb-24">
+    <div className="bg-[#FEFEF3] min-h-screen text-slate-900 font-Outfit relative overflow-hidden pb-24">
       
       <div className="absolute top-[8%] left-[5%] w-[400px] h-[400px] bg-[#111111]/[0.03] rounded-full blur-[130px] pointer-events-none select-none -z-10" />
       <div className="absolute top-[35%] right-[5%] w-[500px] h-[500px] bg-[#111111]/[0.02] rounded-full blur-[150px] pointer-events-none select-none -z-10 animate-pulse duration-[10s]" />
@@ -93,7 +93,7 @@ export default function AboutPage() {
 
         <h1 className="text-[clamp(2.2rem,6vw,4.5rem)] font-black leading-[1.1] text-slate-900 max-w-[850px] mx-auto mb-6 tracking-tight">
           Pioneering Premium{" "}
-          <AlternatingText>Digital Experiences</AlternatingText>
+          <AlternatingText italicLast>Digital Experiences</AlternatingText>
         </h1>
 
         <p className="text-[#111111] text-sm sm:text-base lg:text-[1.05rem] leading-[1.75] max-w-[720px] mx-auto">
@@ -259,15 +259,15 @@ export default function AboutPage() {
         </section>
       </ScrollReveal>
       <ScrollReveal>
-        <section className="relative rounded-[32px] bg-[#020B1C] p-10 sm:p-16 text-center text-white overflow-hidden shadow-2xl z-10 mt-16 max-w-[1100px] mx-auto mx-6">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#111111] opacity-10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#2A2A2A] opacity-5 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none" />
+        <section className="relative rounded-[32px] bg-white border border-slate-200/80 p-10 sm:p-16 text-center text-slate-900 overflow-hidden shadow-sm z-10 mt-16 max-w-[1100px] mx-auto">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#0055DA] opacity-[0.04] rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#0055DA] opacity-[0.03] rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none" />
 
         <div className="relative z-10 max-w-[650px] mx-auto">
-          <h2 className="text-3xl sm:text-[2.5rem] font-black tracking-tight leading-tight mb-4 text-white">
-            Let&apos;s Build Your Digital Future
+          <h2 className="text-3xl sm:text-[2.5rem] font-black tracking-tight leading-tight mb-4 text-slate-950">
+            Let&apos;s Build Your Digital <em className="font-serif italic font-normal tracking-normal pr-0.5 text-[#0055DA]">Future</em>
           </h2>
-          <p className="text-[#94A3B8] max-w-[520px] mx-auto text-[0.92rem] leading-relaxed mb-8">
+          <p className="text-slate-600 max-w-[520px] mx-auto text-[0.92rem] leading-relaxed mb-8">
             Our engineering team is ready to map your code architectures, visual
             guidelines, or motion sequences. Reach out for a free quote.
           </p>

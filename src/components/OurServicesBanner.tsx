@@ -62,9 +62,9 @@ const PILL_ROWS: ServicePill[][] = [
       floatR: -1.0,
     },
     {
-      label: "GRAPHIC & WEB DESIGN",
+      label: "WEB DEVELOPMENT",
       type: "filled",
-      href: "/services/web-platform",
+      href: "/services/web-development",
       duration: 4.6,
       delay: 0.9,
       floatY: 8,

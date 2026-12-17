@@ -59,7 +59,7 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
   ]);
 
   return (
-    <div className="bg-white min-h-screen text-slate-900 pb-20">
+    <div className="bg-[#FEFEF3] min-h-screen text-slate-900 pb-20">
       {/* Inject Structured Breadcrumbs Data */}
       <script
         type="application/ld+json"
@@ -70,15 +70,6 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
 
       <ScrollReveal>
         <section className="max-w-6xl mx-auto px-6 pt-12 pb-6">
-          {/* Breadcrumbs Navigation */}
-          <nav className="flex items-center gap-2 text-xs font-bold text-slate-400 mb-6 uppercase tracking-wider">
-            <Link href="/" className="hover:text-[#0055DA] transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/blog" className="hover:text-[#0055DA] transition-colors">Blog</Link>
-            <span>/</span>
-            <span className="text-[#0055DA]">{category.name}</span>
-          </nav>
-
           <p className="text-xs font-black uppercase tracking-[0.18em] text-[#0055DA] mb-3">
             Category
           </p>

@@ -30,7 +30,7 @@ export default function CareersPage() {
   const [selectedRole, setSelectedRole] = useState<"all" | "video" | "marketing">("all");
 
   return (
-    <div className="bg-white min-h-screen text-slate-900 font-Outfit">
+    <div className="bg-[#FEFEF3] min-h-screen text-slate-900 font-Outfit">
       
       {/* ========================================================================= */}
       {/* 1. HERO SECTION (100% REMOTE & MINIMALIST) */}
@@ -46,7 +46,7 @@ export default function CareersPage() {
 
           {/* Heading */}
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-tight mb-5">
-            Remote Careers at V2 Labs Global
+            Remote Careers at V2 Labs <em className="font-serif italic font-normal tracking-normal pr-0.5 text-[#0055DA]">Global</em>
           </h1>
 
           <p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
@@ -97,7 +97,7 @@ export default function CareersPage() {
       {/* 2. UNIQUE REMOTE-FIRST DNA (BESPOKE UI CARDS - NO STOCK PHOTOS) */}
       {/* ========================================================================= */}
       <ScrollReveal>
-        <section className="py-14 sm:py-16 bg-slate-50 border-b border-slate-100">
+        <section className="py-14 sm:py-16 bg-[#FEFEF3] border-b border-slate-200/60">
           <div className="max-w-[1100px] mx-auto px-5 sm:px-8">
             
             <div className="text-center max-w-xl mx-auto mb-10">
@@ -185,7 +185,7 @@ export default function CareersPage() {
       {/* 3. PERKS (SIMPLE & CLEAN) */}
       {/* ========================================================================= */}
       <ScrollReveal>
-        <section className="py-14 sm:py-16 bg-white border-b border-slate-100">
+        <section className="py-14 sm:py-16 bg-[#FEFEF3] border-b border-slate-200/60">
           <div className="max-w-[1100px] mx-auto px-5 sm:px-8">
             
             <div className="text-center max-w-xl mx-auto mb-10">
@@ -234,7 +234,7 @@ export default function CareersPage() {
       {/* ========================================================================= */}
       {/* 4. CURRENT OPENINGS (EXACTLY 2 ROLES - 100% REMOTE WITH BESPOKE UI VISUALS) */}
       {/* ========================================================================= */}
-      <section id="openings" className="py-16 sm:py-20 bg-slate-50 border-b border-slate-100 scroll-mt-10">
+      <section id="openings" className="py-16 sm:py-20 bg-[#FEFEF3] border-b border-slate-200/60 scroll-mt-10">
         <div className="max-w-[1100px] mx-auto px-5 sm:px-8">
           
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -297,37 +297,37 @@ export default function CareersPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   
                   {/* Left Column: Unique Video Timeline Scrubber Widget */}
-                  <div className="lg:col-span-4 bg-slate-950 p-6 flex flex-col justify-between text-white border-b lg:border-b-0 lg:border-r border-slate-800">
+                  <div className="lg:col-span-4 bg-white p-6 flex flex-col justify-between text-slate-900 border-b lg:border-b-0 lg:border-r border-slate-200">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-emerald-400 text-[10px] font-mono font-bold">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-mono font-bold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
                           100% REMOTE
                         </span>
-                        <span className="text-[10px] font-mono text-slate-400">9:16 Vertical 4K</span>
+                        <span className="text-[10px] font-mono text-slate-500">9:16 Vertical 4K</span>
                       </div>
 
                       <div className="flex items-center gap-2 mb-4">
-                        <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
-                          <Video className="w-4 h-4 text-white" />
+                        <div className="w-8 h-8 rounded-lg bg-[#0055DA]/10 flex items-center justify-center">
+                          <Video className="w-4 h-4 text-[#0055DA]" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-white">Video &amp; Motion Lab</div>
-                          <div className="text-[10px] text-slate-400 font-mono">1–2 Yrs Experience</div>
+                          <div className="text-xs font-bold text-slate-900">Video &amp; Motion Lab</div>
+                          <div className="text-[10px] text-slate-500 font-mono">1–2 Yrs Experience</div>
                         </div>
                       </div>
 
                       {/* Mockup Timeline Graphic */}
-                      <div className="bg-slate-900 rounded-xl p-3 border border-slate-800 space-y-2 font-mono text-[10px]">
-                        <div className="flex items-center justify-between text-slate-400 pb-1 border-b border-slate-800 text-[9px]">
+                      <div className="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2 font-mono text-[10px]">
+                        <div className="flex items-center justify-between text-slate-500 pb-1 border-b border-slate-200 text-[9px]">
                           <span>TIMELINE TRACKS</span>
-                          <span className="text-emerald-400">00:00:24 / 00:00:50</span>
+                          <span className="text-emerald-600 font-bold">00:00:24 / 00:00:50</span>
                         </div>
                         
                         {/* Track 1: Hook */}
                         <div className="flex items-center gap-1.5">
-                          <span className="text-slate-500 w-5">V2</span>
-                          <div className="flex-1 bg-purple-600/30 border border-purple-500/40 text-purple-200 rounded px-2 py-1 text-[9px] flex justify-between">
+                          <span className="text-slate-400 w-5">V2</span>
+                          <div className="flex-1 bg-purple-50 border border-purple-200 text-purple-800 rounded px-2 py-1 text-[9px] flex justify-between">
                             <span>Kinetic Hook (0-3s)</span>
                             <span>⚡ High Drop-Off Fix</span>
                           </div>
@@ -335,8 +335,8 @@ export default function CareersPage() {
 
                         {/* Track 2: B-Roll Cuts */}
                         <div className="flex items-center gap-1.5">
-                          <span className="text-slate-500 w-5">V1</span>
-                          <div className="flex-1 bg-blue-600/30 border border-blue-500/40 text-blue-200 rounded px-2 py-1 text-[9px] flex justify-between">
+                          <span className="text-slate-400 w-5">V1</span>
+                          <div className="flex-1 bg-blue-50 border border-blue-200 text-blue-800 rounded px-2 py-1 text-[9px] flex justify-between">
                             <span>B-Roll 4K Overlay</span>
                             <span>Pacing 1.2s Cuts</span>
                           </div>
@@ -344,8 +344,8 @@ export default function CareersPage() {
 
                         {/* Track 3: Audio & SFX */}
                         <div className="flex items-center gap-1.5">
-                          <span className="text-slate-500 w-5">A1</span>
-                          <div className="flex-1 bg-emerald-600/30 border border-emerald-500/40 text-emerald-200 rounded px-2 py-1 text-[9px] flex justify-between">
+                          <span className="text-slate-400 w-5">A1</span>
+                          <div className="flex-1 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded px-2 py-1 text-[9px] flex justify-between">
                             <span>Sound Design &amp; Whooshes</span>
                             <span>Equalized</span>
                           </div>
@@ -353,9 +353,9 @@ export default function CareersPage() {
                       </div>
                     </div>
 
-                    <div className="mt-5 pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-400 flex justify-between">
+                    <div className="mt-5 pt-3 border-t border-slate-200 text-[11px] font-mono text-slate-500 flex justify-between">
                       <span>Stack: Premiere &bull; AE &bull; DaVinci</span>
-                      <span className="text-white font-bold">Full-Time</span>
+                      <span className="text-slate-900 font-bold">Full-Time</span>
                     </div>
                   </div>
 
@@ -476,56 +476,56 @@ export default function CareersPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   
                   {/* Left Column: Unique Live Growth Dashboard Widget */}
-                  <div className="lg:col-span-4 bg-slate-950 p-6 flex flex-col justify-between text-white border-b lg:border-b-0 lg:border-r border-slate-800">
+                  <div className="lg:col-span-4 bg-white p-6 flex flex-col justify-between text-slate-900 border-b lg:border-b-0 lg:border-r border-slate-200">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-emerald-400 text-[10px] font-mono font-bold">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-mono font-bold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
                           100% REMOTE
                         </span>
-                        <span className="text-[10px] font-mono text-slate-400">Performance &amp; SEO</span>
+                        <span className="text-[10px] font-mono text-slate-500">Performance &amp; SEO</span>
                       </div>
 
                       <div className="flex items-center gap-2 mb-4">
-                        <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
-                          <BarChart3 className="w-4 h-4 text-white" />
+                        <div className="w-8 h-8 rounded-lg bg-[#0055DA]/10 flex items-center justify-center">
+                          <BarChart3 className="w-4 h-4 text-[#0055DA]" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-white">Growth &amp; Paid Ads Hub</div>
-                          <div className="text-[10px] text-slate-400 font-mono">2–3 Yrs Experience</div>
+                          <div className="text-xs font-bold text-slate-900">Growth &amp; Paid Ads Hub</div>
+                          <div className="text-[10px] text-slate-500 font-mono">2–3 Yrs Experience</div>
                         </div>
                       </div>
 
                       {/* Mockup Analytics Graphic */}
-                      <div className="bg-slate-900 rounded-xl p-3 border border-slate-800 space-y-2.5 font-mono text-[10px]">
-                        <div className="flex items-center justify-between text-slate-400 pb-1 border-b border-slate-800 text-[9px]">
+                      <div className="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2.5 font-mono text-[10px]">
+                        <div className="flex items-center justify-between text-slate-500 pb-1 border-b border-slate-200 text-[9px]">
                           <span>CAMPAIGN PERFORMANCE</span>
-                          <span className="text-emerald-400">Live &bull; Active</span>
+                          <span className="text-emerald-600 font-bold">Live &bull; Active</span>
                         </div>
 
                         {/* Metric 1: ROAS */}
-                        <div className="flex items-center justify-between bg-slate-950/60 p-2 rounded border border-slate-800/80">
-                          <span className="text-slate-400">Meta + Google ROAS</span>
-                          <span className="text-emerald-400 font-bold">4.82x ▲</span>
+                        <div className="flex items-center justify-between bg-white p-2 rounded border border-slate-200/80">
+                          <span className="text-slate-600">Meta + Google ROAS</span>
+                          <span className="text-emerald-600 font-bold">4.82x ▲</span>
                         </div>
 
                         {/* Metric 2: CAC Reduction */}
-                        <div className="flex items-center justify-between bg-slate-950/60 p-2 rounded border border-slate-800/80">
-                          <span className="text-slate-400">Customer Acq. Cost</span>
-                          <span className="text-blue-400 font-bold">-36% (Optimized)</span>
+                        <div className="flex items-center justify-between bg-white p-2 rounded border border-slate-200/80">
+                          <span className="text-slate-600">Customer Acq. Cost</span>
+                          <span className="text-blue-600 font-bold">-36% (Optimized)</span>
                         </div>
 
                         {/* Metric 3: Organic Traffic */}
-                        <div className="flex items-center justify-between bg-slate-950/60 p-2 rounded border border-slate-800/80">
-                          <span className="text-slate-400">SEO Keyword Rank</span>
-                          <span className="text-purple-400 font-bold">Top 3 Google Pack</span>
+                        <div className="flex items-center justify-between bg-white p-2 rounded border border-slate-200/80">
+                          <span className="text-slate-600">SEO Keyword Rank</span>
+                          <span className="text-purple-600 font-bold">Top 3 Google Pack</span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="mt-5 pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-400 flex justify-between">
+                    <div className="mt-5 pt-3 border-t border-slate-200 text-[11px] font-mono text-slate-500 flex justify-between">
                       <span>Stack: Meta &bull; Google &bull; GA4 &bull; SEO</span>
-                      <span className="text-white font-bold">Full-Time</span>
+                      <span className="text-slate-900 font-bold">Full-Time</span>
                     </div>
                   </div>
 
@@ -647,7 +647,7 @@ export default function CareersPage() {
       {/* 5. 4-STAGE REMOTE HIRING PROCESS */}
       {/* ========================================================================= */}
       <ScrollReveal>
-        <section className="py-14 sm:py-16 bg-white border-b border-slate-100">
+        <section className="py-14 sm:py-16 bg-[#FEFEF3] border-b border-slate-200/60">
           <div className="max-w-[1100px] mx-auto px-5 sm:px-8">
             
             <div className="text-center max-w-xl mx-auto mb-10">
@@ -696,7 +696,7 @@ export default function CareersPage() {
       {/* 6. CLEAN LIGHT APPLICATION CARD (GOOGLE FORM LINK) */}
       {/* ========================================================================= */}
       <ScrollReveal>
-        <section className="py-16 sm:py-20 bg-white">
+        <section className="py-16 sm:py-20 bg-[#FEFEF3]">
           <div className="max-w-[850px] mx-auto px-5 sm:px-8 text-center">
             
             <div className="bg-slate-50 border border-slate-200 rounded-3xl p-8 sm:p-12 shadow-sm">
