@@ -195,9 +195,9 @@ export default function Home() {
 
         <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
           {/* Top-Center Display Headline */}
-          <div className="text-center max-w-4xl mx-auto mb-10 sm:mb-14">
-            <h1 className="text-[clamp(2.3rem,5.2vw,4.45rem)] font-extrabold text-slate-950 leading-[1.06] tracking-[-0.03em]">
-              <span className="block">Web &amp; Software Engineering.</span>
+          <div className="text-center max-w-5xl mx-auto mb-10 sm:mb-14">
+            <h1 className="text-[clamp(2.2rem,4.8vw,4.25rem)] font-extrabold text-slate-950 leading-[1.06] tracking-[-0.03em]">
+              <span className="block">Web &amp; Software Development Company in Mumbai.</span>
               <span className="block mt-1">
                 Built for Business{" "}
                 <em className="font-serif italic font-normal tracking-normal pr-1 text-[#0055DA]">
