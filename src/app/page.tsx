@@ -560,8 +560,8 @@ export default function Home() {
                 <Link href="/locations/mira-bhayandar" className="text-xs font-bold uppercase tracking-wider text-slate-900 hover:text-[#0055DA] transition-colors">
                   Mira Bhayandar Office Details &rarr;
                 </Link>
-                <Link href="/request-a-demo" className="text-xs font-bold uppercase tracking-wider text-[#0055DA] hover:text-[#0044B3] transition-colors">
-                  Request a Live Product Walkthrough &rarr;
+                <Link href="/contact" className="text-xs font-bold uppercase tracking-wider text-[#0055DA] hover:text-[#0044B3] transition-colors">
+                  Schedule a Live Software Consultation &rarr;
                 </Link>
               </div>
             </div>
