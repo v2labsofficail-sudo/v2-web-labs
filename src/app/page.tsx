@@ -284,14 +284,14 @@ export default function Home() {
                   </span>
                 </div>
 
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-950 leading-[1.15] tracking-tight mb-2">
+                <p className="text-xl sm:text-2xl font-bold text-slate-950 leading-[1.15] tracking-tight mb-2">
                   Scale your
                   <br />
                   Digital{" "}
                   <em className="font-serif italic font-normal text-[#0055DA]">
                     Presence
                   </em>
-                </h2>
+                </p>
 
                 <p className="text-xs sm:text-[0.8rem] text-slate-600 leading-relaxed mb-5">
                   Websites, Shopify stores, AI agents, and custom ERP &amp; CRM systems engineered to convert.
@@ -511,9 +511,9 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#081E3F]/90 via-[#081E3F]/20 to-transparent" />
                   <div className="absolute bottom-0 left-0 w-full p-4 text-center">
-                    <h3 className="text-white font-bold text-sm md:text-xl uppercase tracking-wider">
+                    <p className="text-white font-bold text-sm md:text-xl uppercase tracking-wider">
                       {ind.name}
-                    </h3>
+                    </p>
                   </div>
                 </div>
               ))}

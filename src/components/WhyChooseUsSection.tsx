@@ -131,9 +131,9 @@ export default function WhyChooseUsSection() {
                 >
                   <div className="w-full bg-white rounded-2xl border border-slate-200/90 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,85,218,0.08)] hover:border-[#0055DA]/50 transition-all duration-200 text-right">
                     <div className="flex items-center justify-end gap-3 mb-1">
-                      <h3 className="font-bold text-slate-900 text-sm group-hover:text-[#0055DA] transition-colors">
+                      <p className="font-bold text-slate-900 text-sm group-hover:text-[#0055DA] transition-colors">
                         {item.title}
-                      </h3>
+                      </p>
                       <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#0055DA] flex items-center justify-center shrink-0 border border-blue-100 group-hover:bg-[#0055DA] group-hover:text-white transition-colors">
                         <Icon className="w-4 h-4" />
                       </div>
@@ -216,9 +216,9 @@ export default function WhyChooseUsSection() {
                       <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#0055DA] flex items-center justify-center shrink-0 border border-blue-100 group-hover:bg-[#0055DA] group-hover:text-white transition-colors">
                         <Icon className="w-4 h-4" />
                       </div>
-                      <h3 className="font-bold text-slate-900 text-sm group-hover:text-[#0055DA] transition-colors">
+                      <p className="font-bold text-slate-900 text-sm group-hover:text-[#0055DA] transition-colors">
                         {item.title}
-                      </h3>
+                      </p>
                     </div>
                     <p className="text-slate-500 text-xs leading-relaxed">
                       {item.desc}

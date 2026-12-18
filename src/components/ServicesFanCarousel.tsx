@@ -326,9 +326,9 @@ export default function ServicesFanCarousel() {
                 {/* Top Clean White Pill Header */}
                 <div className="shrink-0 rounded-full bg-white border border-slate-200/90 pl-4 pr-1.5 py-1.5 flex items-center justify-between gap-2 shadow-[0_2px_8px_rgba(15,23,42,0.04)]">
                   <div className="min-w-0 text-left">
-                    <h3 className="text-xs sm:text-[0.82rem] font-bold text-slate-950 leading-tight truncate">
+                    <p className="text-xs sm:text-[0.82rem] font-bold text-slate-950 leading-tight truncate">
                       {service.title}
-                    </h3>
+                    </p>
                     <p className="text-[10px] sm:text-[11px] text-slate-500 leading-tight truncate mt-0.5">
                       {service.subtitle}
                     </p>

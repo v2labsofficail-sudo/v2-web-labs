@@ -140,9 +140,9 @@ export default function ClientTestimonials() {
                       {review.initials}
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-sm font-extrabold text-slate-950 leading-tight truncate">
+                      <p className="text-sm font-extrabold text-slate-950 leading-tight truncate">
                         {review.name}
-                      </h3>
+                      </p>
                       <p className="text-xs font-semibold text-slate-500 leading-tight truncate mt-0.5">
                         {review.brand} &bull; {review.service}
                       </p>
