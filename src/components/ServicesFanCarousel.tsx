@@ -402,6 +402,29 @@ export default function ServicesFanCarousel() {
             );
           })}
         </div>
+
+        {/* Direct Descriptive Links to Core Service Pages */}
+        <nav
+          aria-label="Core Services"
+          className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
+        >
+          {[
+            { label: "Explore Website Development", href: "/services/website-development" },
+            { label: "View E-Commerce Development", href: "/services/ecommerce-development" },
+            { label: "Discover AI Automation Services", href: "/services/ai-automation" },
+            { label: "Explore Custom ERP Solutions", href: "/services/erp-development" },
+            { label: "See Custom CRM Services", href: "/services/crm-development" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-4 py-2 text-xs sm:text-[0.8rem] font-semibold text-slate-700 hover:border-[#0055DA] hover:text-[#0055DA] shadow-xs transition-colors"
+            >
+              <span>{item.label}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          ))}
+        </nav>
       </div>
     </section>
   );

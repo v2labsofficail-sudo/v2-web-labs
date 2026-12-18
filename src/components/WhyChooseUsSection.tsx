@@ -187,6 +187,7 @@ export default function WhyChooseUsSection() {
 
               <Link
                 href="/contact"
+                aria-label="Talk to V2 Labs Global about your web or software project"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0055DA] hover:bg-[#0042AF] text-white text-[11px] font-bold uppercase tracking-wider shadow-sm transition-all duration-200 hover:scale-105"
               >
                 <span>Let&apos;s Talk</span>

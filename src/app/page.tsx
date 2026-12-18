@@ -218,6 +218,7 @@ export default function Home() {
 
               <Link
                 href="/contact"
+                aria-label="Start your custom web or software development project with V2 Labs Global"
                 className="inline-flex items-center gap-3.5 bg-white hover:bg-slate-50 text-slate-950 font-semibold text-sm pl-5 pr-2 py-2 rounded-full border border-slate-200/90 shadow-[0_10px_28px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_34px_rgba(0,85,218,0.12)] hover:-translate-y-0.5 transition-all duration-300"
               >
                 <span>Start your project</span>
@@ -228,7 +229,7 @@ export default function Home() {
 
               <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-500">
                 <Link href="/plans" className="hover:text-[#0055DA] transition-colors">
-                  Plans &amp; Pricing &rarr;
+                  Explore Website &amp; Software Plans &rarr;
                 </Link>
                 <a
                   href="https://wa.me/917021827910?text=Hi%20V2%20Labs%20Global,%20I%20would%20like%20to%20discuss%20a%20project"
@@ -419,7 +420,7 @@ export default function Home() {
               </div>
               <div className="mt-10">
                 <Link href="/services" className="inline-flex items-center gap-2 text-[#111111] font-bold text-lg hover:underline group">
-                  Explore All Engineering Capabilities <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                  Explore All Web &amp; Software Services <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
                 </Link>
               </div>
             </div>
@@ -654,9 +655,10 @@ export default function Home() {
 
                   <Link
                     href="/contact"
+                    aria-label="Request a custom website or software development quote"
                     className="inline-flex items-center justify-center px-7 py-3.5 bg-white hover:bg-slate-50 text-[#0055DA] font-bold text-sm rounded-xl shadow-[0_10px_25px_rgba(0,25,85,0.22)] hover:-translate-y-0.5 transition-all duration-200"
                   >
-                    Get a quote
+                    Request a Project Quote
                   </Link>
                 </div>
               </div>
