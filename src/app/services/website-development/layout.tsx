@@ -4,7 +4,7 @@ import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/
 export const metadata = buildPageMetadata({
   title: "Website Development Company in Mumbai",
   description:
-    "V2 Labs Global builds high-speed custom websites in Mumbai & Mira Bhayandar using Next.js, React, and TypeScript. Sub-second Core Web Vitals and top SEO ranking.",
+    "V2 Labs Global builds fast custom websites in Mumbai & Mira Bhayandar using Next.js, React, and TypeScript for strong SEO and Core Web Vitals.",
   path: "/services/website-development",
   keywords: [
     "Website Development Company in Mumbai",

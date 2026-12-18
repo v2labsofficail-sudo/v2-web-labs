@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Web Development Services | WordPress, Shopify & Custom Websites",
+  title: "Web Development Services in Mumbai",
   description:
     "V2 Labs Global builds custom Next.js websites, bespoke WordPress sites, Shopify stores, and scalable e-commerce platforms in Mira Bhayandar & Mumbai.",
   path: "/services/web-development",

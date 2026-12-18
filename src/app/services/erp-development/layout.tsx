@@ -4,7 +4,7 @@ import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/
 export const metadata = buildPageMetadata({
   title: "Custom ERP Software Development Services",
   description:
-    "Custom ERP software development company in Mumbai & Mira Bhayandar. Tailored ERP systems for manufacturing, inventory, accounting, and supply chain management.",
+    "Custom ERP software development company in Mumbai & Mira Bhayandar. Tailored ERP systems for inventory, manufacturing, GST billing, and operations.",
   path: "/services/erp-development",
   keywords: [
     "ERP Software Development",

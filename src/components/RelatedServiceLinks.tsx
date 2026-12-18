@@ -45,6 +45,12 @@ export default function RelatedServiceLinks({
       <p className="mt-3 max-w-3xl text-[#111111] leading-7">{description}</p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link
+          href="/"
+          className="inline-flex items-center rounded-full border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-[#111111] hover:text-[#111111]"
+        >
+          V2 Labs Global Home
+        </Link>
+        <Link
           href="/services"
           className="inline-flex items-center rounded-full bg-slate-900 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#111111]"
         >

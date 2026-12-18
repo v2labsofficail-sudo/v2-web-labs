@@ -4,7 +4,7 @@ import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/
 export const metadata = buildPageMetadata({
   title: "E-commerce Website Development Services",
   description:
-    "Custom e-commerce website development company in Mumbai. Next.js headless storefronts, custom shopping carts, secure payments, and ERP inventory synchronization.",
+    "Custom e-commerce website development company in Mumbai. Fast Next.js storefronts, secure payment gateways, and automated ERP inventory sync.",
   path: "/services/ecommerce-development",
   keywords: [
     "E-commerce Website Development",
