@@ -8,30 +8,28 @@ type BlogCardProps = {
 
 export default function BlogCard({ post }: BlogCardProps) {
   return (
-    <article className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_10px_30px_rgba(15,23,42,0.03)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_25px_55px_rgba(0,85,218,0.08)] hover:border-[#0055DA]/30 overflow-hidden gpu-accelerated min-h-[460px]">
-      {/* Decorative Top Border Highlight */}
-      <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0055DA] to-[#0F172A] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      
-      {/* Hover Background Radial Glow */}
-      <div className="absolute -inset-24 bg-[radial-gradient(circle_at_center,rgba(17,97,237,0.04)_0%,transparent_60%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+    <article className="group relative flex h-full flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_8px_24px_rgba(15,23,42,0.03)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(0,85,218,0.10)] hover:border-[#0055DA]/40 overflow-hidden gpu-accelerated">
+      {/* Subtle Hover Tint */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0055DA]/[0.025] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
       <div className="relative z-10 flex-1 flex flex-col">
-        {/* Card Image Banner with overlay */}
-        <div className="relative h-48 w-full overflow-hidden rounded-2xl bg-slate-100 mb-5">
-          <div className="absolute inset-0 bg-gradient-to-tr from-slate-900/40 via-slate-900/5 to-transparent z-10" />
+        {/* Card Image Banner (16:9 responsive frame) */}
+        <Link
+          href={`/blog/${post.categorySlug}/${post.slug}`}
+          className="relative aspect-video w-full overflow-hidden rounded-2xl bg-slate-100 mb-4 block border border-slate-200/50"
+        >
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 via-transparent to-transparent z-10 opacity-70 group-hover:opacity-30 transition-opacity duration-300" />
           
           {post.coverImage && (
             // eslint-disable-next-line @next/next/no-img-element
             <img 
               src={post.coverImage} 
               alt={post.coverAlt ?? post.title} 
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" 
+              loading="lazy"
+              className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]" 
             />
           )}
-
-          {/* Fallback pattern */}
-          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#0055DA_1.5px,transparent_1.5px)] [background-size:16px_16px] pointer-events-none" />
-        </div>
+        </Link>
 
         {/* Categories / Tags */}
         <div className="flex flex-wrap items-center gap-2 mb-3">

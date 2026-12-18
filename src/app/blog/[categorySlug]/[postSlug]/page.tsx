@@ -253,15 +253,15 @@ export default async function BlogPostPage({ params }: PostPageProps) {
       </div>
 
       {/* Main Content Layout */}
-      <div className="max-w-5xl mx-auto px-6 pt-8 sm:pt-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
         {post.coverImage && (
           <ScrollReveal>
-            <div className="relative h-64 sm:h-[380px] lg:h-[480px] w-full overflow-hidden rounded-2xl sm:rounded-3xl mb-10 sm:mb-14 bg-slate-100 border border-slate-200/70 shadow-sm">
+            <div className="relative aspect-video w-full overflow-hidden rounded-2xl sm:rounded-3xl mb-8 sm:mb-14 bg-slate-100 border border-slate-200/70 shadow-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={post.coverImage}
                 alt={post.coverAlt ?? post.title}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-center"
               />
             </div>
           </ScrollReveal>

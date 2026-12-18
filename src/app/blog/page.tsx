@@ -88,30 +88,30 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         <ScrollReveal delay={100}>
           <section className="max-w-6xl mx-auto px-6 mb-16">
             <h2 className="text-xs font-black uppercase tracking-widest text-[#0055DA] mb-6">Featured Article</h2>
-            <div className="grid gap-8 lg:grid-cols-12 rounded-3xl border border-slate-200/60 bg-white p-6 lg:p-8 shadow-[0_12px_40px_rgba(15,23,42,0.02)] transition-all duration-300 hover:shadow-[0_30px_60px_rgba(0,85,218,0.06)] hover:border-[#0055DA]/20 group relative overflow-hidden">
-              
-              <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0055DA] to-[#0F172A]" />
+            <div className="grid gap-6 lg:gap-8 lg:grid-cols-12 rounded-3xl border border-slate-200/80 bg-white p-4 sm:p-6 lg:p-8 shadow-[0_10px_32px_rgba(15,23,42,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_54px_rgba(0,85,218,0.09)] hover:border-[#0055DA]/40 group relative overflow-hidden">
               
               {/* Image banner */}
-              <div className="relative h-64 sm:h-80 lg:h-full lg:min-h-[380px] lg:col-span-7 overflow-hidden rounded-2xl bg-slate-100">
-                <div className="absolute inset-0 bg-gradient-to-tr from-slate-900/40 via-slate-900/5 to-transparent z-10" />
+              <Link
+                href={`/blog/${featuredPost.categorySlug}/${featuredPost.slug}`}
+                className="relative aspect-video w-full lg:col-span-7 overflow-hidden rounded-2xl bg-slate-100 block border border-slate-200/50 self-center"
+              >
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 via-transparent to-transparent z-10 opacity-70 group-hover:opacity-30 transition-opacity duration-300" />
                 
                 {featuredPost.coverImage && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img 
                     src={featuredPost.coverImage} 
                     alt={featuredPost.coverAlt ?? featuredPost.title} 
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-102" 
+                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]" 
                   />
                 )}
 
-                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#0055DA_1.5px,transparent_1.5px)] [background-size:16px_16px] pointer-events-none" />
-                <div className="absolute top-4 left-4 z-20 flex gap-2">
-                  <span className="inline-flex items-center rounded-full bg-white/95 px-3.5 py-1 text-xs font-bold text-slate-800 shadow-sm backdrop-blur-sm">
+                <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 flex gap-2">
+                  <span className="inline-flex items-center rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-800 shadow-sm backdrop-blur-sm">
                     Featured
                   </span>
                 </div>
-              </div>
+              </Link>
 
               {/* Text content */}
               <div className="lg:col-span-5 flex flex-col justify-between pt-2">
@@ -211,10 +211,9 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
             {filteredCategories.map((category) => (
               <article
                 key={category.slug}
-                className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_10px_30px_rgba(15,23,42,0.03)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_25px_55px_rgba(0, 85, 218,0.08)] hover:border-[#0055DA]/30 group relative overflow-hidden flex flex-col justify-between min-h-[290px] gpu-accelerated"
+                className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-[0_8px_24px_rgba(15,23,42,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(0,85,218,0.10)] hover:border-[#0055DA]/40 group relative overflow-hidden flex flex-col justify-between min-h-[260px] sm:min-h-[290px] gpu-accelerated"
               >
-                <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0055DA] to-[#0F172A] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute -inset-24 bg-[radial-gradient(circle_at_center,rgba(17,97,237,0.05)_0%,transparent_60%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#0055DA]/[0.025] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 <div className="relative z-10 flex-1 flex flex-col justify-between">
                   <div>
                     <p className="text-[0.66rem] font-extrabold uppercase tracking-[0.18em] text-[#0055DA]">
