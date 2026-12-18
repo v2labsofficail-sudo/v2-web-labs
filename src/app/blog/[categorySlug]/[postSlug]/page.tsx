@@ -209,19 +209,6 @@ export default async function BlogPostPage({ params }: PostPageProps) {
                 </h1>
 
                 <div className="flex flex-wrap items-center gap-x-8 gap-y-4 text-xs sm:text-sm">
-                  {/* Author */}
-                  <div className="flex items-center gap-2.5">
-                    <div className="relative h-8 w-8 overflow-hidden rounded-full border border-slate-200 bg-white shrink-0">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={post.author.avatar}
-                        alt={post.author.name}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                    <span className="font-bold text-slate-900">{post.author.name}</span>
-                  </div>
-
                   {/* Category */}
                   <div className="flex items-center gap-2">
                     <span className="text-slate-400 font-medium">Category</span>

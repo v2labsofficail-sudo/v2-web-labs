@@ -53,23 +53,14 @@ export default function BlogCard({ post }: BlogCardProps) {
         </p>
       </div>
 
-      {/* Author and Call to Action */}
+      {/* Call to Action */}
       <div className="relative z-10 border-t border-slate-100 pt-4 mt-auto flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          {/* Author Avatar */}
-          <div className="relative h-9 w-9 overflow-hidden rounded-full border border-slate-100 bg-slate-50">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img 
-              src={post.author.avatar} 
-              alt={post.author.name}
-              className="h-full w-full object-cover" 
-            />
-          </div>
-          <div>
-            <p className="text-xs font-black text-slate-900 leading-none">{post.author.name}</p>
-            <p className="text-[0.66rem] font-medium text-slate-500 mt-1 leading-none">{post.author.role}</p>
-          </div>
-        </div>
+        <Link
+          href={`/blog/${post.categorySlug}/${post.slug}`}
+          className="text-xs font-bold text-slate-700 group-hover:text-[#0055DA] transition-colors"
+        >
+          Read article
+        </Link>
 
         <Link 
           href={`/blog/${post.categorySlug}/${post.slug}`}

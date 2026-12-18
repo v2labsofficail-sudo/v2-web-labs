@@ -135,21 +135,12 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                   </p>
                 </div>
 
-                <div className="border-t border-slate-100 pt-6 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="relative h-10 w-10 overflow-hidden rounded-full border border-slate-100">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img 
-                        src={featuredPost.author.avatar} 
-                        alt={featuredPost.author.name}
-                        className="h-full w-full object-cover" 
-                      />
-                    </div>
-                    <div>
-                      <p className="text-xs font-black text-slate-900 leading-none">{featuredPost.author.name}</p>
-                      <p className="text-[0.66rem] font-medium text-slate-500 mt-1 leading-none">{featuredPost.author.role}</p>
-                    </div>
-                  </div>
+                <div className="border-t border-slate-100 pt-6 flex items-center justify-between gap-4">
+                  {featuredPost.readTime ? (
+                    <span className="text-xs font-semibold text-slate-500">{featuredPost.readTime}</span>
+                  ) : (
+                    <span />
+                  )}
 
                   <Link 
                     href={`/blog/${featuredPost.categorySlug}/${featuredPost.slug}`}
