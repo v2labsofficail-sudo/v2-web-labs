@@ -209,8 +209,8 @@ export const blogPosts: BlogPost[] = [
     excerpt: "An objective 2026 comparison of Shopify, WooCommerce, and Custom Next.js storefronts—covering total cost, page speed, SEO, payment gateways, and B2B flexibility.",
     date: "December 15, 2026",
     readTime: "9 min read",
-    coverImage: "/images/services/card-ecommerce.jpg",
-    coverAlt: "Shopify, WooCommerce, and custom Next.js e-commerce platform comparison visual",
+    coverImage: "/images/blog/shopify-vs-woocommerce-nextjs.jpg",
+    coverAlt: "Two laptops displaying WooCommerce and Shopify e-commerce sales dashboards for V2 Labs Global",
     author: {
       name: "V2 Labs Global Team",
       role: "V2 Labs Global Editorial",
