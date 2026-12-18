@@ -30,27 +30,27 @@ const HOME_FAQS = [
   {
     question: "Which web development company serves Mira Bhayandar and Mumbai?",
     answer:
-      "V2 Labs Global is headquartered in Mira Bhayandar, Maharashtra, serving clients across Mumbai, Thane, and India. We build custom Next.js websites, WordPress platforms, and scalable web applications.",
+      "V2 Labs Global is headquartered in Mira Bhayandar, Maharashtra, serving businesses across Mumbai, Thane, and India. We build custom Next.js websites, WordPress platforms, and scalable web applications with clean technical SEO.",
   },
   {
-    question: "What is the difference between custom ERP and CRM software?",
+    question: "What is the typical cost and timeline for custom ERP or CRM development?",
     answer:
-      "CRM software manages leads, customer communication, and sales pipelines. ERP software runs internal operations like inventory, billing, procurement, and staff workflows without per-seat license fees.",
+      "Custom CRM and core ERP modules typically take 4 to 10 weeks depending on workflows, integrations, and user roles. We use transparent milestone-based pricing with zero recurring per-seat license fees.",
   },
   {
-    question: "How long does it take to build a custom website or MVP?",
+    question: "How can AI automation help small businesses save time?",
     answer:
-      "A standard business website or MVP typically launches in two to four weeks. Complex e-commerce, ERP, or AI automation platforms follow milestone schedules agreed during discovery.",
+      "AI automation handles repetitive tasks like 24/7 WhatsApp and web lead qualification, CRM data entry, appointment scheduling, and invoice summaries—helping small teams respond faster without expanding headcount.",
   },
   {
-    question: "Do I get full ownership of my website and software source code?",
+    question: "How do I choose between Shopify, WordPress, and custom e-commerce?",
     answer:
-      "Yes, you retain 100% ownership of all custom source code, databases, and design files. Everything is delivered in your repositories with zero vendor lock-in.",
+      "Shopify is ideal for fast D2C launches, WooCommerce on WordPress fits content-heavy catalogs, and a custom Next.js storefront is best for B2B wholesale pricing, custom checkouts, and ERP inventory sync.",
   },
   {
-    question: "How does V2 Labs Global handle pricing and ongoing support?",
+    question: "What support and maintenance do you provide after website or software launch?",
     answer:
-      "We offer transparent milestone-based project pricing and optional monthly support retainers. Post-launch plans cover security patches, server monitoring, feature updates, and performance checks.",
+      "Every launch includes handover documentation, 100% source code ownership, and optional monthly support plans covering security patches, uptime monitoring, Core Web Vitals checks, and feature updates.",
   },
 ];
 
@@ -131,7 +131,7 @@ export default function Home() {
         name: "E-Commerce Website Development",
         serviceType: "E-Commerce Development",
         provider: { "@id": `${siteConfig.url}/#professional-service` },
-        url: `${siteConfig.url}/services/shopify-development`,
+        url: `${siteConfig.url}/services/ecommerce-development`,
         areaServed: "Mumbai, India",
       },
       {

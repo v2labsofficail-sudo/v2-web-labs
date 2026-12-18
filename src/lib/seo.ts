@@ -4,12 +4,12 @@ export const siteConfig = {
   name: "V2 Labs Global",
   shortName: "V2 Labs Global",
   url: "https://www.v2labsglobal.com",
-  email: "contact@v2labsglobal.com",
-  telephone: "+91-7021827910",
+  email: "contact@v2labsglobal.com", // TODO: Confirm official business email inbox
+  telephone: "+91-7021827910", // TODO: Confirm official business phone number
   locale: "en_US",
   region: "IN-MH",
   city: "Mira Bhayandar",
-  locality: "Mira Bhayandar",
+  locality: "Mira Bhayandar", // TODO: Add exact street/office building address if publishing physical street address
   postalCode: "401105",
   latitude: "19.3142",
   longitude: "72.8631",
@@ -53,6 +53,7 @@ export const siteConfig = {
   ],
   ogImage: "/logo-cover-v2labs.jpeg",
   socialLinks: [
+    // TODO: Confirm all live social profile URLs for sameAs schema
     "https://www.linkedin.com/company/v2labsco/",
     "https://x.com/v2labsglobal",
     "https://www.instagram.com/v2.labsglobal",
