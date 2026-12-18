@@ -4,7 +4,7 @@ import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/
 export const metadata = buildPageMetadata({
   title: "Custom CRM Software Development Services",
   description:
-    "Custom CRM software development company in Mumbai & Mira Bhayandar. Automated sales pipelines, lead management, WhatsApp integrations, and deal analytics.",
+    "Custom CRM software development company in Mumbai & Mira Bhayandar for automated sales pipelines, lead tracking, and WhatsApp integration.",
   path: "/services/crm-development",
   keywords: [
     "CRM Software Development",
