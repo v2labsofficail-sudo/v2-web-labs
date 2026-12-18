@@ -319,7 +319,7 @@ export function AnimatedHubImage() {
       <motion.div style={{ scale, opacity, y }} className="w-full h-full relative">
         <Image
           src="/images/services/web-platform.jpg"
-          alt="V2 Labs Global engineering workspace in Mumbai"
+          alt="V2 Labs Global engineering team building web platforms in Mumbai"
           fill
           loading="lazy"
           sizes="(max-width: 768px) 100vw, 500px"
@@ -352,7 +352,7 @@ export function AnimatedLaptopImage() {
       >
         <Image
           src="/images/engineering-impact.webp"
-          alt="V2 Labs Global software engineering collaboration"
+          alt="Software engineers collaborating on custom web applications in Mumbai"
           fill
           loading="lazy"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 540px, 580px"

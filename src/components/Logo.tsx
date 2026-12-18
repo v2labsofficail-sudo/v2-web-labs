@@ -22,7 +22,7 @@ export default function Logo({
       <div className={`flex items-center select-none ${finalClassName}`}>
         <Image
           src="/logo-global.png"
-          alt="V2 Labs Global"
+          alt="V2 Labs Global web and software development company logo"
           width={150}
           height={50}
           className="h-full w-auto object-contain brightness-0 invert"
@@ -37,7 +37,7 @@ export default function Logo({
     <div className={`flex items-center select-none ${finalClassName}`}>
       <Image
         src="/logo-global.png"
-        alt="V2 Labs Global"
+        alt="V2 Labs Global web and software development company logo"
         width={150}
         height={50}
         className="h-full w-auto object-contain mix-blend-multiply"

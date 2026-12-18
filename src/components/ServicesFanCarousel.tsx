@@ -10,6 +10,7 @@ interface ServiceItem {
   subtitle: string;
   href: string;
   image: string;
+  alt: string;
   tag: string;
   imagePosition?: string;
   imageFit?: "cover" | "contain";
@@ -22,6 +23,7 @@ const SERVICES: ServiceItem[] = [
     subtitle: "Sub-second Next.js, React & SEO builds",
     href: "/services/web-development/custom-website",
     image: "/live_preview.png",
+    alt: "Custom Next.js and React website live preview mockup by V2 Labs Global",
     tag: "Web",
   },
   {
@@ -29,6 +31,7 @@ const SERVICES: ServiceItem[] = [
     subtitle: "Autonomous LLM & WhatsApp workflows",
     href: "/services/ai-automation",
     image: "/images/services/card-ai.jpg",
+    alt: "AI workflow automation and autonomous business agent architecture diagram",
     tag: "AI",
     containerBg: "bg-[#192023]",
   },
@@ -37,6 +40,7 @@ const SERVICES: ServiceItem[] = [
     subtitle: "Inventory, billing & sales pipelines",
     href: "/services/erp-crm",
     image: "/images/services/card-crm.jpg",
+    alt: "Custom enterprise ERP and CRM sales pipeline software dashboard",
     tag: "ERP/CRM",
     imageFit: "contain",
     containerBg: "bg-[#E9F7EC]",
@@ -46,6 +50,7 @@ const SERVICES: ServiceItem[] = [
     subtitle: "High-converting stores & checkout",
     href: "/services/web-development/shopify",
     image: "/images/services/card-ecommerce.jpg",
+    alt: "Shopify and custom e-commerce online storefront checkout experience",
     tag: "Commerce",
     containerBg: "bg-[#0057D9]",
   },
@@ -54,6 +59,7 @@ const SERVICES: ServiceItem[] = [
     subtitle: "Organic rankings, AEO & traffic velocity",
     href: "/services/seo-services",
     image: "/images/services/card-seo.jpg",
+    alt: "Technical SEO search ranking growth and organic analytics performance",
     tag: "SEO",
     imagePosition: "object-bottom",
     containerBg: "bg-[#0D6296]",
@@ -63,6 +69,7 @@ const SERVICES: ServiceItem[] = [
     subtitle: "Custom themes, migrations & speed",
     href: "/services/web-development/wordpress",
     image: "/images/services/card-wordpress.jpg",
+    alt: "Custom WordPress theme engineering and WooCommerce website speed optimization",
     tag: "WordPress",
     imageFit: "contain",
     containerBg: "bg-[#5BB389]",
@@ -72,6 +79,7 @@ const SERVICES: ServiceItem[] = [
     subtitle: "Performance ads & multi-channel reach",
     href: "/services/digital-marketing",
     image: "/images/services/card-social.jpg",
+    alt: "Social media marketing and Meta Google paid advertising campaign management",
     tag: "Marketing",
     containerBg: "bg-white",
   },
@@ -80,6 +88,7 @@ const SERVICES: ServiceItem[] = [
     subtitle: "Tailored portals, contracts & billing",
     href: "/services/custom-software-development",
     image: "/images/services/card-software.jpg",
+    alt: "Custom business software portals and backend API integration architecture",
     tag: "Software",
     containerBg: "bg-[#DCE8F8]",
   },
@@ -88,6 +97,7 @@ const SERVICES: ServiceItem[] = [
     subtitle: "Multi-tenant apps & cloud dashboards",
     href: "/services/saas-product",
     image: "/saas_dashboard.png",
+    alt: "Multi-tenant SaaS web application and cloud analytics dashboard interface",
     tag: "SaaS",
   },
   {
@@ -95,6 +105,7 @@ const SERVICES: ServiceItem[] = [
     subtitle: "Atomic design tokens & product UI",
     href: "/services/ui-ux-brand",
     image: "/ui_ux_tools_showcase.png",
+    alt: "UI UX product design system and brand identity showcase",
     tag: "Design",
   },
   {
@@ -102,6 +113,7 @@ const SERVICES: ServiceItem[] = [
     subtitle: "Kinetic reels, brand films & ads",
     href: "/services/video-motion",
     image: "/cinematic_supercar.png",
+    alt: "Cinematic video editing and motion graphics brand campaign production",
     tag: "Motion",
   },
 ];
@@ -335,8 +347,9 @@ export default function ServicesFanCarousel() {
                 >
                   <Image
                     src={service.image}
-                    alt={service.title}
+                    alt={service.alt}
                     fill
+                    loading="lazy"
                     draggable={false}
                     sizes="(max-width: 640px) 256px, 316px"
                     className={`${

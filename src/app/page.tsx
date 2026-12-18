@@ -83,19 +83,19 @@ const PROCESS_STEPS = [
 ] as const;
 
 const INDUSTRIES = [
-  { name: "Food & Restaurants", image: "/industry_food.png", alt: "Food and restaurant software solutions" },
-  { name: "Manufacturing", image: "/industry_manufacturing.png", alt: "Manufacturing ERP and automation systems" },
-  { name: "Real Estate", image: "/industry_real_estate.png", alt: "Real estate websites and CRM portals" },
-  { name: "Entertainment", image: "/industry_entertainment.png", alt: "Media and entertainment digital platforms" },
+  { name: "Food & Restaurants", image: "/industry_food.png", alt: "Custom food ordering and restaurant management software interface" },
+  { name: "Manufacturing", image: "/industry_manufacturing.png", alt: "Manufacturing ERP inventory and production automation system" },
+  { name: "Real Estate", image: "/industry_real_estate.png", alt: "Real estate property portal and lead CRM web platform" },
+  { name: "Entertainment", image: "/industry_entertainment.png", alt: "Media streaming and entertainment web platform showcase" },
   {
     name: "Education",
     image: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?q=80&w=500",
-    alt: "Education and e-learning web platforms",
+    alt: "Online education and e-learning web application platform",
   },
-  { name: "Healthcare", image: "/industry_healthcare.png", alt: "Healthcare clinic and diagnostics software" },
-  { name: "Fashion & Cosmetics", image: "/industry_fashion.png", alt: "Fashion and cosmetics e-commerce stores" },
-  { name: "Finance & Investment", image: "/industry_finance.png", alt: "Finance and investment web applications" },
-  { name: "AI & Automation", image: "/images/ai-automation-network.jpg", alt: "AI agents and workflow automation" },
+  { name: "Healthcare", image: "/industry_healthcare.png", alt: "Healthcare clinic booking and patient management software" },
+  { name: "Fashion & Cosmetics", image: "/industry_fashion.png", alt: "Fashion and cosmetics online e-commerce storefront design" },
+  { name: "Finance & Investment", image: "/industry_finance.png", alt: "Financial analytics and investment portfolio web dashboard" },
+  { name: "AI & Automation", image: "/images/ai-automation-network.jpg", alt: "Artificial intelligence agents and business workflow automation network" },
 ] as const;
 
 export default function Home() {
@@ -247,7 +247,7 @@ export default function Home() {
               <div className="relative z-10 flex flex-col items-center justify-end w-full">
                 <Image
                   src="/images/hero-beanbag-cutout.png"
-                  alt="V2 Labs Global Web and Software Agency"
+                  alt="V2 Labs Global engineer working on custom web and software solutions"
                   width={760}
                   height={820}
                   priority
@@ -330,7 +330,7 @@ export default function Home() {
                   >
                     <Image
                       src={company.logo}
-                      alt={pass === 0 ? `${company.name} logo` : ""}
+                      alt={pass === 0 ? `${company.name} brand logo, V2 Labs Global client partner` : ""}
                       width={180}
                       height={80}
                       loading="lazy"
@@ -616,7 +616,7 @@ export default function Home() {
               <div className="order-2 lg:order-1 lg:col-span-5 flex justify-center lg:justify-start items-end self-end">
                 <Image
                   src="/images/cta-model-cutout.png"
-                  alt="V2 Labs Global Client Success and Engineering"
+                  alt="V2 Labs Global software consultant welcoming new project inquiries"
                   width={682}
                   height={980}
                   loading="lazy"
