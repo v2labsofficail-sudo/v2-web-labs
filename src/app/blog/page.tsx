@@ -100,7 +100,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img 
                     src={featuredPost.coverImage} 
-                    alt={featuredPost.title} 
+                    alt={featuredPost.coverAlt ?? featuredPost.title} 
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-102" 
                   />
                 )}

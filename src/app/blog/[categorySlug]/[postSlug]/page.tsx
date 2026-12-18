@@ -42,8 +42,8 @@ export async function generateMetadata({
   }
 
   return buildPageMetadata({
-    title: post.title,
-    description: post.excerpt,
+    title: post.metaTitle ?? post.title,
+    description: post.metaDescription ?? post.excerpt,
     path: `/blog/${post.categorySlug}/${post.slug}`,
     keywords: post.keywords,
     type: "article",
@@ -228,7 +228,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img 
                   src={post.coverImage} 
-                  alt={post.title} 
+                  alt={post.coverAlt ?? post.title} 
                   className="h-full w-full object-cover" 
                 />
               </div>

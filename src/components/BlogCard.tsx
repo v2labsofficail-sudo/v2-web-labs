@@ -24,7 +24,7 @@ export default function BlogCard({ post }: BlogCardProps) {
             // eslint-disable-next-line @next/next/no-img-element
             <img 
               src={post.coverImage} 
-              alt={post.title} 
+              alt={post.coverAlt ?? post.title} 
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" 
             />
           )}
