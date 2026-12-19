@@ -182,7 +182,8 @@ export default function Home() {
       >
         <Image
           src="/images/hero-sky-bg.jpg"
-          alt=""
+          alt="Soft blue sky backdrop for V2 Labs Global web and software development hero"
+          aria-hidden="true"
           fill
           priority
           sizes="100vw"
@@ -331,7 +332,7 @@ export default function Home() {
                   >
                     <Image
                       src={company.logo}
-                      alt={pass === 0 ? `${company.name} brand logo, V2 Labs Global client partner` : ""}
+                      alt={`${company.name} brand logo, V2 Labs Global client partner`}
                       width={180}
                       height={80}
                       loading="lazy"
