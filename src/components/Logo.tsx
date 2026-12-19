@@ -5,11 +5,13 @@ interface LogoProps {
   showTagline?: boolean;
   dark?: boolean;
   className?: string;
+  alt?: string;
 }
 
 export default function Logo({
   dark = false,
   className = "",
+  alt = "V2 Labs Global web and software development company logo",
 }: LogoProps) {
   // Check if the caller has specified any height utility classes (e.g. h-8, h-10, h-[40px])
   const hasHeightClass = /\bh-\[?\w+\]?/.test(className) || /\bh-\d+/.test(className);
@@ -22,7 +24,7 @@ export default function Logo({
       <div className={`flex items-center select-none ${finalClassName}`}>
         <Image
           src="/logo-global.png"
-          alt="V2 Labs Global web and software development company logo"
+          alt={alt}
           width={150}
           height={50}
           className="h-full w-auto object-contain brightness-0 invert"
@@ -37,7 +39,7 @@ export default function Logo({
     <div className={`flex items-center select-none ${finalClassName}`}>
       <Image
         src="/logo-global.png"
-        alt="V2 Labs Global web and software development company logo"
+        alt={alt}
         width={150}
         height={50}
         className="h-full w-auto object-contain mix-blend-multiply"

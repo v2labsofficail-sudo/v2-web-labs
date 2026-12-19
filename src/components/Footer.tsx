@@ -14,7 +14,11 @@ export default function Footer() {
           {/* Column 1: Brand & Bio (4 cols) */}
           <div className="lg:col-span-4 flex flex-col items-start">
             <Link href="/" aria-label="V2 Labs Global Footer Home" className="mb-4 inline-block">
-              <Logo dark={true} className="h-9 sm:h-10" />
+              <Logo
+                dark={true}
+                alt="V2 Labs Global — Web, AI & Enterprise Software Partner"
+                className="h-9 sm:h-10"
+              />
             </Link>
             <p className="text-white !text-white text-sm leading-relaxed mb-6 max-w-sm" style={{ color: "#FFFFFF" }}>
               V2 Labs Global is a technology and digital growth company based in Mira Bhayandar. We engineer high-performance web platforms, custom ERP &amp; CRM systems, AI automations, and conversion-focused growth marketing.

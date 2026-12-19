@@ -366,7 +366,7 @@ export default function ServicesFanCarousel() {
                   key={service.href}
                   href={service.href}
                   draggable={false}
-                  aria-label={`Explore ${service.title}`}
+                  aria-label={`View ${service.title} details`}
                   style={{
                     transform: cardTransform,
                     zIndex,
