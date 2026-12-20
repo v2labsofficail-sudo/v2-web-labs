@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Custom CRM Software Development Services",
@@ -42,6 +42,14 @@ export default function CrmDevelopmentLayout({ children }: { children: ReactNode
     { name: "CRM Development", path: "/services/crm-development" },
   ]);
 
+  const serviceJson = buildServiceJsonLd({
+    name: "Custom CRM Software Development",
+    description:
+      "Bespoke CRM software with automated lead capture, WhatsApp Cloud API follow-ups, Kanban pipelines, and zero per-seat fees.",
+    path: "/services/crm-development",
+    serviceType: "CRM Software Development",
+  });
+
   const faqJson = buildFaqJsonLd(faqs);
 
   return (
@@ -49,6 +57,10 @@ export default function CrmDevelopmentLayout({ children }: { children: ReactNode
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "SEO Services & Organic Growth Mumbai",
   description:
-    "Performance SEO company in Mira Bhayandar & Mumbai. Technical SEO audits, local Google Map pack optimization, schema markup, and organic lead generation.",
+    "Performance SEO agency in Mira Bhayandar & Mumbai: technical SEO audits, local Google Map pack rankings, JSON-LD schema, and organic leads.",
   path: "/services/seo-services",
   keywords: [
     "SEO Services",
@@ -43,6 +43,14 @@ export default function SeoServicesLayout({ children }: { children: ReactNode })
     { name: "SEO Services", path: "/services/seo-services" },
   ]);
 
+  const serviceJson = buildServiceJsonLd({
+    name: "Technical & Local SEO Services",
+    description:
+      "Technical SEO audits, JSON-LD structured data, Core Web Vitals tuning, Local SEO, and AEO/GEO search growth across Mumbai and India.",
+    path: "/services/seo-services",
+    serviceType: "Search Engine Optimization",
+  });
+
   const faqJson = buildFaqJsonLd(faqs);
 
   return (
@@ -50,6 +58,10 @@ export default function SeoServicesLayout({ children }: { children: ReactNode })
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "About Us | Technology & Digital Growth Company",
+  title: "About V2 Labs Global | Mumbai Tech Agency",
   description:
-    "Discover V2 Labs Global, a premier digital technology and software engineering company based in Mira Bhayandar. Learn about our mission, engineering standards, and team.",
+    "Discover V2 Labs Global, a software engineering and web development agency in Mira Bhayandar, Mumbai focused on speed and ownership.",
   path: "/about",
   keywords: [
     "About V2 Labs Global",

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "E-commerce Website Development Services",
@@ -42,6 +42,14 @@ export default function EcommerceDevelopmentLayout({ children }: { children: Rea
     { name: "E-commerce Development", path: "/services/ecommerce-development" },
   ]);
 
+  const serviceJson = buildServiceJsonLd({
+    name: "E-Commerce Website Development",
+    description:
+      "B2B wholesale portals, headless Next.js storefronts, Razorpay/Shiprocket integration, and ERP inventory sync.",
+    path: "/services/ecommerce-development",
+    serviceType: "E-Commerce Development",
+  });
+
   const faqJson = buildFaqJsonLd(faqs);
 
   return (
@@ -49,6 +57,10 @@ export default function EcommerceDevelopmentLayout({ children }: { children: Rea
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

@@ -4,7 +4,7 @@ import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, siteConfig, a
 export const metadata = buildPageMetadata({
   title: "Custom ERP & CRM Development Mumbai",
   description:
-    "V2 Labs Global engineers custom ERP and CRM software in Mumbai & Mira Bhayandar. Zero per-seat licensing, automated workflows, and full data ownership.",
+    "Custom ERP and CRM software built in Mumbai with zero per-seat fees, Tally & GST integration, and 100% source code ownership.",
   path: "/services/erp-crm",
   keywords: [
     "custom ERP development company Mumbai",

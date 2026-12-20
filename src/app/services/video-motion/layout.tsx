@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Video Editing & Motion Ad Production Services",
+  title: "Video Editing & Motion Ads Mumbai",
   description:
     "Cinematic video editing, commercial reel production, and high-retention motion ad creative engineered by V2 Labs Global in Mumbai.",
   path: "/services/video-motion",
@@ -31,6 +31,14 @@ export default function VideoMotionLayout({
     { name: "Video & Motion", path: "/services/video-motion" },
   ]);
 
+  const serviceJson = buildServiceJsonLd({
+    name: "Video Editing & Motion Ad Production",
+    description:
+      "Commercial reels, retention-edited paid ads, product walkthroughs, and motion graphics produced in Mumbai.",
+    path: "/services/video-motion",
+    serviceType: "Video Production & Motion Design",
+  });
+
   const faqJson = buildFaqJsonLd([
     {
       question: "What video editing and production formats do you handle?",
@@ -51,6 +59,10 @@ export default function VideoMotionLayout({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

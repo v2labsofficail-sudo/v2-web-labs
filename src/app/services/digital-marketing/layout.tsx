@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Digital Marketing & Performance SEO Agency",
+  title: "Digital Marketing & SEO Agency Mumbai",
   description:
-    "Data-driven SEO, Google & Meta Ads management, and growth marketing engineered by V2 Labs Global to drive qualified leads across Mumbai and India.",
+    "Data-driven SEO, Google & Meta Ads management, and performance marketing by V2 Labs Global to drive qualified leads in Mumbai & India.",
   path: "/services/digital-marketing",
   keywords: [
     "Digital marketing agency in Mira Bhayandar",
@@ -35,6 +35,14 @@ export default function DigitalMarketingLayout({
     { name: "Digital Marketing", path: "/services/digital-marketing" },
   ]);
 
+  const serviceJson = buildServiceJsonLd({
+    name: "Digital Marketing & Performance SEO",
+    description:
+      "Technical SEO, AEO/GEO optimization, and Google & Meta Ads conversion funnels built to drive qualified leads across Mumbai and India.",
+    path: "/services/digital-marketing",
+    serviceType: "Digital Marketing Services",
+  });
+
   const faqJson = buildFaqJsonLd([
     {
       question: "How does V2 Labs Global approach SEO and digital marketing?",
@@ -59,6 +67,10 @@ export default function DigitalMarketingLayout({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

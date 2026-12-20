@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Branding, UI/UX Design & Graphic Design Agency",
+  title: "Branding & UI/UX Design Agency Mumbai",
   description:
-    "Premium branding identity design, UI/UX product design, logo creation, and Figma design systems engineered by V2 Labs Global for conversion and brand authority.",
+    "Brand identity design, custom logos, Figma design systems, and conversion UI/UX interfaces engineered by V2 Labs Global.",
   path: "/services/ui-ux-brand",
   keywords: [
     "Branding agency in Mira Bhayandar",
@@ -33,6 +33,14 @@ export default function UiUxBrandLayout({
     { name: "UI/UX & Branding", path: "/services/ui-ux-brand" },
   ]);
 
+  const serviceJson = buildServiceJsonLd({
+    name: "Branding & UI/UX Design Services",
+    description:
+      "Startup branding kits, logo identity systems, social graphics, and interactive Figma UI/UX product design.",
+    path: "/services/ui-ux-brand",
+    serviceType: "Branding & UI/UX Design",
+  });
+
   const faqJson = buildFaqJsonLd([
     {
       question: "What branding and design services does V2 Labs Global provide?",
@@ -57,6 +65,10 @@ export default function UiUxBrandLayout({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Website Development & Digital Solutions Pricing Plans",
+  title: "One-Time Pricing Plans: Web, Store & ERP",
   description:
-    "Explore transparent pricing packages for website development (from ₹2,999), startup branding packages, Shopify e-commerce stores, and custom ERP/CRM solutions.",
+    "Explore fixed one-time pricing for business websites (from ₹2,999), Shopify e-commerce stores, branding packages, and custom ERP/CRM.",
   path: "/plans",
   keywords: [
     "Website development pricing Bhayandar",

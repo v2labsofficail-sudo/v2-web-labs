@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "WordPress Development Services | Web Development",
+  title: "WordPress Development Mumbai",
   description:
-    "Custom WordPress development services in Mira Bhayandar & Mumbai. Bespoke themes, WooCommerce stores, headless WordPress, and speed optimization.",
+    "Custom WordPress development in Mira Bhayandar & Mumbai: bespoke themes, WooCommerce stores, headless builds, and speed tuning.",
   path: "/services/web-development/wordpress",
 });
 
@@ -16,11 +16,23 @@ export default function NestedWordPressLayout({ children }: { children: ReactNod
     { name: "WordPress Development", path: "/services/web-development/wordpress" },
   ]);
 
+  const serviceJson = buildServiceJsonLd({
+    name: "WordPress Development Services",
+    description:
+      "Lightweight bespoke WordPress themes, WooCommerce stores, plugin engineering, and Core Web Vitals optimization.",
+    path: "/services/web-development/wordpress",
+    serviceType: "WordPress Development",
+  });
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       {children}
     </>

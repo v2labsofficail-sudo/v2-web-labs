@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "SaaS Application Development Company",
+  title: "SaaS Application Development Mumbai",
   description:
-    "Full-cycle SaaS application development company in Mumbai. Multi-tenant cloud architectures, subscription billing, MVP engineering, and scalable REST/GraphQL APIs.",
+    "Full-cycle SaaS application development in Mumbai: multi-tenant cloud architecture, subscription billing, MVP builds, and scalable APIs.",
   path: "/services/saas-development",
   keywords: [
     "SaaS Application Development Company",
@@ -42,6 +42,14 @@ export default function SaasDevelopmentLayout({ children }: { children: ReactNod
     { name: "SaaS Development", path: "/services/saas-development" },
   ]);
 
+  const serviceJson = buildServiceJsonLd({
+    name: "SaaS Application Development",
+    description:
+      "Multi-tenant SaaS MVP engineering, subscription billing via Stripe/Razorpay, role-based access control, and scalable APIs.",
+    path: "/services/saas-development",
+    serviceType: "SaaS Software Development",
+  });
+
   const faqJson = buildFaqJsonLd(faqs);
 
   return (
@@ -49,6 +57,10 @@ export default function SaasDevelopmentLayout({ children }: { children: ReactNod
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

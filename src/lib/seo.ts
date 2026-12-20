@@ -132,12 +132,18 @@ export function buildPageMetadata({
   type = "website",
   noIndex = false,
 }: PageMetadataInput): Metadata {
-  const fullTitle = `${title} | ${siteConfig.name}`;
+  const fullTitle = title.includes(siteConfig.name)
+    ? title
+    : title.length + 3 + siteConfig.name.length <= 59
+      ? `${title} | ${siteConfig.name}`
+      : title;
   const url = absoluteUrl(path);
   const ogImage = buildOgImageUrl(title, description);
 
   return {
-    title: title,
+    title: {
+      absolute: fullTitle,
+    },
     description,
     ...(keywords.length > 0 ? { keywords } : {}),
     applicationName: siteConfig.name,
@@ -183,9 +189,13 @@ export function buildPageMetadata({
         "max-video-preview": -1,
       },
     },
-    verification: {
-      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "google-site-verification-placeholder-1234567890",
-    },
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? {
+          verification: {
+            google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+          },
+        }
+      : {}),
     other: {
       "geo.region": siteConfig.region,
       "geo.placename": `${siteConfig.city}, Maharashtra, India`,
@@ -197,7 +207,6 @@ export function buildPageMetadata({
 
 export const structuredData = {
   organization: {
-    "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
@@ -220,7 +229,7 @@ export const structuredData = {
         telephone: siteConfig.telephone,
         contactType: "sales",
         email: siteConfig.email,
-        areaServed: ["IN", "US", "GB", "AE", "Worldwide"],
+        areaServed: ["IN", "US", "GB", "AE"],
         availableLanguage: ["English", "Hindi", "Marathi", "Gujarati"],
       },
     ],
@@ -285,7 +294,7 @@ export const structuredData = {
         closes: "18:00",
       },
     ],
-    provider: {
+    parentOrganization: {
       "@id": `${siteConfig.url}/#organization`,
     },
   },
@@ -301,6 +310,35 @@ export const structuredData = {
     },
   },
 };
+
+export function buildServiceJsonLd({
+  name,
+  description,
+  path,
+  serviceType,
+  areaServed = ["Mumbai", "Mira Bhayandar", "Maharashtra", "India"],
+}: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+  areaServed?: string[];
+}) {
+  const url = absoluteUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name,
+    description,
+    serviceType,
+    url,
+    provider: {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+    areaServed,
+  };
+}
 
 export function buildBreadcrumbJsonLd(segments: { name: string; path: string }[]) {
   return {

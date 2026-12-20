@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, siteConfig, absoluteUrl } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Web Development & Software Company in Bhayandar",
+  title: "Web & Software Agency in Bhayandar",
   description:
-    "Partner with V2 Labs Global, a premier web development & software solutions company based in Mira Bhayandar. We build custom Next.js websites, Shopify stores, ERP/CRM systems, and AI automation.",
+    "Partner with V2 Labs Global in Bhayandar & Mumbai for fast Next.js websites, Shopify stores, custom ERP/CRM software, and AI automation.",
   path: "/locations/bhayandar",
   keywords: [
     "web development company bhayandar",

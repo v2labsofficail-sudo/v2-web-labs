@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "AI Automation Solutions & AI Agents Mumbai",
+  title: "AI Automation & AI Agents Mumbai",
   description:
-    "Partner with an AI automation company in Mumbai & Mira Bhayandar. We build custom AI agents, LLM integrations, WhatsApp bots, and automated workflows.",
+    "AI automation company in Mumbai & Mira Bhayandar building custom AI agents, WhatsApp lead bots, LLM tools, and automated workflows.",
   path: "/services/ai-automation",
   keywords: [
     "AI automation company in Mira Bhayandar",
@@ -33,6 +33,14 @@ export default function AiAutomationLayout({
     { name: "AI Automation Services", path: "/services/ai-automation" },
   ]);
 
+  const serviceJson = buildServiceJsonLd({
+    name: "AI Automation & Autonomous Agent Development",
+    description:
+      "Custom AI agents, WhatsApp lead bots, invoice PDF extraction, and RAG workflow automation engineered in Mumbai.",
+    path: "/services/ai-automation",
+    serviceType: "AI Automation Services",
+  });
+
   const faqJson = buildFaqJsonLd([
     {
       question: "What does an AI automation company do?",
@@ -57,6 +65,10 @@ export default function AiAutomationLayout({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

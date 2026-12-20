@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Web Platform & Custom Website Development",
   description:
-    "V2 Labs Global delivers high-speed web platforms, custom Next.js development, WordPress solutions, and Shopify stores engineered for speed and search ranking.",
-  path: "/services/web-platform",
+    "High-speed Next.js web platforms, WordPress builds, and Shopify storefronts engineered in Mumbai for Core Web Vitals and SEO growth.",
+  path: "/services/web-development",
   keywords: [
     "Website development company in Mira Bhayandar",
     "Website development company in Bhayandar",
@@ -35,6 +35,14 @@ export default function WebPlatformLayout({
     { name: "Web Development Services", path: "/services/web-platform" },
   ]);
 
+  const serviceJson = buildServiceJsonLd({
+    name: "Web Platform & Custom Website Development",
+    description:
+      "Custom Next.js platforms, corporate sites, headless CMS, and e-commerce builds engineered for speed and SEO.",
+    path: "/services/web-development",
+    serviceType: "Web Platform Development",
+  });
+
   const faqJson = buildFaqJsonLd([
     {
       question: "Which technologies do you use for website development?",
@@ -59,6 +67,10 @@ export default function WebPlatformLayout({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

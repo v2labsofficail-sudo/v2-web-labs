@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Custom ERP Software Development Services",
@@ -32,6 +32,14 @@ const faqs = [
   {
     question: "Is our business data secure in a custom ERP system?",
     answer: "Yes, we implement bank-grade PostgreSQL encryption, role-based access control (RBAC), multi-factor authentication, audit logs for every transaction, and automated daily encrypted off-site cloud backups."
+  },
+  {
+    question: "Do we pay monthly per-user fees for a custom ERP?",
+    answer: "No. V2 Labs Global works on fixed one-time project pricing. You own the source code and can add unlimited staff, branches, or godowns without per-seat software fees."
+  },
+  {
+    question: "Can we roll out custom ERP modules in phases?",
+    answer: "Yes. Most businesses launch high-impact modules like inventory and GST billing first in Phase 1, then add manufacturing job cards, procurement approvals, or HR/payroll in Phase 2."
   }
 ];
 
@@ -42,6 +50,14 @@ export default function ErpDevelopmentLayout({ children }: { children: ReactNode
     { name: "ERP Development", path: "/services/erp-development" },
   ]);
 
+  const serviceJson = buildServiceJsonLd({
+    name: "Custom ERP Software Development",
+    description:
+      "Tailored ERP software for inventory, manufacturing BOM, GST billing, Tally integration, and operations with zero per-seat fees.",
+    path: "/services/erp-development",
+    serviceType: "ERP Software Development",
+  });
+
   const faqJson = buildFaqJsonLd(faqs);
 
   return (
@@ -49,6 +65,10 @@ export default function ErpDevelopmentLayout({ children }: { children: ReactNode
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

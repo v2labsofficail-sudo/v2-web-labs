@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "WordPress Development Company Mumbai",
@@ -42,6 +42,14 @@ export default function WordPressDevelopmentLayout({ children }: { children: Rea
     { name: "WordPress Development", path: "/services/wordpress-development" },
   ]);
 
+  const serviceJson = buildServiceJsonLd({
+    name: "Custom WordPress Development Services",
+    description:
+      "Lightweight custom WordPress themes, WooCommerce stores, headless WordPress builds, and Redis speed optimization in Mumbai.",
+    path: "/services/wordpress-development",
+    serviceType: "WordPress Development",
+  });
+
   const faqJson = buildFaqJsonLd(faqs);
 
   return (
@@ -49,6 +57,10 @@ export default function WordPressDevelopmentLayout({ children }: { children: Rea
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

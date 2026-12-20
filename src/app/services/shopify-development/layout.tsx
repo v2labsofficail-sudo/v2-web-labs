@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Shopify Website Development Services",
   description:
-    "Custom Shopify development services in Mira Bhayandar & Mumbai. Liquid theme customization, custom apps, ERP inventory sync, and high-converting checkout flows.",
-  path: "/services/shopify-development",
+    "Custom Shopify development in Mira Bhayandar & Mumbai: Liquid themes, custom apps, ERP inventory sync, and high-converting checkouts.",
+  path: "/services/web-development/shopify",
   keywords: [
     "Shopify Development Services",
     "Shopify website development Mira Bhayandar",
@@ -32,6 +32,14 @@ const faqs = [
   {
     question: "How do you improve Shopify page speed scores?",
     answer: "We audit and eliminate unused third-party JavaScript apps, optimize images with next-gen formats, implement lazy loading, and inline critical CSS to achieve top mobile page speed scores."
+  },
+  {
+    question: "How long does it take to launch a Shopify store?",
+    answer: "A Starter or Growth Shopify store typically launches in 1 to 2 weeks once product data and brand assets are ready. Custom Liquid 2.0 builds and ERP integrations take 3 to 5 weeks."
+  },
+  {
+    question: "Can you migrate our WooCommerce or custom store to Shopify without losing SEO?",
+    answer: "Yes. We migrate products, collections, customer records, and URL redirects (301 maps) alongside canonical tags and Product schema so your organic rankings stay intact."
   }
 ];
 
@@ -39,8 +47,16 @@ export default function ShopifyDevelopmentLayout({ children }: { children: React
   const breadcrumbJson = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Services", path: "/services" },
-    { name: "Shopify Development", path: "/services/shopify-development" },
+    { name: "Shopify Development", path: "/services/web-development/shopify" },
   ]);
+
+  const serviceJson = buildServiceJsonLd({
+    name: "Shopify Development Services",
+    description:
+      "Shopify 2.0 Liquid theme engineering, Razorpay & Cashfree gateway setup, custom app integrations, and ERP inventory sync.",
+    path: "/services/web-development/shopify",
+    serviceType: "Shopify E-Commerce Development",
+  });
 
   const faqJson = buildFaqJsonLd(faqs);
 
@@ -49,6 +65,10 @@ export default function ShopifyDevelopmentLayout({ children }: { children: React
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

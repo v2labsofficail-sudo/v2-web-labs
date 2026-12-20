@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Website Development Company in Mumbai",
@@ -33,6 +33,14 @@ const faqs = [
   {
     question: "How long does a custom business website take to build?",
     answer: "Standard business websites typically launch within 2 to 4 weeks. Complex enterprise web platforms with custom databases and API integrations take 4 to 8 weeks."
+  },
+  {
+    question: "Do I own the website source code and domain after launch?",
+    answer: "Yes. You retain 100% ownership of your code repository, design assets, domain, and hosting account with zero recurring platform fees to V2 Labs Global."
+  },
+  {
+    question: "Are technical SEO and GA4 conversion tracking included?",
+    answer: "Yes. Every custom website includes semantic HTML headings, unique title and meta descriptions, XML sitemap generation, JSON-LD schema, and GA4/GTM event wiring."
   }
 ];
 
@@ -43,6 +51,14 @@ export default function WebsiteDevelopmentLayout({ children }: { children: React
     { name: "Website Development", path: "/services/website-development" },
   ]);
 
+  const serviceJson = buildServiceJsonLd({
+    name: "Custom Website Development",
+    description:
+      "Fast, SEO-ready custom business websites built with Next.js, React, and TypeScript in Mumbai with complete code ownership.",
+    path: "/services/website-development",
+    serviceType: "Website Development",
+  });
+
   const faqJson = buildFaqJsonLd(faqs);
 
   return (
@@ -50,6 +66,10 @@ export default function WebsiteDevelopmentLayout({ children }: { children: React
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

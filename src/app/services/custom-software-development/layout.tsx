@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd, buildFaqJsonLd, buildServiceJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Custom Software Development Company Mumbai",
+  title: "Custom Software Development Mumbai",
   description:
-    "Bespoke custom software development company in Mumbai & Mira Bhayandar. Scalable enterprise web applications, custom databases, workflow automation, and APIs.",
+    "Custom software development in Mumbai & Mira Bhayandar: enterprise web apps, PostgreSQL backends, workflow automation, and REST APIs.",
   path: "/services/custom-software-development",
   keywords: [
     "Custom Software Development",
@@ -42,6 +42,14 @@ export default function CustomSoftwareDevelopmentLayout({ children }: { children
     { name: "Custom Software Development", path: "/services/custom-software-development" },
   ]);
 
+  const serviceJson = buildServiceJsonLd({
+    name: "Custom Software Development",
+    description:
+      "Bespoke web applications, PostgreSQL architecture, legacy migrations, and enterprise workflow automation with full code ownership.",
+    path: "/services/custom-software-development",
+    serviceType: "Custom Software Development",
+  });
+
   const faqJson = buildFaqJsonLd(faqs);
 
   return (
@@ -49,6 +57,10 @@ export default function CustomSoftwareDevelopmentLayout({ children }: { children
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJson).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJson).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"

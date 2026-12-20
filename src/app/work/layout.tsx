@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Work & Case Studies | Website Development & Software Portfolio",
+  title: "Case Studies & Software Work Portfolio",
   description:
-    "Explore V2 Labs Global's engineering portfolio and client case studies across web platforms, Shopify stores, custom ERP/CRM engines, and AI automation systems.",
+    "Explore V2 Labs Global case studies across Next.js platforms, headless Shopify stores, custom ERP/CRM builds, and AI systems.",
   path: "/work",
   keywords: [
     "V2 Labs Global portfolio",

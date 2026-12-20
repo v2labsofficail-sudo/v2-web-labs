@@ -35,17 +35,17 @@ export async function generateMetadata({
   let description = category.description;
 
   if (categoryId === "web-development") {
-    title = "Website Development Pricing & Plans";
-    description = "Flexible & transparent website development pricing plans. Explore Business and Premium tiers tailored for your growth.";
+    title = "Website Development Pricing Plans";
+    description = "Fixed one-time website development plans starting from ₹2,999. Compare Business and Premium tiers built for speed and SEO.";
   } else if (categoryId === "branding") {
-    title = "Branding & Brand Identity Packages Pricing";
-    description = "From 0 to Hero. Start-to-finish branding, logo design, graphics, video, and social media setup pricing packages.";
+    title = "Startup Branding Packages & Pricing";
+    description = "From logo identity and brand guidelines to social creatives and motion launch kits on clear fixed one-time pricing.";
   } else if (categoryId === "ecommerce") {
-    title = "E-Commerce Online Store Setup Pricing";
-    description = "Build a powerful, secure e-commerce online store. Explore Starter, Growth, and Enterprise Shopify/Next.js store setup pricing.";
+    title = "E-Commerce Store Setup Pricing";
+    description = "Fixed one-time e-commerce store setup plans starting at ₹4,999—covering Starter, Growth, and Enterprise Shopify or Next.js stores.";
   } else if (categoryId === "erp-crm") {
-    title = "Custom ERP & CRM Software Development Pricing";
-    description = "Automate operations and manage customers. Essential, Professional, and Enterprise custom CRM ERP integration pricing.";
+    title = "Custom ERP & CRM Pricing Plans";
+    description = "Automate inventory, billing, and leads with Essential, Professional, and Enterprise ERP/CRM builds from ₹15,000 one-time.";
   }
 
   return buildPageMetadata({
