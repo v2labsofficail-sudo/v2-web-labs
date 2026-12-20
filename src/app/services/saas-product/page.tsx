@@ -6,6 +6,8 @@ import RelatedServiceLinks from "@/components/RelatedServiceLinks";
 import AlternatingText from "@/components/AlternatingText";
 import Image from "next/image";
 import FaqSection from "@/components/FaqSection";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { trackEvent } from "@/lib/analytics";
 
 const SVG = {
   Nextjs: () => (
@@ -280,13 +282,20 @@ export default function SaasProductPage() {
             </p>
             
             {/* Buttons Row */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-6 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
               <Link 
                 href="/contact" 
+                onClick={() => trackEvent("cta_click", { location: "service_hero_saas_product", label: "Start Your Product" })}
                 className="inline-flex items-center justify-center px-8 py-4.5 bg-[#0055DA] hover:bg-[#0044B3] shadow-[0_8px_25px_rgba(0, 85, 218,0.22)] text-white font-extrabold rounded-full transition-all duration-300 hover:scale-[1.02] text-[0.95rem] text-center cursor-pointer"
               >
                 Start Your Product
               </Link>
+              <WhatsAppButton
+                label="WhatsApp Product Desk"
+                message="Hi V2 Labs Global, I'd like to discuss building a SaaS product or MVP."
+                location="service_hero_saas_product"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold rounded-full transition-all duration-300 hover:scale-[1.02] shadow-sm text-[0.95rem] text-center cursor-pointer"
+              />
               <a 
                 href="#showcase" 
                 className="inline-flex items-center justify-center px-8 py-4 bg-white border border-[#0055DA]/20 hover:border-[#0055DA]/50 text-slate-800 font-extrabold rounded-full transition-all duration-300 hover:bg-white shadow-sm text-[0.95rem] text-center cursor-pointer"

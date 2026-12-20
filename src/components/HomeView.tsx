@@ -8,6 +8,7 @@ import ServicesFanCarousel from "@/components/ServicesFanCarousel";
 import WhyChooseUsSection from "@/components/WhyChooseUsSection";
 import ClientTestimonials from "@/components/ClientTestimonials";
 import SpriteIcon from "@/components/SpriteIcon";
+import { trackEvent } from "@/lib/analytics";
 import {
   AnimatedHubImage,
   AnimatedLaptopImage,
@@ -114,6 +115,7 @@ export default function HomeView({ faqs }: { faqs: { question: string; answer: s
 
               <Link
                 href="/contact"
+                onClick={() => trackEvent("cta_click", { location: "home_hero", label: "Start your project" })}
                 aria-label="Start your custom web or software development project with V2 Labs Global"
                 className="inline-flex items-center gap-3.5 bg-white hover:bg-slate-50 text-slate-950 font-semibold text-sm pl-5 pr-2 py-2 rounded-full border border-slate-200/90 shadow-sm hover:-translate-y-0.5 transition-all duration-300"
               >
@@ -131,6 +133,7 @@ export default function HomeView({ faqs }: { faqs: { question: string; answer: s
                   href="https://wa.me/917021827910?text=Hi%20V2%20Labs%20Global,%20I%20would%20like%20to%20discuss%20a%20project"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("whatsapp_click", { location: "home_hero" })}
                   className="inline-flex items-center gap-1.5 hover:text-[#0055DA] transition-colors"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -619,6 +622,7 @@ export default function HomeView({ faqs }: { faqs: { question: string; answer: s
               <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                 <a
                   href="tel:+917021827910"
+                  onClick={() => trackEvent("phone_click", { location: "home_bottom_cta" })}
                   className="inline-flex items-center gap-3 text-white hover:text-blue-100 font-bold text-lg sm:text-2xl tracking-tight transition-colors"
                 >
                   <SpriteIcon id="phone" className="w-5 h-5 sm:w-6 sm:h-6 text-white shrink-0" />
@@ -629,6 +633,7 @@ export default function HomeView({ faqs }: { faqs: { question: string; answer: s
 
                 <Link
                   href="/contact"
+                  onClick={() => trackEvent("cta_click", { location: "home_bottom_cta", label: "Request a Project Quote" })}
                   aria-label="Request a custom website or software development quote"
                   className="inline-flex items-center justify-center px-7 py-3.5 bg-white hover:bg-slate-50 text-[#0055DA] font-bold text-sm rounded-xl shadow-sm transition-all"
                 >

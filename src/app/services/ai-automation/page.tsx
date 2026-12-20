@@ -6,6 +6,8 @@ import RelatedServiceLinks from "@/components/RelatedServiceLinks";
 import AlternatingText from "@/components/AlternatingText";
 import Image from "next/image";
 import FaqSection, { FaqItem } from "@/components/FaqSection";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { trackEvent } from "@/lib/analytics";
 
 const ECO_ICONS = {
   Whatsapp: () => (
@@ -216,13 +218,20 @@ export default function AiAutomationPage() {
           </div>
 
           {/* Hero Actions */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link 
               href="/contact" 
+              onClick={() => trackEvent("cta_click", { location: "service_hero_ai_automation", label: "Start Automated Pipeline" })}
               className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-[#0055DA] hover:bg-[#0044B3] text-white font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 shadow-[0_6px_25px_rgba(0, 85, 218,0.15)] hover:shadow-[0_10px_30px_rgba(0, 85, 218,0.25)] text-xs uppercase tracking-widest text-center"
             >
               Start Automated Pipeline
             </Link>
+            <WhatsAppButton
+              label="WhatsApp AI Desk"
+              message="Hi V2 Labs Global, I'd like to discuss AI automation workflows."
+              location="service_hero_ai_automation"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 shadow-sm text-xs uppercase tracking-widest text-center"
+            />
             <a 
               href="#operations-center" 
               className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-white  border border-slate-200 hover:border-slate-350 hover:bg-white text-slate-700 font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 shadow-sm text-xs uppercase tracking-widest text-center"

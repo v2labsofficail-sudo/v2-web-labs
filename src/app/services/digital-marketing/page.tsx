@@ -1,5 +1,6 @@
 import AlternatingText from "@/components/AlternatingText";
 import Link from "next/link";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const pillars = [
   {
@@ -79,6 +80,12 @@ export default function DigitalMarketingPage() {
             >
               Start a growth project
             </Link>
+            <WhatsAppButton
+              label="WhatsApp Growth Team"
+              message="Hi V2 Labs Global, I'd like to discuss digital marketing and SEO services."
+              location="service_digital_marketing"
+              className="inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] px-5 py-2.5 text-sm font-bold text-white transition"
+            />
           </div>
         </div>
       </section>

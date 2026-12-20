@@ -6,6 +6,7 @@ import AlternatingText from "@/components/AlternatingText";
 import FaqSection, { FaqItem } from "@/components/FaqSection";
 import RelatedServiceLinks from "@/components/RelatedServiceLinks";
 import SpriteIcon from "@/components/SpriteIcon";
+import { trackEvent } from "@/lib/analytics";
 
 export type ServiceCapability = {
   title: string;
@@ -117,6 +118,7 @@ export default function ServiceDetailTemplate({
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <Link
               href="/contact"
+              onClick={() => trackEvent("cta_click", { location: `service_hero_${currentSlug}`, label: "Start Your Project" })}
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0055DA] hover:bg-[#0047C2] text-white font-black text-sm uppercase tracking-wider rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5"
             >
               <span>Start Your Project</span>
@@ -127,6 +129,7 @@ export default function ServiceDetailTemplate({
               href="https://wa.me/917021827910"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("whatsapp_click", { location: `service_hero_${currentSlug}` })}
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm uppercase tracking-wider rounded-full border border-emerald-200 transition-all hover:-translate-y-0.5"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -330,6 +333,7 @@ export default function ServiceDetailTemplate({
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/contact"
+              onClick={() => trackEvent("cta_click", { location: `service_bottom_${currentSlug}`, label: "Start Free Consultation" })}
               className="px-8 py-3.5 bg-white text-slate-950 hover:bg-neutral-100 font-black text-sm uppercase tracking-wider rounded-full shadow-lg transition-transform hover:-translate-y-0.5"
             >
               Start Free Consultation
@@ -338,6 +342,7 @@ export default function ServiceDetailTemplate({
               href="https://wa.me/917021827910"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("whatsapp_click", { location: `service_bottom_${currentSlug}` })}
               className="px-6 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm uppercase tracking-wider rounded-full transition-transform hover:-translate-y-0.5"
             >
               Chat on WhatsApp

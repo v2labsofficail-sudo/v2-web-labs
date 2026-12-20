@@ -8,6 +8,7 @@ import AlternatingText from "@/components/AlternatingText";
 import FaqSection from "@/components/FaqSection";
 import SpriteIcon from "@/components/SpriteIcon";
 import ErpCrmLiveFeed from "@/components/ErpCrmLiveFeed";
+import { trackEvent } from "@/lib/analytics";
 
 export default function ErpCrmPage() {
   const stats = [
@@ -160,6 +161,7 @@ export default function ErpCrmPage() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
               <Link
                 href="/contact"
+                onClick={() => trackEvent("cta_click", { location: "service_hero_erp_crm", label: "Schedule Scoping Call" })}
                 className="inline-flex items-center justify-center px-8 py-4 bg-[#0055DA] hover:bg-[#0044B3] shadow-[0_8px_25px_rgba(0,85,218,0.22)] text-white font-extrabold rounded-full transition-all duration-300 hover:scale-[1.02] text-[0.92rem] text-center cursor-pointer"
               >
                 Schedule Scoping Call
@@ -168,6 +170,7 @@ export default function ErpCrmPage() {
                 href="https://wa.me/917021827910?text=Hello%20V2%20Labs%20Global,%20I%20would%20like%20to%20consult%20on%20a%20Custom%20ERP%20/%20CRM%20system%20for%20my%20business."
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("whatsapp_click", { location: "service_hero_erp_crm" })}
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold rounded-full transition-all duration-300 hover:scale-[1.02] shadow-[0_6px_20px_rgba(37,211,102,0.25)] text-[0.92rem] text-center cursor-pointer"
               >
                 <SpriteIcon id="whatsapp" className="w-4 h-4" />
@@ -599,6 +602,7 @@ export default function ErpCrmPage() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
                 <Link
                   href="/contact"
+                  onClick={() => trackEvent("cta_click", { location: "service_bottom_erp_crm", label: "Book Technical Scoping Call" })}
                   className="inline-flex w-full sm:w-auto items-center justify-center px-9 py-4 bg-[#0055DA] hover:bg-[#0044B3] shadow-[0_6px_25px_rgba(0,85,218,0.35)] text-white font-extrabold rounded-full transition-all duration-300 hover:scale-[1.02] text-xs uppercase tracking-widest"
                 >
                   Book Technical Scoping Call
@@ -607,6 +611,7 @@ export default function ErpCrmPage() {
                   href="https://wa.me/917021827910?text=Hello%20V2%20Labs%20Global,%20I%20would%20like%20to%20consult%20on%20a%20Custom%20ERP%20/%20CRM%20system%20for%20my%20business."
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("whatsapp_click", { location: "service_bottom_erp_crm" })}
                   className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold rounded-full transition-all duration-300 hover:scale-[1.02] shadow-[0_6px_20px_rgba(37,211,102,0.3)] text-xs uppercase tracking-widest"
                 >
                   <SpriteIcon id="whatsapp" className="w-4 h-4" />

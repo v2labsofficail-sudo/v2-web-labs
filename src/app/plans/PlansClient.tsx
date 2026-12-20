@@ -5,6 +5,8 @@ import Link from "next/link";
 import AlternatingText from "@/components/AlternatingText";
 import PricingTiersGrid from "@/components/PricingTiersGrid";
 import SpriteIcon from "@/components/SpriteIcon";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { trackEvent } from "@/lib/analytics";
 import { pricingCategories } from "@/lib/site-data";
 import {
   Globe,
@@ -180,15 +182,22 @@ export default function PlansClient({ activeTab }: { activeTab: string }) {
             </p>
 
             {/* Quick action buttons */}
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-3">
               <a
                 href="#tiers-section"
                 className="px-6 py-3 bg-[#0055DA] hover:bg-[#0044B3] text-white rounded-xl font-bold text-sm transition-all shadow-md shadow-[#0055DA]/15 cursor-pointer uppercase tracking-wider"
               >
                 View Plans
               </a>
+              <WhatsAppButton
+                label="WhatsApp Us"
+                message={`Hi V2 Labs Global, I'd like to discuss ${currentMeta.tag} pricing plans.`}
+                location={`plans_hero_${activeTab}`}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#25D366] hover:bg-[#1ebe5d] text-white rounded-xl font-bold text-sm transition-all shadow-sm uppercase tracking-wider"
+              />
               <Link
                 href="/contact"
+                onClick={() => trackEvent("cta_click", { location: `plans_hero_${activeTab}`, label: "Contact Us" })}
                 className="px-6 py-3 bg-white border border-slate-200 text-slate-700 hover:text-[#0055DA] hover:border-[#0055DA]/20 rounded-xl font-bold text-sm transition-all shadow-sm cursor-pointer uppercase tracking-wider"
               >
                 Contact Us

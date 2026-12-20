@@ -3,6 +3,8 @@
 import Image from "next/image";
 import ProjectInquiryForm from "@/components/ProjectInquiryForm";
 import SpriteIcon from "@/components/SpriteIcon";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { trackEvent } from "@/lib/analytics";
 import type { PlanPreset } from "@/lib/plan-presets";
 
 export default function ContactView({ initialPlan }: { initialPlan: PlanPreset | null }) {
@@ -40,6 +42,7 @@ export default function ContactView({ initialPlan }: { initialPlan: PlanPreset |
                 <div className="flex flex-col gap-3 pt-1">
                   <a
                     href="tel:+917021827910"
+                    onClick={() => trackEvent("phone_click", { location: "contact_desk" })}
                     className="inline-flex items-center gap-3 text-white hover:text-blue-100 font-bold text-base sm:text-lg transition-colors w-fit"
                   >
                     <span className="w-9 h-9 rounded-xl bg-white text-[#0055DA] flex items-center justify-center shrink-0 shadow-xs">
@@ -47,6 +50,13 @@ export default function ContactView({ initialPlan }: { initialPlan: PlanPreset |
                     </span>
                     <span>+91 70218 27910</span>
                   </a>
+
+                  <WhatsAppButton
+                    label="Chat on WhatsApp"
+                    message="Hi V2 Labs Global, I'd like to discuss a project scope."
+                    location="contact_desk"
+                    className="inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-xs w-fit transition-colors"
+                  />
 
                   <a
                     href="mailto:contact@v2labsglobal.com"

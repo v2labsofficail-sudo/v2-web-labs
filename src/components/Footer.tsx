@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import SpriteIcon from "@/components/SpriteIcon";
+import { trackEvent } from "@/lib/analytics";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -33,6 +34,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
+                  onClick={s.icon === "whatsapp" ? () => trackEvent("whatsapp_click", { location: "footer" }) : undefined}
                   className="w-9 h-9 rounded-lg bg-neutral-900 hover:bg-[#0055DA] text-white border border-neutral-800 flex items-center justify-center transition-colors"
                 >
                   <SpriteIcon id={s.icon} className="w-4 h-4" />
@@ -73,7 +75,13 @@ export default function Footer() {
               </p>
               <p>
                 <span className="block text-[11px] font-bold text-neutral-300 uppercase">Phone</span>
-                <a href="tel:+917021827910" className="text-white hover:text-[#38BDF8] font-semibold">+91 70218 27910</a>
+                <a
+                  href="tel:+917021827910"
+                  onClick={() => trackEvent("phone_click", { location: "footer" })}
+                  className="text-white hover:text-[#38BDF8] font-semibold"
+                >
+                  +91 70218 27910
+                </a>
               </p>
               <p>
                 <span className="block text-[11px] font-bold text-neutral-300 uppercase">Primary Office</span>

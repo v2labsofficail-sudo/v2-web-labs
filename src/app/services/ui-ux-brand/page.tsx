@@ -6,6 +6,8 @@ import Image from "next/image";
 import RelatedServiceLinks from "@/components/RelatedServiceLinks";
 import AlternatingText from "@/components/AlternatingText";
 import FaqSection from "@/components/FaqSection";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { trackEvent } from "@/lib/analytics";
 
 export default function UiUxBrandPage() {
   
@@ -838,12 +840,21 @@ export default function UiUxBrandPage() {
               modules, custom variables guidelines, or interactive vector
               components.
             </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-9 py-4 bg-[#0055DA] hover:bg-[#0044B3] shadow-[0_6px_25px_rgba(0, 85, 218,0.15)] hover:shadow-[0_10px_35px_rgba(0, 85, 218,0.3)] text-white font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 text-sm uppercase tracking-widest"
-            >
-              Initiate Blueprint Estimate
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link
+                href="/contact"
+                onClick={() => trackEvent("cta_click", { location: "service_bottom_ui_ux_brand", label: "Initiate Blueprint Estimate" })}
+                className="inline-flex items-center justify-center px-9 py-4 bg-[#0055DA] hover:bg-[#0044B3] shadow-[0_6px_25px_rgba(0, 85, 218,0.15)] hover:shadow-[0_10px_35px_rgba(0, 85, 218,0.3)] text-white font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 text-sm uppercase tracking-widest"
+              >
+                Initiate Blueprint Estimate
+              </Link>
+              <WhatsAppButton
+                label="WhatsApp Design Desk"
+                message="Hi V2 Labs Global, I'd like to discuss branding or UI/UX design."
+                location="service_bottom_ui_ux_brand"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 text-sm uppercase tracking-widest"
+              />
+            </div>
           </div>
         </section>
       </div>

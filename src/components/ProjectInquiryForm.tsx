@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import SpriteIcon from "@/components/SpriteIcon";
 import { consumeSelectedPlan, type PlanPreset } from "@/lib/plan-presets";
+import { trackEvent } from "@/lib/analytics";
 
 export interface ProjectInquiryFormProps {
   variant?: "modal" | "page";
@@ -251,6 +252,12 @@ export default function ProjectInquiryForm({
       });
 
       if (jsonRes.success) {
+        trackEvent("form_submit", {
+          plan: selectedPlan?.id ?? "custom",
+          plan_name: selectedPlan?.name ?? "Custom Inquiry",
+          services: formData.services.join(", "),
+          budget: formData.adSpend || "Not specified",
+        });
         setSubmissionStatus("success");
       } else {
         setSubmissionStatus("error");

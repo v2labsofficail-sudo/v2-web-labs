@@ -3,7 +3,9 @@
 import React from "react";
 import Link from "next/link";
 import { saveSelectedPlan } from "@/lib/plan-presets";
+import { trackEvent } from "@/lib/analytics";
 import SpriteIcon from "@/components/SpriteIcon";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import type { PricingCategory } from "@/lib/site-data";
 
 interface PricingTiersGridProps {
@@ -113,7 +115,14 @@ export default function PricingTiersGrid({
                 {/* Full-Width CTA Button (state-based prefill, clean /contact URL) */}
                 <Link
                   href="/contact"
-                  onClick={() => saveSelectedPlan(plan.slug)}
+                  onClick={() => {
+                    saveSelectedPlan(plan.slug);
+                    trackEvent("cta_click", {
+                      location: "pricing_card",
+                      plan: plan.slug,
+                      label: plan.ctaText,
+                    });
+                  }}
                   className={`group/btn w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-xs sm:text-[0.82rem] transition-all duration-200 ${
                     isPopular
                       ? "bg-slate-950 hover:bg-[#0055DA] text-white shadow-xs"
@@ -227,13 +236,21 @@ export default function PricingTiersGrid({
           <span>Need a custom scope or more information?</span>
           <Link
             href="/contact"
+            onClick={() => trackEvent("cta_click", { location: "pricing_footer", label: "Talk to us" })}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-950 hover:bg-[#0055DA] text-white text-xs font-bold transition-colors"
           >
             <span>Talk to us</span>
             <SpriteIcon id="arrow-right" className="w-3.5 h-3.5" />
           </Link>
+          <WhatsAppButton
+            label="WhatsApp Pricing Desk"
+            message={`Hi V2 Labs Global, I have a question about ${category.name} plans.`}
+            location={`pricing_${category.id}`}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold transition-colors"
+          />
           <a
             href="tel:+917021827910"
+            onClick={() => trackEvent("phone_click", { location: "pricing_footer" })}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-[#0055DA] text-slate-900 hover:text-[#0055DA] text-xs font-bold transition-colors"
           >
             <SpriteIcon id="phone" className="w-3.5 h-3.5" />

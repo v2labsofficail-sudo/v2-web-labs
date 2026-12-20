@@ -5,6 +5,8 @@ import RelatedServiceLinks from "@/components/RelatedServiceLinks";
 import AlternatingText from "@/components/AlternatingText";
 import FaqSection from "@/components/FaqSection";
 import SpriteIcon from "@/components/SpriteIcon";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { trackEvent } from "@/lib/analytics";
 
 export default function WebPlatformPage() {
   const STACKS = [
@@ -52,9 +54,26 @@ export default function WebPlatformPage() {
             High-Performance Web <AlternatingText italicLast>Development Services</AlternatingText>
           </h1>
 
-          <p className="text-[#111111] text-base sm:text-lg lg:text-[1.08rem] leading-[1.8] max-w-[800px] font-medium">
+          <p className="text-[#111111] text-base sm:text-lg lg:text-[1.08rem] leading-[1.8] max-w-[800px] font-medium mb-8">
             We architect and develop enterprise-level web platforms prioritizing speed, SEO, and structural integrity. Utilizing React, Next.js, and secure backend systems, we construct highly polished digital experiences built to convert visitors and scale effortlessly.
           </p>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/contact"
+              onClick={() => trackEvent("cta_click", { location: "service_hero_web_development", label: "Start Your Project" })}
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#0055DA] hover:bg-[#0044B3] text-white font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-colors shadow-xs"
+            >
+              <span>Start Your Project</span>
+              <SpriteIcon id="arrow-right" className="w-4 h-4" />
+            </Link>
+            <WhatsAppButton
+              label="WhatsApp Consultation"
+              message="Hi V2 Labs Global, I'd like to discuss a web development project."
+              location="service_hero_web_development"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-colors shadow-xs"
+            />
+          </div>
         </header>
 
         {/* CONNECTED WEB DEVELOPMENT PLATFORMS */}

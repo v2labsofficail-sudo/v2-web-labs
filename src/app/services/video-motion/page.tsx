@@ -5,6 +5,8 @@ import Link from "next/link";
 import RelatedServiceLinks from "@/components/RelatedServiceLinks";
 import AlternatingText from "@/components/AlternatingText";
 import Image from "next/image";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { trackEvent } from "@/lib/analytics";
 
 const PORTFOLIO_VIDEOS = [
   {
@@ -825,12 +827,21 @@ export default function VideoMotionPage() {
             <p className="text-[#111111] max-w-[540px] mx-auto text-[0.92rem] leading-relaxed mb-10 font-semibold">
               Our post-production team is prepared to edit your social assets, product ads, or custom outlines. Get in touch to schedule a project.
             </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-9 py-4 bg-[#0055DA] hover:bg-[#0044B3] shadow-[0_6px_25px_rgba(0, 85, 218,0.15)] hover:shadow-[0_10px_35px_rgba(0, 85, 218,0.3)] text-white font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 text-sm uppercase tracking-widest"
-            >
-              Start Your Project
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link
+                href="/contact"
+                onClick={() => trackEvent("cta_click", { location: "service_bottom_video_motion", label: "Start Your Project" })}
+                className="inline-flex items-center justify-center px-9 py-4 bg-[#0055DA] hover:bg-[#0044B3] shadow-[0_6px_25px_rgba(0, 85, 218,0.15)] hover:shadow-[0_10px_35px_rgba(0, 85, 218,0.3)] text-white font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 text-sm uppercase tracking-widest"
+              >
+                Start Your Project
+              </Link>
+              <WhatsAppButton
+                label="WhatsApp Production Desk"
+                message="Hi V2 Labs Global, I'd like to discuss video editing or motion ads."
+                location="service_bottom_video_motion"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold rounded-full transition-all duration-300 hover:-translate-y-0.5 text-sm uppercase tracking-widest"
+              />
+            </div>
           </div>
         </section>
         <RelatedServiceLinks
