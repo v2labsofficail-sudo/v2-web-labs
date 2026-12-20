@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { consumeSelectedPlan, type PlanPreset } from "@/lib/plan-presets";
 
 export interface ProjectInquiryFormProps {
   variant?: "modal" | "page";
   onClose?: () => void;
+  initialPlan?: PlanPreset | null;
 }
 
 const BRAND_BLUE = "#0055DA";
@@ -56,17 +58,22 @@ const FIX_OPTIONS = [
   "Others",
 ];
 
-export default function ProjectInquiryForm({ variant = "page", onClose }: ProjectInquiryFormProps) {
+export default function ProjectInquiryForm({
+  variant = "page",
+  onClose,
+  initialPlan = null,
+}: ProjectInquiryFormProps) {
   const [currentStep, setCurrentStep] = useState(1);
   const TOTAL_STEPS = 6;
+  const [selectedPlan, setSelectedPlan] = useState<PlanPreset | null>(initialPlan);
 
   const [formData, setFormData] = useState({
     name: "",
     phoneCode: "+91",
     phone: "",
-    services: [] as string[],
+    services: initialPlan ? [initialPlan.defaultService] : ([] as string[]),
     industry: "",
-    businessDesc: "",
+    businessDesc: initialPlan ? initialPlan.message : "",
     brandName: "",
     email: "",
     hasWebsite: null as boolean | null,
@@ -74,6 +81,22 @@ export default function ProjectInquiryForm({ variant = "page", onClose }: Projec
     adSpend: "",
     fixedItems: [] as string[],
   });
+
+  useEffect(() => {
+    if (initialPlan) {
+      setSelectedPlan(initialPlan);
+      return;
+    }
+    const storedPlan = consumeSelectedPlan();
+    if (storedPlan) {
+      setSelectedPlan(storedPlan);
+      setFormData((prev) => ({
+        ...prev,
+        services: prev.services.length > 0 ? prev.services : [storedPlan.defaultService],
+        businessDesc: prev.businessDesc || storedPlan.message,
+      }));
+    }
+  }, [initialPlan]);
 
   const [errorMessage, setErrorMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -186,6 +209,7 @@ export default function ProjectInquiryForm({ variant = "page", onClose }: Projec
       web3Data.append("budget", `Ad Spend: ${formData.adSpend}`);
       web3Data.append(
         "message",
+        `${selectedPlan ? `Selected Plan: ${selectedPlan.name} (${selectedPlan.price})\n` : ""}` +
         `Industry: ${formData.industry || "Not specified"}\n` +
         `Business Note: ${formData.businessDesc.trim() || "N/A"}\n` +
         `Has Website: ${formData.hasWebsite ? formData.websiteUrl.trim() : "No"}\n` +
@@ -194,7 +218,9 @@ export default function ProjectInquiryForm({ variant = "page", onClose }: Projec
       web3Data.append("from_name", `${formData.name.trim()} (${formData.brandName.trim()})`);
       web3Data.append(
         "subject",
-        `[New Project Inquiry] ${formData.name.trim()} - ${formData.brandName.trim()} (${formData.adSpend})`
+        selectedPlan
+          ? `${selectedPlan.subject} — ${formData.name.trim()} (${formData.brandName.trim()})`
+          : `[New Project Inquiry] ${formData.name.trim()} - ${formData.brandName.trim()} (${formData.adSpend})`
       );
 
       const res = await fetch("https://api.web3forms.com/submit", {
@@ -330,6 +356,23 @@ export default function ProjectInquiryForm({ variant = "page", onClose }: Projec
 
   return (
     <div className="w-full">
+      {selectedPlan && (
+        <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#0055DA]/25 bg-[#0055DA]/[0.06] px-3.5 py-2.5 text-xs">
+          <div>
+            <span className="font-bold uppercase tracking-wider text-[#0055DA]">Selected Plan:</span>{" "}
+            <span className="font-extrabold text-slate-900">
+              {selectedPlan.name} ({selectedPlan.price})
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSelectedPlan(null)}
+            className="text-[11px] font-bold text-slate-500 hover:text-slate-900 cursor-pointer"
+          >
+            Clear
+          </button>
+        </div>
+      )}
       {/* Top Header Row */}
       <div className="flex items-center justify-between mb-4">
         <span 

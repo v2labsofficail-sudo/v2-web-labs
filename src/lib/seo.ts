@@ -67,6 +67,7 @@ export type PageMetadataInput = {
   path: string;
   keywords?: string[];
   type?: "website" | "article";
+  noIndex?: boolean;
 };
 
 export const publicRoutes = [
@@ -129,6 +130,7 @@ export function buildPageMetadata({
   path,
   keywords = [],
   type = "website",
+  noIndex = false,
 }: PageMetadataInput): Metadata {
   const fullTitle = `${title} | ${siteConfig.name}`;
   const url = absoluteUrl(path);
@@ -171,10 +173,10 @@ export function buildPageMetadata({
       images: [ogImage],
     },
     robots: {
-      index: true,
+      index: !noIndex,
       follow: true,
       googleBot: {
-        index: true,
+        index: !noIndex,
         follow: true,
         "max-image-preview": "large",
         "max-snippet": -1,

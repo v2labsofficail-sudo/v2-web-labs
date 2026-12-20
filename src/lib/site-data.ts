@@ -175,6 +175,7 @@ export type PricingScopeRow = {
 };
 
 export type PricingTier = {
+  slug: string;
   name: string;
   price: string;
   period?: string;
@@ -203,6 +204,7 @@ export const pricingCategories: PricingCategory[] = [
     description: "One-time custom website builds that load sub-second, build trust, and convert leads.",
     plans: [
       {
+        slug: "web-starter",
         name: "Starter Website",
         price: "₹2,999",
         period: "one-time",
@@ -229,6 +231,7 @@ export const pricingCategories: PricingCategory[] = [
         contactSubject: "Inquiry: Web Dev Starter Plan (₹2,999 One-Time)",
       },
       {
+        slug: "web-business",
         name: "Business Plan",
         price: "₹7,999",
         period: "one-time",
@@ -257,6 +260,7 @@ export const pricingCategories: PricingCategory[] = [
         contactSubject: "Inquiry: Web Dev Business Plan (₹7,999 One-Time)",
       },
       {
+        slug: "web-premium",
         name: "Premium Plan",
         price: "₹14,999",
         period: "one-time",
@@ -291,6 +295,7 @@ export const pricingCategories: PricingCategory[] = [
     description: "Complete one-time brand identity, creatives, and launch kit for ambitious startups.",
     plans: [
       {
+        slug: "branding-starter",
         name: "Starter Plan",
         price: "₹9,999",
         period: "one-time",
@@ -319,6 +324,7 @@ export const pricingCategories: PricingCategory[] = [
         contactSubject: "Inquiry: Branding Starter Plan (₹9,999 One-Time)",
       },
       {
+        slug: "branding-growth",
         name: "Growth Plan",
         price: "₹19,999",
         period: "one-time",
@@ -348,6 +354,7 @@ export const pricingCategories: PricingCategory[] = [
         contactSubject: "Inquiry: Branding Growth Plan (₹19,999 One-Time)",
       },
       {
+        slug: "branding-premium",
         name: "Premium Plan",
         price: "₹29,999",
         period: "one-time",
@@ -383,6 +390,7 @@ export const pricingCategories: PricingCategory[] = [
     description: "One-time conversion-focused Shopify, WooCommerce, and custom online storefronts.",
     plans: [
       {
+        slug: "ecommerce-starter",
         name: "Starter Store",
         price: "₹4,999",
         period: "one-time",
@@ -410,6 +418,7 @@ export const pricingCategories: PricingCategory[] = [
         contactSubject: "Inquiry: E-Commerce Starter Store (₹4,999 One-Time)",
       },
       {
+        slug: "ecommerce-growth",
         name: "Growth Store",
         price: "₹9,999",
         period: "one-time",
@@ -438,6 +447,7 @@ export const pricingCategories: PricingCategory[] = [
         contactSubject: "Inquiry: E-Commerce Growth Store (₹9,999 One-Time)",
       },
       {
+        slug: "ecommerce-enterprise",
         name: "Enterprise Store",
         price: "₹19,999",
         period: "one-time",
@@ -472,6 +482,7 @@ export const pricingCategories: PricingCategory[] = [
     description: "One-time custom ERP, CRM, billing, and operations software built around your workflow.",
     plans: [
       {
+        slug: "erp-essential",
         name: "Essential ERP",
         price: "₹15,000",
         period: "one-time",
@@ -499,6 +510,7 @@ export const pricingCategories: PricingCategory[] = [
         contactSubject: "Inquiry: Essential ERP Plan (₹15,000 One-Time)",
       },
       {
+        slug: "erp-professional",
         name: "Professional ERP",
         price: "₹35,000",
         period: "one-time",
@@ -527,6 +539,7 @@ export const pricingCategories: PricingCategory[] = [
         contactSubject: "Inquiry: Professional ERP Plan (₹35,000 One-Time)",
       },
       {
+        slug: "erp-enterprise",
         name: "Enterprise ERP",
         price: "Custom",
         period: "one-time",

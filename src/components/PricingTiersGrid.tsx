@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { saveSelectedPlan } from "@/lib/plan-presets";
 import {
   Check,
   ArrowRight,
@@ -119,11 +120,10 @@ export default function PricingTiersGrid({
                   )}
                 </div>
 
-                {/* Full-Width CTA Button */}
+                {/* Full-Width CTA Button (state-based prefill, clean /contact URL) */}
                 <Link
-                  href={`/contact?subject=${encodeURIComponent(plan.contactSubject)}&message=${encodeURIComponent(
-                    `Hi V2 Labs Global Team, I am interested in the ${plan.name} under ${category.name} (${plan.price} one-time). Please share next steps.`
-                  )}`}
+                  href="/contact"
+                  onClick={() => saveSelectedPlan(plan.slug)}
                   className={`group/btn w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-xs sm:text-[0.82rem] transition-all duration-200 ${
                     isPopular
                       ? "bg-slate-950 hover:bg-[#0055DA] text-white shadow-xs"
