@@ -1,0 +1,94 @@
+# V2 Labs Global
+
+> V2 Labs Global is a software and digital agency based in Mumbai, India, serving clients in India and worldwide. We build custom websites, Shopify and e-commerce stores, custom ERP and CRM software, branding packages, and AI automation. We work on fixed, one-time project pricing instead of recurring software subscriptions, so clients own what we build.
+
+## Quick facts
+
+- Company: V2 Labs Global
+- Headquarters: Mira Bhayandar, Mumbai, Maharashtra, India (401105)
+- Founded: 2026
+- Website: https://www.v2labsglobal.com
+- Services: web development, Shopify development, e-commerce store setup, custom ERP, custom CRM, branding, AI automation, technical SEO
+- Pricing model: fixed one-time project fees (no mandatory monthly subscription for the software we build)
+- Pricing currency: Indian rupees (INR / ₹). International clients can be quoted in USD, EUR, GBP, or AED on request.
+- Languages: English, Hindi, Marathi, Gujarati
+- Client regions: India, USA, UK, UAE, Australia, Europe
+- Working hours: Monday–Saturday, 9:00 AM–6:00 PM IST, with overlap available for US, UK, Middle East, and Australia time zones
+- Contact: https://www.v2labsglobal.com/contact | contact@v2labsglobal.com | +91 70218 27910 (WhatsApp: https://wa.me/917021827910)
+- Last updated: 2026-12-20
+
+## Services
+
+- [Web Development](https://www.v2labsglobal.com/services/web-development): Custom web applications and business websites built for speed, SEO, and conversions
+- [Website Development Company in Mumbai](https://www.v2labsglobal.com/services/website-development): Fast, SEO-ready business websites with lead-generation built in
+- [Shopify Development](https://www.v2labsglobal.com/services/web-development/shopify): Shopify store setup, theme customisation, app integrations, and migrations
+- [Custom ERP Software Development](https://www.v2labsglobal.com/services/erp-development): Tailored ERP for inventory, billing, operations, HR, and reporting
+- [Custom ERP & CRM Development](https://www.v2labsglobal.com/services/erp-crm): Combined ERP and CRM systems for growing businesses
+
+## Pricing and plans
+
+Starting prices (fixed one-time project fees, in INR, excluding applicable GST/taxes unless stated):
+
+- Starter Business Website: ₹2,999
+- E-Commerce Starter Store: ₹4,999
+- Branding Starter Plan: ₹9,999
+- Essential ERP: ₹15,000
+- E-Commerce Enterprise Store: ₹19,999
+
+Details:
+- [Website Development Plans](https://www.v2labsglobal.com/plans/web-development)
+- [E-Commerce Store Setup Pricing](https://www.v2labsglobal.com/plans/ecommerce)
+- [Branding Packages & Pricing](https://www.v2labsglobal.com/plans/branding)
+- [Custom ERP & CRM Pricing](https://www.v2labsglobal.com/plans/erp-crm)
+
+Custom projects are quoted after a requirements discussion. Prices above are starting points and scope can change them.
+
+## Who we work with
+
+- Small and mid-sized businesses, startups, and founders in India
+- International businesses that want a reliable offshore development partner
+- Companies replacing recurring SaaS subscriptions with software they own
+
+## Working with international clients
+
+- Communication in English by email, WhatsApp, Slack, Zoom, and Google Meet
+- Fixed scope and fixed price, agreed in writing before work starts
+- Payment options: bank transfer, Wise, PayPal, Stripe, UPI
+- Contracts and NDAs available on request
+- Source code and assets handed over to the client at project completion
+- Progress updates weekly and on project milestones
+
+## Case studies
+
+- [Calendar Plus](https://www.v2labsglobal.com/work/calendar-plus): A custom booking SaaS platform—the problem, solution, and tech used
+
+## Guides and articles
+
+- [Custom ERP vs SaaS: Scaling Your Business Without Subscription Tax](https://www.v2labsglobal.com/blog/erp-crm/custom-erp-vs-saas-scaling): Compares custom ERP with subscription SaaS on long-term cost and control
+- [AI Automation Articles](https://www.v2labsglobal.com/blog/category/ai-automation): Articles on automating business workflows with AI
+
+## Common questions
+
+**Does V2 Labs Global work with clients outside India?**
+Yes. We deliver remotely to clients in the USA, UK, UAE, Australia, and Europe, communicating in English via email, WhatsApp, Slack, and Google Meet.
+
+**How does pricing work?**
+Projects are priced as one-time fees rather than monthly subscriptions. Starting prices are listed above, and custom projects are quoted after a requirements call.
+
+**Do clients own the software and source code?**
+Yes. Source code, database schemas, and project assets transfer to the client on final payment and completion.
+
+**What is the difference between custom ERP and SaaS ERP?**
+Custom ERP is built for one company's workflow and paid for once, while SaaS ERP is rented monthly with per-user fees. See our full comparison article linked above.
+
+**How do I get a quote?**
+Use our [contact page](https://www.v2labsglobal.com/contact) or message us on WhatsApp (+91 70218 27910) or email (contact@v2labsglobal.com) with your requirements and timeline.
+
+## Contact
+
+- [Contact V2 Labs Global](https://www.v2labsglobal.com/contact): Request a quote or ask about a plan
+
+## Optional
+
+- [Sitemap](https://www.v2labsglobal.com/sitemap.xml): Full list of indexable pages
+- [About](https://www.v2labsglobal.com/about): Company background, engineering standards, and mission
