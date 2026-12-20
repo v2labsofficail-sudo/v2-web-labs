@@ -182,7 +182,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               </Link>
             </div>
           ) : (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-x-7 gap-y-11 md:grid-cols-2 lg:grid-cols-3">
               {/* If no search query, skip the first one since it is in Featured */}
               {(query ? filteredPosts : standardPosts).map((post) => (
                 <BlogCard key={post.slug} post={post} />

@@ -336,7 +336,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
         <ScrollReveal delay={250}>
           <div className="max-w-5xl mx-auto px-6 border-t border-slate-200/70 mt-16 pt-14">
             <h2 className="text-xl font-black text-slate-950 tracking-tight mb-8">Related Insights</h2>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-8 md:grid-cols-2">
               {relatedPosts.map((rPost) => (
                 <BlogCard key={rPost.slug} post={rPost} />
               ))}

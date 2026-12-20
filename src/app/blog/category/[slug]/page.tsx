@@ -110,7 +110,7 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
             </div>
           ) : (
             <div>
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-12">
+              <div className="grid gap-x-7 gap-y-11 md:grid-cols-2 lg:grid-cols-3 mb-12">
                 {categoryPosts.map((post) => (
                   <BlogCard key={post.slug} post={post} />
                 ))}

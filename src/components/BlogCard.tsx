@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import type { BlogPost } from "@/lib/blog-data";
 
 type BlogCardProps = {
@@ -7,69 +7,41 @@ type BlogCardProps = {
 };
 
 export default function BlogCard({ post }: BlogCardProps) {
+  const postHref = `/blog/${post.categorySlug}/${post.slug}`;
+
   return (
-    <article className="group relative flex h-full flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_8px_24px_rgba(15,23,42,0.03)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(0,85,218,0.10)] hover:border-[#0055DA]/40 overflow-hidden gpu-accelerated">
-      {/* Subtle Hover Tint */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0055DA]/[0.025] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+    <article className="group flex h-full flex-col">
+      <Link
+        href={postHref}
+        className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-slate-100 block"
+      >
+        {post.coverImage && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={post.coverImage}
+            alt={post.coverAlt ?? post.title}
+            loading="lazy"
+            className="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+          />
+        )}
+      </Link>
 
-      <div className="relative z-10 flex-1 flex flex-col">
-        {/* Card Image Banner (16:9 responsive frame) */}
+      <h3 className="mt-4 text-[1.0625rem] sm:text-lg font-semibold leading-snug tracking-tight text-slate-900 line-clamp-2 transition-colors group-hover:text-[#0055DA]">
+        <Link href={postHref}>{post.title}</Link>
+      </h3>
+
+      <div className="mt-auto pt-3 flex items-center gap-5 text-[0.8125rem]">
+        <time className="text-slate-500 font-normal">{post.date}</time>
         <Link
-          href={`/blog/${post.categorySlug}/${post.slug}`}
-          className="relative aspect-video w-full overflow-hidden rounded-2xl bg-slate-100 mb-4 block border border-slate-200/50"
+          href={postHref}
+          className="inline-flex items-center gap-1.5 font-medium text-slate-900 transition-colors group-hover:text-[#0055DA]"
         >
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 via-transparent to-transparent z-10 opacity-70 group-hover:opacity-30 transition-opacity duration-300" />
-          
-          {post.coverImage && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img 
-              src={post.coverImage} 
-              alt={post.coverAlt ?? post.title} 
-              loading="lazy"
-              className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]" 
-            />
-          )}
-        </Link>
-
-        {/* Categories / Tags */}
-        <div className="flex flex-wrap items-center gap-2 mb-3">
-          <span className="text-[0.68rem] font-black uppercase tracking-widest text-[#0055DA]">
-            {post.categorySlug.replace("-", " ")}
-          </span>
-          <span className="text-slate-300">•</span>
-          <span className="text-xs font-medium text-slate-500">{post.date}</span>
-        </div>
-
-        {/* Title */}
-        <h3 className="text-xl font-black tracking-tight text-slate-900 line-clamp-2 group-hover:text-[#0055DA] transition-colors mb-3">
-          <Link href={`/blog/${post.categorySlug}/${post.slug}`}>
-            {post.title}
-          </Link>
-        </h3>
-
-        {/* Excerpt */}
-        <p className="text-sm font-semibold text-slate-600 leading-relaxed line-clamp-3 mb-6">
-          {post.excerpt}
-        </p>
-      </div>
-
-      {/* Call to Action */}
-      <div className="relative z-10 border-t border-slate-100 pt-4 mt-auto flex items-center justify-between">
-        <Link
-          href={`/blog/${post.categorySlug}/${post.slug}`}
-          className="text-xs font-bold text-slate-700 group-hover:text-[#0055DA] transition-colors"
-        >
-          Read article
-        </Link>
-
-        <Link 
-          href={`/blog/${post.categorySlug}/${post.slug}`}
-          className="inline-flex items-center justify-center h-9 w-9 rounded-full bg-slate-100 text-slate-800 transition-all duration-300 hover:bg-[#0055DA] hover:text-white group-hover:scale-105 active:scale-95 shadow-sm"
-          aria-label={`Read ${post.title}`}
-        >
-          <svg className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-          </svg>
+          <span>Read More</span>
+          <ArrowUpRight
+            className="h-3.5 w-3.5 text-[#0055DA] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
         </Link>
       </div>
     </article>
