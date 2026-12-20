@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import AlternatingText from "@/components/AlternatingText";
-import ScrollReveal from "@/components/ScrollReveal";
 import PricingTiersGrid from "@/components/PricingTiersGrid";
+import SpriteIcon from "@/components/SpriteIcon";
 import { pricingCategories } from "@/lib/site-data";
 import {
   Globe,
@@ -412,34 +412,32 @@ export default function PlansClient({ activeTab }: { activeTab: string }) {
 
       {/* Call to action bottom card */}
       <section className="max-w-6xl mx-auto px-6 relative z-10 select-none">
-        <ScrollReveal>
-          <div className="max-w-5xl mx-auto rounded-3xl bg-white text-slate-900 p-8 sm:p-12 relative overflow-hidden shadow-sm flex flex-col md:flex-row items-center justify-between gap-8 border border-slate-200/80">
-            {/* Background elements */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(0,85,218,0.04)_0%,transparent_60%)] pointer-events-none" />
+        <div className="max-w-5xl mx-auto rounded-3xl bg-white text-slate-900 p-8 sm:p-12 relative overflow-hidden shadow-sm flex flex-col md:flex-row items-center justify-between gap-8 border border-slate-200/80">
+          {/* Background elements */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(0,85,218,0.04)_0%,transparent_60%)] pointer-events-none" />
 
-            <div className="relative z-10 text-center md:text-left max-w-xl">
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-3 font-Outfit leading-tight text-slate-950">
-                {currentMeta.ctaTitle}
-              </h2>
-              <p className="text-slate-600 text-sm font-semibold mb-2">
-                {currentMeta.ctaSubtitle}
-              </p>
-              <div className="text-[10px] text-slate-500 font-extrabold uppercase tracking-widest mt-4">
-                Official: www.v2labsglobal.com
-              </div>
-            </div>
-
-            <div className="relative z-10 shrink-0">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-[#0055DA] hover:bg-[#0044B3] text-white rounded-full font-black text-xs uppercase tracking-widest transition-all duration-300 shadow-md shadow-[#0055DA]/20 hover:scale-[1.02]"
-              >
-                {currentMeta.ctaButton}
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+          <div className="relative z-10 text-center md:text-left max-w-xl">
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-3 font-Outfit leading-tight text-slate-950">
+              {currentMeta.ctaTitle}
+            </h2>
+            <p className="text-slate-600 text-sm font-semibold mb-2">
+              {currentMeta.ctaSubtitle}
+            </p>
+            <div className="text-[10px] text-slate-500 font-extrabold uppercase tracking-widest mt-4">
+              Official: www.v2labsglobal.com
             </div>
           </div>
-        </ScrollReveal>
+
+          <div className="relative z-10 shrink-0">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-[#0055DA] hover:bg-[#0044B3] text-white rounded-full font-black text-xs uppercase tracking-widest transition-all duration-300 shadow-md shadow-[#0055DA]/20 hover:scale-[1.02]"
+            >
+              {currentMeta.ctaButton}
+              <SpriteIcon id="arrow-right" className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
       </section>
     </div>
   );

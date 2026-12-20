@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import SpriteIcon from "@/components/SpriteIcon";
 import { consumeSelectedPlan, type PlanPreset } from "@/lib/plan-presets";
 
 export interface ProjectInquiryFormProps {
@@ -293,9 +294,7 @@ export default function ProjectInquiryForm({
           className="w-16 h-16 rounded-full border-2 border-black flex items-center justify-center mx-auto mb-4"
           style={{ backgroundColor: "#EBF3FF", color: BRAND_BLUE, boxShadow: "2px 2px 0px #000" }}
         >
-          <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
+          <SpriteIcon id="check" className="w-8 h-8" />
         </div>
         <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-neutral-950 mb-2">
           INQUIRY RECEIVED!
@@ -778,16 +777,12 @@ export default function ProjectInquiryForm({
           ) : currentStep === TOTAL_STEPS ? (
             <>
               <span>SUBMIT</span>
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
+              <SpriteIcon id="check" className="w-5 h-5" />
             </>
           ) : (
             <>
               <span>CONTINUE</span>
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
+              <SpriteIcon id="arrow-right" className="w-5 h-5" />
             </>
           )}
         </button>
@@ -800,9 +795,7 @@ export default function ProjectInquiryForm({
               disabled={submitting}
               className="text-xs font-bold text-neutral-500 hover:text-black uppercase tracking-wider inline-flex items-center gap-1 py-1 px-2.5 rounded hover:bg-neutral-200 transition-colors cursor-pointer"
             >
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-              </svg>
+              <SpriteIcon id="arrow-left" className="w-3.5 h-3.5" />
               BACK
             </button>
           ) : (

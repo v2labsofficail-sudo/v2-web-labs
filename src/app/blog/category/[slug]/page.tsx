@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 import { blogCategories } from "@/lib/site-data";
 import { getPostsByCategory } from "@/lib/blog-data";
-import ScrollReveal from "@/components/ScrollReveal";
 import BlogCard from "@/components/BlogCard";
+import SpriteIcon from "@/components/SpriteIcon";
 
 type CategoryPageProps = {
   params: Promise<{
@@ -68,27 +68,22 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
         }}
       />
 
-      <ScrollReveal>
-        <section className="max-w-6xl mx-auto px-6 pt-12 pb-6">
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-[#0055DA] mb-3">
-            Category
-          </p>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight leading-none text-slate-900">
-            {category.name}
-          </h1>
-          <p className="mt-4 max-w-3xl text-slate-600 text-base sm:text-lg leading-relaxed font-semibold">
-            {category.description}
-          </p>
-        </section>
-      </ScrollReveal>
+      <section className="max-w-6xl mx-auto px-6 pt-12 pb-6">
+        <p className="text-xs font-black uppercase tracking-[0.18em] text-[#0055DA] mb-3">
+          Category
+        </p>
+        <h1 className="text-4xl sm:text-5xl font-black tracking-tight leading-none text-slate-900">
+          {category.name}
+        </h1>
+        <p className="mt-4 max-w-3xl text-slate-600 text-base sm:text-lg leading-relaxed font-semibold">
+          {category.description}
+        </p>
+      </section>
 
-      <ScrollReveal delay={100}>
-        <section className="max-w-6xl mx-auto px-6 pt-8">
-          {categoryPosts.length === 0 ? (
-            <div className="rounded-3xl border border-slate-200/40 bg-white p-10 text-center shadow-[0_8px_32px_rgba(15,23,42,0.02)]">
-              <svg className="mx-auto h-12 w-12 text-slate-300 mb-4" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-              </svg>
+      <section className="max-w-6xl mx-auto px-6 pt-8">
+        {categoryPosts.length === 0 ? (
+          <div className="rounded-3xl border border-slate-200/40 bg-white p-10 text-center shadow-[0_8px_32px_rgba(15,23,42,0.02)]">
+            <SpriteIcon id="doc" className="mx-auto h-12 w-12 text-slate-300 mb-4" />
               <h3 className="text-lg font-black text-slate-800">No articles in this category yet</h3>
               <p className="mt-2 text-sm font-semibold max-w-md mx-auto text-slate-500">
                 Our team is currently drafting premium insights for this category. In the meantime, discover the relevant services we offer in this field.
@@ -145,9 +140,8 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
                 </div>
               </div>
             </div>
-          )}
-        </section>
-      </ScrollReveal>
+        )}
+      </section>
     </div>
   );
 }

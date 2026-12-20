@@ -41,7 +41,6 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.defaultDescription,
-  keywords: [...siteConfig.defaultKeywords],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -129,10 +128,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body
-        className={`${inter.className} antialiased`}
-        style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}
-      >
+      <body className={`${inter.className} antialiased flex flex-col min-h-screen`}>
         {gtmId ? (
           <noscript>
             <iframe
@@ -144,7 +140,7 @@ export default function RootLayout({
           </noscript>
         ) : null}
         <Navbar />
-        <main style={{ flex: 1 }}>
+        <main className="flex-1">
           {children}
         </main>
         <Footer />

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { caseStudies } from "@/lib/project-data";
 import RelatedServiceLinks from "@/components/RelatedServiceLinks";
 import AlternatingText from "@/components/AlternatingText";
-import { CheckCircle2, Server, Database, Globe, ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
+import SpriteIcon from "@/components/SpriteIcon";
 
 type CaseStudyPageProps = {
   params: Promise<{
@@ -173,7 +173,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               <ul className="space-y-3">
                 {project.features.map((feat, i) => (
                   <li key={i} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <span aria-hidden="true" className="text-emerald-600 font-black text-xs shrink-0 mt-0.5">&#10003;</span>
                     <span className="text-[#2A2A2A] text-xs sm:text-sm leading-relaxed font-semibold">{feat}</span>
                   </li>
                 ))}
@@ -187,7 +187,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               <ul className="space-y-3">
                 {project.performance.map((perf, i) => (
                   <li key={i} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0055DA] shrink-0 mt-0.5" />
+                    <span aria-hidden="true" className="text-[#0055DA] font-black text-xs shrink-0 mt-0.5">&#10003;</span>
                     <span className="text-[#2A2A2A] text-xs sm:text-sm leading-relaxed font-semibold">{perf}</span>
                   </li>
                 ))}
@@ -201,7 +201,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               <ul className="space-y-3">
                 {project.outcomes.map((out, i) => (
                   <li key={i} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <span aria-hidden="true" className="text-emerald-600 font-black text-xs shrink-0 mt-0.5">&#10003;</span>
                     <span className="text-[#2A2A2A] text-xs sm:text-sm leading-relaxed font-semibold">{out}</span>
                   </li>
                 ))}
@@ -254,7 +254,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         {/* Back Link */}
         <div className="text-center relative z-10">
           <Link href="/work" className="inline-flex items-center gap-2 text-xs font-black uppercase text-slate-500 hover:text-[#0055DA] transition-colors tracking-widest">
-            <ArrowLeft className="w-4 h-4" /> Back to Portfolio
+            <SpriteIcon id="arrow-left" className="w-4 h-4" /> Back to Portfolio
           </Link>
         </div>
       </div>

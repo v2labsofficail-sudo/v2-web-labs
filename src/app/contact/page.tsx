@@ -3,7 +3,7 @@ import Image from "next/image";
 import ProjectInquiryForm from "@/components/ProjectInquiryForm";
 import { resolvePlanPreset } from "@/lib/plan-presets";
 import { buildPageMetadata } from "@/lib/seo";
-import { PhoneCall, Mail, MapPin } from "lucide-react";
+import SpriteIcon from "@/components/SpriteIcon";
 
 type ContactPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -65,7 +65,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     className="inline-flex items-center gap-3 text-white hover:text-blue-100 font-bold text-base sm:text-lg transition-colors w-fit"
                   >
                     <span className="w-9 h-9 rounded-xl bg-white text-[#0055DA] flex items-center justify-center shrink-0 shadow-xs">
-                      <PhoneCall className="w-4 h-4" />
+                      <SpriteIcon id="phone" className="w-4 h-4" />
                     </span>
                     <span>+91 70218 27910</span>
                   </a>
@@ -75,14 +75,14 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     className="inline-flex items-center gap-3 text-white hover:text-blue-100 font-semibold text-sm sm:text-base transition-colors w-fit"
                   >
                     <span className="w-9 h-9 rounded-xl bg-white text-[#0055DA] flex items-center justify-center shrink-0 shadow-xs">
-                      <Mail className="w-4 h-4" />
+                      <SpriteIcon id="mail" className="w-4 h-4" />
                     </span>
                     <span>contact@v2labsglobal.com</span>
                   </a>
 
                   <div className="inline-flex items-center gap-3 text-blue-100 font-medium text-sm">
                     <span className="w-9 h-9 rounded-xl bg-white text-[#0055DA] flex items-center justify-center shrink-0 shadow-xs">
-                      <MapPin className="w-4 h-4" />
+                      <SpriteIcon id="map-pin" className="w-4 h-4" />
                     </span>
                     <span>Mira Bhayandar, Thane, India • Mon–Sat 9 AM–6 PM</span>
                   </div>

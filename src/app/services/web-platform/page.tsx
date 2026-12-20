@@ -2,6 +2,7 @@ import Link from "next/link";
 import RelatedServiceLinks from "@/components/RelatedServiceLinks";
 import AlternatingText from "@/components/AlternatingText";
 import FaqSection from "@/components/FaqSection";
+import SpriteIcon from "@/components/SpriteIcon";
 
 export default function WebPlatformPage() {
   const STACKS = [
@@ -11,11 +12,7 @@ export default function WebPlatformPage() {
       desc: "Pixel-perfect conversion of designs into blazing-fast, responsive web interfaces. We construct semantic, accessible React layouts with flawless Core Web Vitals.",
       techs: ["Next.js (App Router)", "React 19 & TypeScript", "Tailwind CSS v4", "Framer Motion Animations"],
       gradient: "from-[#0055DA] to-[#111111]",
-      icon: (
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
-        </svg>
-      ),
+      iconId: "monitor",
     },
     {
       title: "Backend & Systems",
@@ -23,11 +20,7 @@ export default function WebPlatformPage() {
       desc: "High-concurrency database schemas and robust API endpoints built to serve millions of monthly requests with sub-millisecond database response times.",
       techs: ["Node.js & Express / NestJS", "PostgreSQL & Prisma ORM", "RESTful & GraphQL APIs", "Redis Caching Layers"],
       gradient: "from-[#8b5cf6] to-[#d946ef]",
-      icon: (
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0v3.75" />
-        </svg>
-      ),
+      iconId: "database",
     },
     {
       title: "Headless CMS & Commerce",
@@ -35,31 +28,21 @@ export default function WebPlatformPage() {
       desc: "Empowering content editors with flexible interfaces while keeping the frontend static, ultra-secure, and isolated from server-side database vulnerabilities.",
       techs: ["Headless WordPress & GraphQL", "Strapi / Sanity.io CMS", "Shopify Storefront API", "Next.js Static Revalidation (ISR)"],
       gradient: "from-[#f59e0b] to-[#ec4899]",
-      icon: (
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918" />
-        </svg>
-      ),
+      iconId: "globe",
     },
   ] as const;
 
   return (
     <div className="bg-[#FEFEF3] min-h-screen text-slate-900 font-Outfit relative overflow-hidden pb-24">
-      {/* Background Soft Mesh Gradients for Premium Studio Feel */}
       <div className="absolute top-[8%] left-[5%] w-[450px] h-[450px] bg-[#111111]/[0.03] rounded-full blur-[140px] pointer-events-none select-none -z-10 animate-float" />
       <div className="absolute top-[32%] right-[5%] w-[550px] h-[550px] bg-[#2A2A2A]/[0.02] rounded-full blur-[160px] pointer-events-none select-none -z-10 animate-pulse duration-[12s]" />
-      
-      {/* Premium Dotted Grid Background */}
       <div className="absolute right-[-40px] top-[2%] w-[350px] h-[350px] bg-[radial-gradient(#111111_3px,transparent_3px)] [background-size:24px_24px] opacity-[0.18] -z-10 pointer-events-none select-none" />
 
       <div className="max-w-[1100px] mx-auto px-6 pt-16">
-        
-        {/* ========================================================================= */}
         {/* SECTION 1: HERO & CORE HEADING STATEMENT */}
-        {/* ========================================================================= */}
         <header className="mb-20 relative z-10">
-          <div className="inline-flex items-center gap-2 bg-[#111111]/[0.08] px-4 py-1.5 rounded-full text-[0.7rem] font-black uppercase text-[#111111] tracking-[0.18em] mb-6 border border-[#111111]/20 shadow-[0_2px_10px_rgba(0, 85, 218,0.05)]">
-            <span className="w-1.5 h-1.5 bg-[#111111] rounded-full animate-ping"></span>
+          <div className="inline-flex items-center gap-2 bg-[#111111]/[0.08] px-4 py-1.5 rounded-full text-[0.7rem] font-black uppercase text-[#111111] tracking-[0.18em] mb-6 border border-[#111111]/20 shadow-[0_2px_10px_rgba(0,85,218,0.05)]">
+            <span className="w-1.5 h-1.5 bg-[#111111] rounded-full animate-ping" />
             Performance Engine
           </div>
 
@@ -72,12 +55,7 @@ export default function WebPlatformPage() {
           </p>
         </header>
 
-        {/* ========================================================================= */}
-        {/* SECTION 2: DEVELOPMENT PILLARS & TECH STACKS */}
-        {/* ========================================================================= */}
-        {/* ========================================================================= */}
         {/* CONNECTED WEB DEVELOPMENT PLATFORMS */}
-        {/* ========================================================================= */}
         <section className="mb-20 relative z-10">
           <div className="mb-8">
             <div className="inline-block bg-[#0055DA]/[0.08] text-[#0055DA] px-4 py-1.5 rounded-full text-[0.7rem] font-black uppercase tracking-widest mb-3">
@@ -143,6 +121,7 @@ export default function WebPlatformPage() {
           </div>
         </section>
 
+        {/* SECTION 2: DEVELOPMENT PILLARS & TECH STACKS */}
         <section className="mb-24 relative z-10">
           <div className="text-center md:text-left mb-12">
             <div className="inline-block bg-[#111111]/[0.08] text-[#111111] px-4 py-1.5 rounded-full text-[0.7rem] font-black uppercase tracking-widest mb-3">
@@ -160,33 +139,30 @@ export default function WebPlatformPage() {
             {STACKS.map((stack, idx) => (
               <div
                 key={idx}
-                className="p-8 rounded-[32px] border border-slate-200/40 bg-white  shadow-[0_8px_30px_rgba(0, 85, 218,0.02)] relative overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_25px_50px_rgba(0, 85, 218,0.09)] hover:border-[#111111]/30 hover:bg-white group flex flex-col justify-between min-h-[360px]"
+                className="p-8 rounded-[32px] border border-slate-200/40 bg-white shadow-[0_8px_30px_rgba(0,85,218,0.02)] relative overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_25px_50px_rgba(0,85,218,0.09)] hover:border-[#111111]/30 hover:bg-white group flex flex-col justify-between min-h-[360px]"
               >
-                {/* Premium Gradient Top Border Strip */}
                 <div className={`h-[5px] w-full absolute top-0 left-0 bg-gradient-to-r ${stack.gradient} rounded-t-[32px]`} />
 
                 <div>
-                  {/* Icon emblem */}
                   <div className="mb-6 relative">
                     <div className="w-12 h-12 rounded-2xl bg-[#111111]/[0.08] text-[#111111] flex items-center justify-center border border-[#111111]/10 group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-white transition-all duration-500 shadow-sm">
-                      {stack.icon}
+                      <SpriteIcon id={stack.iconId} className="w-6 h-6" />
                     </div>
                   </div>
 
                   <span className="text-[0.62rem] font-black uppercase text-[#111111] tracking-[0.15em] mb-2.5 block">
                     {stack.badge}
                   </span>
-                  
+
                   <h3 className="text-[1.28rem] text-slate-900 mb-3.5 font-black group-hover:text-[#111111] transition-colors duration-300">
                     {stack.title}
                   </h3>
-                  
+
                   <p className="text-[#111111] leading-relaxed text-[0.84rem] mb-6">
                     {stack.desc}
                   </p>
                 </div>
 
-                {/* Tech Badges List */}
                 <div className="flex flex-wrap gap-1.5 pt-4 border-t border-slate-100/60">
                   {stack.techs.map((tech, i) => (
                     <span
@@ -202,16 +178,14 @@ export default function WebPlatformPage() {
           </div>
         </section>
 
-        {/* ========================================================================= */}
         {/* SECTION 3: UNDER-THE-HOOD PERFORMANCE FRAMEWORK */}
-        {/* ========================================================================= */}
         <section className="relative z-10 mb-16 sm:mb-20">
           <div className="w-full">
             <div className="max-w-3xl mb-8">
               <div className="inline-block bg-[#111111]/[0.08] text-[#111111] px-4 py-1.5 rounded-full text-[0.7rem] font-black uppercase tracking-widest mb-3.5 w-fit">
                 Performance Sweep
               </div>
-              
+
               <h2 className="text-2xl sm:text-[2rem] font-black text-[#0F172A] tracking-tight mb-4">
                 Our Core Web Performance Standards
               </h2>
@@ -253,20 +227,20 @@ export default function WebPlatformPage() {
         <FaqSection items={[
           {
             question: "What technologies do you use for web development?",
-            answer: "We primarily utilize React 19, Next.js (App Router), TypeScript, Tailwind CSS, Node.js, Express, NestJS, and PostgreSQL to construct secure, type-safe, and search-optimized web applications."
+            answer: "We primarily utilize React 19, Next.js (App Router), TypeScript, Tailwind CSS, Node.js, Express, NestJS, and PostgreSQL to construct secure, type-safe, and search-optimized web applications.",
           },
           {
             question: "Will my website be mobile-friendly and search engine optimized?",
-            answer: "Yes, every platform we deploy is custom-coded using semantic HTML5, lazy loading, lightweight styling sheets, and responsive flex grid containers. This ensures 100/100 Lighthouse performance and flawless mobile renders."
+            answer: "Yes, every platform we deploy is custom-coded using semantic HTML5, lazy loading, lightweight styling sheets, and responsive flex grid containers. This ensures 100/100 Lighthouse performance and flawless mobile renders.",
           },
           {
             question: "Do you provide headless e-commerce development?",
-            answer: "Yes, we specialize in building headless e-commerce systems by integrating Shopify, Strapi, or custom content engines with Next.js frontends to deliver sub-second product pages and frictionless checkout."
+            answer: "Yes, we specialize in building headless e-commerce systems by integrating Shopify, Strapi, or custom content engines with Next.js frontends to deliver sub-second product pages and frictionless checkout.",
           },
           {
             question: "Can you migrate a legacy website to a modern tech stack?",
-            answer: "Absolutely. We migrate legacy WordPress, PHP, or React sites to Next.js while preserving indexing value using proper 301 redirection maps and canonical headers alignment."
-          }
+            answer: "Absolutely. We migrate legacy WordPress, PHP, or React sites to Next.js while preserving indexing value using proper 301 redirection maps and canonical headers alignment.",
+          },
         ]} />
 
         <RelatedServiceLinks

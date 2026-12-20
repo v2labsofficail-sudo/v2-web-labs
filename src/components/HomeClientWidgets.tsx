@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Code2, TrendingUp, Layers, Bot, PhoneCall, ChevronDown } from "lucide-react";
+import SpriteIcon from "@/components/SpriteIcon";
 
 export function MouseTrackingAnimation() {
   const containerRef = React.useRef<HTMLDivElement>(null);
@@ -240,7 +240,7 @@ export function HeroFloatingPills() {
           href="/services/web-platform"
           className="inline-flex items-center gap-1.5 bg-white hover:bg-neutral-100 text-neutral-950 text-[10px] sm:text-[11px] font-black tracking-tight px-3.5 sm:px-4 py-1.5 rounded-full shadow-[0_8px_20px_rgba(0,0,0,0.35)] hover:scale-105 transition-all duration-200 cursor-pointer border border-black/10 whitespace-nowrap"
         >
-          <Code2 className="w-3.5 h-3.5 text-[#0055DA] shrink-0" aria-hidden="true" />
+          <SpriteIcon id="monitor" className="w-3.5 h-3.5 text-[#0055DA] shrink-0" />
           <span>Web Platforms</span>
         </Link>
       </motion.div>
@@ -254,7 +254,7 @@ export function HeroFloatingPills() {
           href="/services/digital-marketing"
           className="inline-flex items-center gap-1.5 bg-neutral-950 hover:bg-black text-white text-[10px] sm:text-[11px] font-bold tracking-tight px-3.5 sm:px-4 py-1.5 rounded-full shadow-[0_8px_20px_rgba(0,0,0,0.35)] hover:scale-105 transition-all duration-200 cursor-pointer border border-white/30 whitespace-nowrap"
         >
-          <TrendingUp className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
+          <SpriteIcon id="chart" className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
           <span>Technical SEO</span>
         </Link>
       </motion.div>
@@ -268,7 +268,7 @@ export function HeroFloatingPills() {
           href="/services/erp-crm"
           className="inline-flex items-center gap-1.5 bg-white hover:bg-neutral-100 text-neutral-950 text-[10px] sm:text-[11px] font-black tracking-tight px-3.5 sm:px-4 py-1.5 rounded-full shadow-[0_8px_20px_rgba(0,0,0,0.35)] hover:scale-105 transition-all duration-200 cursor-pointer border border-black/10 whitespace-nowrap"
         >
-          <Layers className="w-3.5 h-3.5 text-[#0055DA] shrink-0" aria-hidden="true" />
+          <SpriteIcon id="layers" className="w-3.5 h-3.5 text-[#0055DA] shrink-0" />
           <span>Enterprise ERP &amp; CRM</span>
         </Link>
       </motion.div>
@@ -282,7 +282,7 @@ export function HeroFloatingPills() {
           href="/services/ai-automation"
           className="inline-flex items-center gap-1.5 bg-neutral-950 hover:bg-black text-white text-[10px] sm:text-[11px] font-bold tracking-tight px-3.5 sm:px-4 py-1.5 rounded-full shadow-[0_8px_20px_rgba(0,0,0,0.35)] hover:scale-105 transition-all duration-200 cursor-pointer border border-white/30 whitespace-nowrap"
         >
-          <Bot className="w-3.5 h-3.5 text-cyan-400 shrink-0" aria-hidden="true" />
+          <SpriteIcon id="bolt" className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
           <span>Autonomous AI Agents</span>
         </Link>
       </motion.div>
@@ -296,7 +296,7 @@ export function HeroFloatingPills() {
           href="/contact"
           className="inline-flex items-center gap-1.5 bg-white hover:bg-neutral-100 text-neutral-950 text-[10px] sm:text-[11px] font-black tracking-tight px-4 py-1.5 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:scale-105 transition-all duration-200 cursor-pointer border-2 border-black whitespace-nowrap"
         >
-          <PhoneCall className="w-3.5 h-3.5 text-[#0055DA] shrink-0" aria-hidden="true" />
+          <SpriteIcon id="phone" className="w-3.5 h-3.5 text-[#0055DA] shrink-0" />
           <span>Book a Discovery Call</span>
         </Link>
       </motion.div>
@@ -468,65 +468,31 @@ export function DigitalDominanceShowcase() {
 }
 
 export function HomeFaqAccordion({ items }: { items: { question: string; answer: string }[] }) {
-  const [openFaq, setOpenFaq] = React.useState<number | null>(0);
-
   return (
     <div className="w-full flex flex-col gap-3.5">
-      {items.map((faq, idx) => {
-        const isOpen = openFaq === idx;
-        return (
-          <div
-            key={faq.question}
-            className={`rounded-2xl border bg-white transition-colors duration-200 overflow-hidden ${
-              isOpen
-                ? "border-[#0055DA] shadow-[0_10px_28px_rgba(0,85,218,0.07)]"
-                : "border-slate-200/90 hover:border-slate-300 shadow-[0_2px_8px_rgba(15,23,42,0.02)]"
-            }`}
-          >
-            <button
-              type="button"
-              onClick={() => setOpenFaq(isOpen ? null : idx)}
-              aria-expanded={isOpen}
-              className="w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer select-none group"
+      {items.map((faq, idx) => (
+        <details
+          key={faq.question}
+          open={idx === 0}
+          className="group rounded-2xl border border-slate-200/90 hover:border-slate-300 open:border-[#0055DA] bg-white transition-colors duration-200 overflow-hidden shadow-[0_2px_8px_rgba(15,23,42,0.02)] open:shadow-[0_10px_28px_rgba(0,85,218,0.07)]"
+        >
+          <summary className="list-none [&::-webkit-details-marker]:hidden w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer select-none">
+            <h3 className="font-bold text-sm sm:text-base leading-snug text-slate-950 group-open:text-[#0055DA] transition-colors duration-200">
+              {faq.question}
+            </h3>
+            <span
+              aria-hidden="true"
+              className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-700 group-open:bg-[#0055DA] group-open:text-white font-bold text-sm transition-colors duration-200"
             >
-              <h3
-                className={`font-bold text-sm sm:text-base leading-snug transition-colors duration-200 ${
-                  isOpen
-                    ? "text-[#0055DA]"
-                    : "text-slate-950 group-hover:text-[#0055DA]"
-                }`}
-              >
-                {faq.question}
-              </h3>
-              <span
-                className={`flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full transition-colors duration-200 ${
-                  isOpen
-                    ? "bg-[#0055DA] text-white"
-                    : "bg-slate-100 text-slate-700 group-hover:bg-[#0055DA]/10 group-hover:text-[#0055DA]"
-                }`}
-              >
-                <ChevronDown
-                  className={`w-4 h-4 transform transition-transform duration-200 ${
-                    isOpen ? "rotate-180" : ""
-                  }`}
-                  aria-hidden="true"
-                />
-              </span>
-            </button>
-            <div
-              className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
-                isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-              }`}
-            >
-              <div className="overflow-hidden">
-                <p className="text-xs sm:text-sm leading-relaxed text-slate-600 font-medium px-5 sm:px-6 pb-5 pt-3 border-t border-slate-100">
-                  {faq.answer}
-                </p>
-              </div>
-            </div>
-          </div>
-        );
-      })}
+              <span className="group-open:hidden">+</span>
+              <span className="hidden group-open:inline">&minus;</span>
+            </span>
+          </summary>
+          <p className="text-xs sm:text-sm leading-relaxed text-slate-600 font-medium px-5 sm:px-6 pb-5 pt-3 border-t border-slate-100">
+            {faq.answer}
+          </p>
+        </details>
+      ))}
     </div>
   );
 }

@@ -1,24 +1,15 @@
 import Link from "next/link";
 import { serviceItems } from "@/lib/site-data";
-import { 
-  Globe, 
-  Cpu, 
-  Palette, 
-  Database, 
-  Layers, 
-  Video, 
-  Target,
-  Sparkles 
-} from "lucide-react";
+import SpriteIcon from "@/components/SpriteIcon";
 
-const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  "web-platform": Globe,
-  "ai-automation": Cpu,
-  "ui-ux-brand": Palette,
-  "erp-crm": Database,
-  "saas-product": Layers,
-  "video-motion": Video,
-  "digital-marketing": Target,
+const iconMap: Record<string, string> = {
+  "web-platform": "globe",
+  "ai-automation": "bolt",
+  "ui-ux-brand": "layers",
+  "erp-crm": "database",
+  "saas-product": "grid",
+  "video-motion": "monitor",
+  "digital-marketing": "chart",
 };
 
 type RelatedServiceLinksProps = {
@@ -71,7 +62,7 @@ export default function RelatedServiceLinks({
       </div>
       <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {items.map((service) => {
-          const IconComponent = iconMap[service.slug] || Sparkles;
+          const iconId = iconMap[service.slug] || "pulse";
           return (
             <Link
               key={service.slug}
@@ -81,7 +72,7 @@ export default function RelatedServiceLinks({
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-6 h-6 rounded bg-[#111111]/5 flex items-center justify-center text-slate-800 group-hover:bg-[#111111] group-hover:text-white transition-all duration-200 shrink-0">
-                    <IconComponent className="w-3.5 h-3.5" />
+                    <SpriteIcon id={iconId} className="w-3.5 h-3.5" />
                   </div>
                   <div className="text-sm font-black text-slate-900 group-hover:text-[#111111] transition-colors">
                     {service.navLabel}

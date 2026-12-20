@@ -3,17 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { saveSelectedPlan } from "@/lib/plan-presets";
-import {
-  Check,
-  ArrowRight,
-  Monitor,
-  Sparkles,
-  Layers,
-  PenTool,
-  ShoppingBag,
-  Database,
-  PhoneCall,
-} from "lucide-react";
+import SpriteIcon from "@/components/SpriteIcon";
 import type { PricingCategory } from "@/lib/site-data";
 
 interface PricingTiersGridProps {
@@ -31,14 +21,14 @@ export default function PricingTiersGrid({
   onSelectDot,
   cardIdPrefix = "service-card",
 }: PricingTiersGridProps) {
-  const getLeftIcon = () => {
-    if (category.id === "branding") return PenTool;
-    if (category.id === "ecommerce") return ShoppingBag;
-    if (category.id === "erp-crm") return Database;
-    return Monitor;
+  const getLeftIconId = () => {
+    if (category.id === "branding") return "layers";
+    if (category.id === "ecommerce") return "card";
+    if (category.id === "erp-crm") return "database";
+    return "monitor";
   };
 
-  const LeftIcon = getLeftIcon();
+  const leftIconId = getLeftIconId();
 
   return (
     <div className="relative">
@@ -71,11 +61,11 @@ export default function PricingTiersGrid({
                     }`}
                   >
                     {idx === 0 ? (
-                      <LeftIcon className="w-5 h-5" />
+                      <SpriteIcon id={leftIconId} className="w-5 h-5" />
                     ) : isPopular ? (
-                      <Sparkles className="w-5 h-5" />
+                      <SpriteIcon id="bolt" className="w-5 h-5" />
                     ) : (
-                      <Layers className="w-5 h-5" />
+                      <SpriteIcon id="layers" className="w-5 h-5" />
                     )}
                   </div>
                 </div>
@@ -138,7 +128,7 @@ export default function PricingTiersGrid({
                         : "bg-slate-950 text-white group-hover/btn:bg-white group-hover/btn:text-[#0055DA]"
                     }`}
                   >
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <SpriteIcon id="arrow-right" className="w-3.5 h-3.5" />
                   </span>
                 </Link>
 
@@ -175,13 +165,14 @@ export default function PricingTiersGrid({
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-2.5">
                         <span
-                          className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
+                          aria-hidden="true"
+                          className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-black ${
                             isPopular
                               ? "bg-[#0055DA] text-white"
                               : "bg-slate-200/80 text-slate-600"
                           }`}
                         >
-                          <Check className="w-2.5 h-2.5" strokeWidth={3} />
+                          &#10003;
                         </span>
                         <span className="text-slate-600 text-xs font-medium leading-relaxed">
                           {feature}
@@ -239,13 +230,13 @@ export default function PricingTiersGrid({
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-950 hover:bg-[#0055DA] text-white text-xs font-bold transition-colors"
           >
             <span>Talk to us</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <SpriteIcon id="arrow-right" className="w-3.5 h-3.5" />
           </Link>
           <a
             href="tel:+917021827910"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-[#0055DA] text-slate-900 hover:text-[#0055DA] text-xs font-bold transition-colors"
           >
-            <PhoneCall className="w-3.5 h-3.5" />
+            <SpriteIcon id="phone" className="w-3.5 h-3.5" />
             <span>+91 70218 27910</span>
           </a>
         </div>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import AlternatingText from "@/components/AlternatingText";
 import FaqSection, { FaqItem } from "@/components/FaqSection";
 import RelatedServiceLinks from "@/components/RelatedServiceLinks";
+import SpriteIcon from "@/components/SpriteIcon";
 
 export type ServiceCapability = {
   title: string;
@@ -100,9 +101,7 @@ export default function ServiceDetailTemplate({
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0055DA] hover:bg-[#0047C2] text-white font-black text-sm uppercase tracking-wider rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5"
             >
               <span>Start Your Project</span>
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
+              <SpriteIcon id="arrow-right" className="w-4 h-4" />
             </Link>
 
             <a

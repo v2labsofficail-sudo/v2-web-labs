@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import SpriteIcon from "@/components/SpriteIcon";
 
 interface ServiceItem {
   title: string;
@@ -243,7 +243,7 @@ export default function ServicesFanCarousel() {
               aria-label="Previous service"
               className="w-9 h-8 rounded-full flex items-center justify-center text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <SpriteIcon id="arrow-left" className="w-4 h-4" />
             </button>
             <button
               type="button"
@@ -251,7 +251,7 @@ export default function ServicesFanCarousel() {
               aria-label="Next service"
               className="w-9 h-8 rounded-full flex items-center justify-center text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
             >
-              <ArrowRight className="w-4 h-4" />
+              <SpriteIcon id="arrow-right" className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -337,7 +337,7 @@ export default function ServicesFanCarousel() {
                   </div>
 
                   <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 group-hover:bg-slate-900 text-slate-900 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
-                    <ArrowUpRight className="w-4 h-4" />
+                    <SpriteIcon id="arrow-right" className="w-4 h-4" />
                   </span>
                 </div>
 
@@ -423,7 +423,7 @@ export default function ServicesFanCarousel() {
               className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-4 py-2 text-xs sm:text-[0.8rem] font-semibold text-slate-700 hover:border-[#0055DA] hover:text-[#0055DA] shadow-xs transition-colors"
             >
               <span>{item.label}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <SpriteIcon id="arrow-right" className="w-3.5 h-3.5" />
             </Link>
           ))}
         </nav>

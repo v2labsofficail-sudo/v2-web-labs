@@ -1,5 +1,4 @@
 import React from "react";
-import { Star } from "lucide-react";
 
 interface TestimonialItem {
   id: string;
@@ -56,20 +55,16 @@ const CLIENT_REVIEWS: TestimonialItem[] = [
 
 function RatingStars({ rating }: { rating: number }) {
   return (
-    <div className="inline-flex items-center gap-0.5" aria-label={`${rating} out of 5 stars`}>
-      {Array.from({ length: 5 }).map((_, idx) => {
-        const filled = idx < rating;
-        return (
-          <Star
-            key={idx}
-            className={`w-3.5 h-3.5 ${
-              filled
-                ? "fill-[#F59E0B] text-[#F59E0B]"
-                : "fill-slate-200 text-slate-200"
-            }`}
-          />
-        );
-      })}
+    <div className="inline-flex items-center gap-0.5 text-sm leading-none" aria-label={`${rating} out of 5 stars`}>
+      {Array.from({ length: 5 }).map((_, idx) => (
+        <span
+          key={idx}
+          aria-hidden="true"
+          className={idx < rating ? "text-[#F59E0B]" : "text-slate-200"}
+        >
+          &#9733;
+        </span>
+      ))}
     </div>
   );
 }
