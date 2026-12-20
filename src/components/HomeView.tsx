@@ -124,7 +124,7 @@ export default function HomeView({ faqs }: { faqs: { question: string; answer: s
               </Link>
 
               <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-500">
-                <Link href="/plans" className="hover:text-[#0055DA] transition-colors">
+                <Link href="/plans/web-development" className="hover:text-[#0055DA] transition-colors">
                   Explore Website &amp; Software Plans &rarr;
                 </Link>
                 <a

@@ -301,7 +301,7 @@ export const blogPosts: BlogPost[] = [
       </ul>
 
       <h3 class="text-xl font-black text-slate-900 mt-6 mb-3">3. Custom Next.js E-Commerce: Built for Speed, B2B &amp; Zero Lock-In</h3>
-      <p>A <a href="/services/ecommerce-development" class="text-[#0055DA] underline hover:text-[#0044B3]">custom Next.js e-commerce platform</a> (either full-stack with PostgreSQL/Node.js or headless connected to Shopify/Medusa) gives you complete control over UI, checkout flows, performance, and backend integrations.</p>
+      <p>A <a href="/services/web-development/ecommerce" class="text-[#0055DA] underline hover:text-[#0044B3]">custom Next.js e-commerce platform</a> (either full-stack with PostgreSQL/Node.js or headless connected to Shopify/Medusa) gives you complete control over UI, checkout flows, performance, and backend integrations.</p>
       <ul class="list-disc pl-6 my-4 space-y-2">
         <li><strong>Advantages:</strong> Sub-second page transitions, top Core Web Vitals for SEO, custom product configurators, B2B wholesale credit/MOQ rules, direct ERP inventory sync, zero per-order platform fees.</li>
         <li><strong>Disadvantages:</strong> Higher initial engineering investment and 4–8 week build cycle; requires an engineering partner for major new features.</li>

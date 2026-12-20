@@ -24,7 +24,7 @@ export default function RelatedServiceLinks({
       <div className="mt-5 flex flex-wrap gap-2.5 text-sm font-bold">
         <Link href="/" className="rounded-full border border-slate-200 px-4 py-2 text-slate-700 hover:border-slate-900">Home</Link>
         <Link href="/services" className="rounded-full bg-slate-900 px-4 py-2 text-white hover:bg-[#0055DA]">All Services</Link>
-        <Link href="/plans" className="rounded-full border border-slate-200 px-4 py-2 text-slate-700 hover:border-slate-900">Pricing Plans</Link>
+        <Link href="/plans/web-development" className="rounded-full border border-slate-200 px-4 py-2 text-slate-700 hover:border-slate-900">Pricing Plans</Link>
         <Link href="/contact" className="rounded-full border border-slate-200 px-4 py-2 text-slate-700 hover:border-slate-900">Contact Sales</Link>
       </div>
       <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">

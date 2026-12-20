@@ -12,7 +12,7 @@ export default function MiraBhayandarPage() {
     {
       title: "Custom Website & Platform Development",
       desc: "Modern, high-velocity websites, Next.js web applications, WordPress systems, and Shopify e-commerce platforms engineered for sub-second speeds and top Google rankings.",
-      link: "/services/web-platform",
+      link: "/services/web-development",
       anchorText: "Web Development"
     },
     {
@@ -80,7 +80,7 @@ export default function MiraBhayandarPage() {
               Start Your Project
             </Link>
             <Link
-              href="/plans"
+              href="/plans/web-development"
               className="inline-flex items-center justify-center px-8 py-4 bg-white border border-slate-200 hover:border-slate-400 text-slate-800 font-extrabold rounded-full transition-all duration-300 shadow-sm text-sm text-center"
             >
               View Transparent Packages

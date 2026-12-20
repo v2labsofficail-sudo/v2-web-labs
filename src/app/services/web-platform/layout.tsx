@@ -32,7 +32,7 @@ export default function WebPlatformLayout({
   const breadcrumbJson = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Services", path: "/services" },
-    { name: "Web Development Services", path: "/services/web-platform" },
+    { name: "Web Development Services", path: "/services/web-development" },
   ]);
 
   const serviceJson = buildServiceJsonLd({

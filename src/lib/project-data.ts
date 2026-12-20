@@ -84,7 +84,7 @@ export const caseStudies: CaseStudy[] = [
     stat: "2.4s Average Load Time Reduction",
     gradient: "from-[#8b5cf6] to-[#d946ef]",
     tools: ["Next.js (React 19)", "Shopify Storefront API", "Tailwind CSS v4"],
-    serviceLink: "/services/web-platform",
+    serviceLink: "/services/web-development",
     serviceName: "Web Development",
     seoTitle: "ThinknShop | Shopify Storefront Case Study",
     seoDescription: "How V2 Labs Global built a fast headless Shopify storefront for ThinknShop using Next.js and Storefront GraphQL API.",

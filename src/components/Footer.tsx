@@ -58,7 +58,7 @@ export default function Footer() {
             <ul className="v2-footer-list space-y-2.5 text-sm">
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/work">Case Studies</Link></li>
-              <li><Link href="/plans">Plans &amp; Packages</Link></li>
+              <li><Link href="/plans/web-development">Plans &amp; Packages</Link></li>
               <li><Link href="/careers">Careers at V2 Labs</Link></li>
               <li><Link href="/blog">Insights &amp; Blog</Link></li>
             </ul>

@@ -237,7 +237,7 @@ export function HeroFloatingPills() {
         className="absolute top-[38%] -left-1 sm:-left-6 lg:-left-12 z-20"
       >
         <Link
-          href="/services/web-platform"
+          href="/services/web-development"
           className="inline-flex items-center gap-1.5 bg-white hover:bg-neutral-100 text-neutral-950 text-[10px] sm:text-[11px] font-black tracking-tight px-3.5 sm:px-4 py-1.5 rounded-full shadow-[0_8px_20px_rgba(0,0,0,0.35)] hover:scale-105 transition-all duration-200 cursor-pointer border border-black/10 whitespace-nowrap"
         >
           <SpriteIcon id="monitor" className="w-3.5 h-3.5 text-[#0055DA] shrink-0" />

@@ -134,7 +134,7 @@ export default function ServiceDetailTemplate({
             </a>
 
             <Link
-              href="/plans"
+              href="/plans/web-development"
               className="inline-flex items-center justify-center px-7 py-3.5 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm uppercase tracking-wider rounded-full border border-slate-300 transition-all hover:-translate-y-0.5"
             >
               Explore Packages

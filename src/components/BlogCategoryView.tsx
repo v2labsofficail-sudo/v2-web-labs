@@ -132,7 +132,7 @@ export default function BlogCategoryView({
             Every engineering article in this hub documents real technical trade-offs, production architectures in Next.js, TypeScript, Node.js, PostgreSQL, and Python, and fixed one-time project pricing ranges rather than vague hype. Whether you are evaluating custom AI WhatsApp qualification, structured PostgreSQL RAG pipelines, or ERP automation bridges, our guides are built for founders, CTOs, and operations leaders comparing long-term total cost of ownership.
           </p>
           <p className="text-sm text-slate-700 leading-relaxed">
-            Explore the articles above for step-by-step cost breakdowns, architecture comparisons, and implementation checklists, or review our transparent <Link href="/plans" className="text-[#0055DA] underline font-semibold">one-time pricing plans</Link> and <Link href={category.relatedServiceHref} className="text-[#0055DA] underline font-semibold">{category.name} service page</Link> when you are ready to scope your project.
+            Explore the articles above for step-by-step cost breakdowns, architecture comparisons, and implementation checklists, or review our transparent <Link href="/plans/web-development" className="text-[#0055DA] underline font-semibold">one-time pricing plans</Link> and <Link href={category.relatedServiceHref} className="text-[#0055DA] underline font-semibold">{category.name} service page</Link> when you are ready to scope your project.
           </p>
         </div>
       </section>

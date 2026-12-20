@@ -32,14 +32,59 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "v2labsglobal.com" }],
+        destination: "https://www.v2labsglobal.com/:path*",
+        statusCode: 301,
+      },
+      {
+        source: "/:path*",
+        has: [
+          { type: "host", value: "www.v2labsglobal.com" },
+          { type: "header", key: "x-forwarded-proto", value: "http" },
+        ],
+        destination: "https://www.v2labsglobal.com/:path*",
+        statusCode: 301,
+      },
+      {
         source: "/plan",
-        destination: "/plans",
-        permanent: true,
+        destination: "/plans/web-development",
+        statusCode: 301,
+      },
+      {
+        source: "/plans",
+        destination: "/plans/web-development",
+        statusCode: 301,
       },
       {
         source: "/locations/mira-road",
         destination: "/locations/mira-bhayandar",
-        permanent: true,
+        statusCode: 301,
+      },
+      {
+        source: "/services/web-platform",
+        destination: "/services/web-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/web-development/custom-website",
+        destination: "/services/website-development",
+        statusCode: 301,
+      },
+      {
+        source: "/services/shopify-development",
+        destination: "/services/web-development/shopify",
+        statusCode: 301,
+      },
+      {
+        source: "/services/wordpress-development",
+        destination: "/services/web-development/wordpress",
+        statusCode: 301,
+      },
+      {
+        source: "/services/ecommerce-development",
+        destination: "/services/web-development/ecommerce",
+        statusCode: 301,
       },
     ];
   },

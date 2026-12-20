@@ -21,7 +21,7 @@ const SERVICES: ServiceItem[] = [
   {
     title: "Website Development",
     subtitle: "Sub-second Next.js, React & SEO builds",
-    href: "/services/web-development/custom-website",
+    href: "/services/website-development",
     image: "/images/services/card-website.jpg",
     alt: "Modern custom website UI design showcase in a browser window for V2 Labs Global website development",
     tag: "Web",
@@ -412,7 +412,7 @@ export default function ServicesFanCarousel() {
         >
           {[
             { label: "Explore Website Development", href: "/services/website-development" },
-            { label: "View E-Commerce Development", href: "/services/ecommerce-development" },
+            { label: "View E-Commerce Development", href: "/services/web-development/ecommerce" },
             { label: "Discover AI Automation Services", href: "/services/ai-automation" },
             { label: "Explore Custom ERP Solutions", href: "/services/erp-development" },
             { label: "See Custom CRM Services", href: "/services/crm-development" },

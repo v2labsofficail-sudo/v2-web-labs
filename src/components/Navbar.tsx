@@ -340,7 +340,7 @@ export default function Navbar() {
 
               {/* Plans */}
               <Link
-                href="/plans"
+                href="/plans/web-development"
                 onClick={() => setIsMenuOpen(false)}
                 className={`text-[1.45rem] sm:text-[1.85rem] lg:text-[2rem] font-bold tracking-tight leading-snug transition-colors ${
                   pathname.startsWith("/plans")

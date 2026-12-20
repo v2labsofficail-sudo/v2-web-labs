@@ -6,13 +6,13 @@ import type { BlogPost } from "@/lib/blog-data";
 const categoryCtaConfig = {
   "ai-automation": {
     serviceHref: "/services/ai-automation",
-    planHref: "/plans",
+    planHref: "/plans/web-development",
     title: "AI Solutions & Workflow Automation",
     description: "Integrate custom autonomous LLM agents and semantic automation pipelines into your business operations.",
     btnText: "Explore AI Solutions",
   },
   "web-development": {
-    serviceHref: "/services/web-platform",
+    serviceHref: "/services/web-development",
     planHref: "/plans/web-development",
     title: "High-Performance Next.js Web Development",
     description: "Launch a conversion-focused, lightning-fast web experience built on modern Next.js capabilities.",
@@ -34,7 +34,7 @@ const categoryCtaConfig = {
   },
   "digital-marketing": {
     serviceHref: "/services/digital-marketing",
-    planHref: "/plans",
+    planHref: "/plans/web-development",
     title: "Enterprise SEO, GEO & Performance Search Strategy",
     description: "Secure placement in both traditional search rankings and generative engine summaries.",
     btnText: "Explore Growth Services",

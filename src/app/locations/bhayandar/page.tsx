@@ -13,7 +13,7 @@ export default function BhayandarPage() {
     {
       title: "Web Development & Design",
       desc: "We custom-code static websites and dynamic portals using React 19, TypeScript, and Next.js. Every build features 100/100 Lighthouse performance and responsive layouts optimized for SEO.",
-      link: "/services/web-platform",
+      link: "/services/web-development",
       anchorText: "Web Platform Development"
     },
     {

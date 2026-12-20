@@ -77,7 +77,7 @@ export default function WebPlatformPage() {
                 name: "Custom Websites",
                 tag: "Next.js & React",
                 desc: "Sub-second custom websites engineered with modern React, clean SEO markup, and headless CMS speed.",
-                href: "/services/web-development/custom-website",
+                href: "/services/website-development",
               },
               {
                 name: "WordPress Development",

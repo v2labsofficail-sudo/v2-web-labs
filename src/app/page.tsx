@@ -64,7 +64,7 @@ export default function Home() {
         name: "E-Commerce Website Development",
         serviceType: "E-Commerce Development",
         provider: { "@id": `${siteConfig.url}/#professional-service` },
-        url: `${siteConfig.url}/services/ecommerce-development`,
+        url: `${siteConfig.url}/services/web-development/ecommerce`,
         areaServed: "Mumbai, India",
       },
       {

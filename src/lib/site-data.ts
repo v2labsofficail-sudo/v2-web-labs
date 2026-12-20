@@ -30,7 +30,7 @@ export const serviceItems: ServiceItem[] = [
     subServices: [
       {
         name: "Custom Websites",
-        href: "/services/web-development/custom-website",
+        href: "/services/website-development",
         desc: "Next.js & React speed builds",
       },
       {
@@ -146,7 +146,7 @@ export const blogCategories: BlogCategory[] = [
     introParagraphs: [
       "Modern web development balances sub-second Core Web Vitals, clean technical SEO, and maintainable full-stack architecture. Here we publish engineering comparisons across Next.js App Router, React, WordPress, Shopify, and headless commerce—helping founders choose the right stack before committing budget.",
     ],
-    relatedServiceHref: "/services/web-platform",
+    relatedServiceHref: "/services/web-development",
   },
   {
     slug: "branding",
