@@ -760,6 +760,31 @@ export const blogPosts: BlogPost[] = [
 
       <h2>Making the Decision</h2>
       <p>If your operations are generic and your team is small (less than 10 people), SaaS remains a solid option. However, if you have proprietary workflows, require data sovereignty, or have a scaling team, building a custom platform is an investment that pays for itself within 12 to 18 months, all while building a proprietary enterprise asset.</p>
+
+      <h2>Who Custom ERP Is Best Suited For</h2>
+      <p>Custom ERP builds deliver the strongest return for manufacturing plants tracking multi-stage Bill of Materials (BOM), multi-warehouse distributors reconciling GST and Tally Prime ledgers, and service firms outgrowing disconnected spreadsheets. When off-the-shelf platforms force staff into manual workarounds or charge steep per-user renewals, bespoke software turns an ongoing operating expense into a company-owned asset.</p>
+
+      <h2>Phased Implementation Process &amp; Recommended Tech Stack</h2>
+      <p>Rather than attempting a risky big-bang rollout, V2 Labs Global ships custom ERPs in clean phases using a production-tested stack: <strong>Next.js and React</strong> for fast role-based dashboards, <strong>Node.js / TypeScript</strong> APIs, <strong>PostgreSQL</strong> with strict relational schemas and audit logs, <strong>Redis</strong> for background sync queues, and private AWS or VPS hosting.</p>
+      <ul>
+        <li><strong>Phase 1 — Core Operations (Weeks 1–6):</strong> Inventory tracking, purchase orders, GST invoicing, and role-based logins.</li>
+        <li><strong>Phase 2 — Integrations &amp; Automation (Weeks 7–12):</strong> Tally Prime sync, barcode/QR workflows, WhatsApp alerts, and executive analytics.</li>
+      </ul>
+
+      <h2>Transparent Pricing Logic &amp; Proof Points</h2>
+      <p>Starter Essential ERP deployments begin at <strong>₹15,000 one-time</strong> for foundational CRM, staff attendance, and billing dashboards, while Professional ERP suites start at <strong>₹35,000 one-time</strong>. Larger multi-branch manufacturing ERPs are scoped as fixed milestone builds after a technical workflow audit—so you never pay per-seat subscription taxes. <strong>Benchmark:</strong> [CLIENT RESULT: e.g., hours saved weekly on stock reconciliation and 3-year SaaS subscription cost avoided].</p>
+
+      <h2>Hidden Costs to Check Before Signing Another SaaS Renewal</h2>
+      <p>When comparing a custom ERP build against off-the-shelf cloud subscriptions, founders often overlook three hidden recurring charges: mandatory tier upgrades just to unlock API webhooks or custom roles, paid third-party connectors required for Indian GST e-invoicing and Tally Prime sync, and annual per-seat price increases applied to every new hire. Reviewing these line items over a 24- to 36-month horizon usually clarifies when owning bespoke software pays for itself.</p>
+
+      <h2>Practical 4-Step SaaS-to-Custom ERP Migration Checklist</h2>
+      <p>Moving off spreadsheets or an overpriced SaaS subscription does not require halting daily operations. Follow a structured cutover plan so your finance, warehouse, and sales staff adopt the custom portal smoothly:</p>
+      <ol>
+        <li><strong>Audit Core Workflows &amp; Cut Vanity Features:</strong> List the exact 15–20 daily screens your staff actually open (quotations, GRNs, dispatch challans, GST bills) and skip unused SaaS clutter.</li>
+        <li><strong>Normalize Master Data Before Import:</strong> Clean duplicate SKU codes, HSN/SAC tax slabs, vendor GSTINs, and opening stock balances in CSV/PostgreSQL before go-live.</li>
+        <li><strong>Run a 10-Day Parallel Check With Tally Sync:</strong> Validate purchase orders and GST tax totals against your accounting ledger during live staging before retiring legacy spreadsheets.</li>
+        <li><strong>Train by Role &amp; Enforce Audit Logs:</strong> Issue granular role permissions for sales reps, warehouse operators, and managers so data accountability improves from day one.</li>
+      </ol>
     `,
     faqs: [
       {
@@ -769,6 +794,18 @@ export const blogPosts: BlogPost[] = [
       {
         question: "Can custom systems integrate with HubSpot or other tools?",
         answer: "Absolutely. We build custom API sync bridges to exchange real-time data between your custom database and legacy software."
+      },
+      {
+        question: "How much does a custom ERP cost compared to SaaS ERP?",
+        answer: "Custom Essential ERP starts at ₹15,000 one-time and Professional ERP at ₹35,000 one-time, while multi-module SME ERPs are quoted as fixed milestone builds with zero ongoing per-user fees."
+      },
+      {
+        question: "Can a custom ERP sync with Tally Prime and Indian GST portals?",
+        answer: "Yes. We build native bi-directional Tally synchronization, GST e-invoicing, and e-way bill integrations directly into your ERP workflow."
+      },
+      {
+        question: "Who owns the source code and business data?",
+        answer: "You retain 100% ownership of the source code, PostgreSQL database, and cloud deployment upon project completion."
       }
     ]
   },

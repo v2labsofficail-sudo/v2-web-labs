@@ -1,9 +1,17 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import type { BlogPost } from "@/lib/blog-data";
+import SpriteIcon from "@/components/SpriteIcon";
+
+export type BlogCardPost = {
+  slug: string;
+  categorySlug: string;
+  title: string;
+  date: string;
+  coverImage?: string;
+  coverAlt?: string;
+};
 
 type BlogCardProps = {
-  post: BlogPost;
+  post: BlogCardPost;
 };
 
 export default function BlogCard({ post }: BlogCardProps) {
@@ -37,10 +45,9 @@ export default function BlogCard({ post }: BlogCardProps) {
           className="inline-flex items-center gap-1.5 font-medium text-slate-900 transition-colors group-hover:text-[#0055DA]"
         >
           <span>Read More</span>
-          <ArrowUpRight
-            className="h-3.5 w-3.5 text-[#0055DA] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            strokeWidth={1.75}
-            aria-hidden="true"
+          <SpriteIcon
+            id="arrow-right"
+            className="h-3.5 w-3.5 text-[#0055DA] transition-transform duration-200 group-hover:translate-x-0.5"
           />
         </Link>
       </div>

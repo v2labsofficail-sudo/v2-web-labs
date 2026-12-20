@@ -122,6 +122,7 @@ export type BlogCategory = {
   slug: string;
   name: string;
   description: string;
+  introParagraphs?: string[];
   relatedServiceHref: string;
 };
 
@@ -131,6 +132,10 @@ export const blogCategories: BlogCategory[] = [
     name: "AI Automation",
     description:
       "Guides on AI agents, LLM workflows, automation systems, and practical operations use cases.",
+    introParagraphs: [
+      "Practical AI automation helps growing businesses replace manual copy-paste tasks, slow lead follow-ups, and fragmented data entry with reliable software workflows. In this category, our engineers break down real-world implementations across WhatsApp Business lead qualification, invoice and document parsing, Retrieval-Augmented Generation (RAG) knowledge bases, and CRM/ERP synchronization.",
+      "Every guide focuses on measurable business ROI rather than hype: how to pick between deterministic automation webhooks and LLM agents, protect sensitive customer records inside private API endpoints, estimate one-time implementation scope, and integrate AI safely into Next.js, Node.js, PostgreSQL, and HubSpot or Tally workflows. Explore our step-by-step playbooks below or review our AI automation engineering service to scope a workflow for your team.",
+    ],
     relatedServiceHref: "/services/ai-automation",
   },
   {
@@ -138,6 +143,9 @@ export const blogCategories: BlogCategory[] = [
     name: "Web Development",
     description:
       "Technical posts on Next.js, platform architecture, performance engineering, and conversion-focused builds.",
+    introParagraphs: [
+      "Modern web development balances sub-second Core Web Vitals, clean technical SEO, and maintainable full-stack architecture. Here we publish engineering comparisons across Next.js App Router, React, WordPress, Shopify, and headless commerce—helping founders choose the right stack before committing budget.",
+    ],
     relatedServiceHref: "/services/web-platform",
   },
   {
@@ -145,6 +153,9 @@ export const blogCategories: BlogCategory[] = [
     name: "Branding",
     description:
       "Articles about identity systems, UX foundations, design systems, and product storytelling.",
+    introParagraphs: [
+      "Strong digital products pair clear positioning with cohesive UI/UX design systems. Explore practical guides on visual identity, conversion-focused landing layouts, and design-to-code handoffs for startups and D2C brands.",
+    ],
     relatedServiceHref: "/services/ui-ux-brand",
   },
   {
@@ -152,6 +163,9 @@ export const blogCategories: BlogCategory[] = [
     name: "ERP CRM",
     description:
       "Content focused on internal software, operations visibility, connected data, and business automation.",
+    introParagraphs: [
+      "Growing manufacturers, wholesalers, and service businesses eventually hit the limits of spreadsheets and per-seat SaaS subscriptions. These articles break down custom ERP and CRM architecture, Tally/GST compliance automation, and 3-year total cost of ownership comparisons.",
+    ],
     relatedServiceHref: "/services/erp-crm",
   },
   {
@@ -159,6 +173,9 @@ export const blogCategories: BlogCategory[] = [
     name: "Digital Marketing",
     description:
       "Posts on SEO, conversion paths, content strategy, campaign landing pages, and growth loops.",
+    introParagraphs: [
+      "Search visibility and paid acquisition work best when technical SEO, structured schema, and conversion tracking are aligned. Read our field notes on organic ranking architecture, Generative Engine Optimization (GEO), and measurable lead-generation funnels.",
+    ],
     relatedServiceHref: "/services/digital-marketing",
   },
 ];

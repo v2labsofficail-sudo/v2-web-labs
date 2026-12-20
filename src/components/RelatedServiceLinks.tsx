@@ -1,16 +1,7 @@
+"use client";
+
 import Link from "next/link";
 import { serviceItems } from "@/lib/site-data";
-import SpriteIcon from "@/components/SpriteIcon";
-
-const iconMap: Record<string, string> = {
-  "web-platform": "globe",
-  "ai-automation": "bolt",
-  "ui-ux-brand": "layers",
-  "erp-crm": "database",
-  "saas-product": "grid",
-  "video-motion": "monitor",
-  "digital-marketing": "chart",
-};
 
 type RelatedServiceLinksProps = {
   currentSlug?: string;
@@ -21,70 +12,28 @@ type RelatedServiceLinksProps = {
 export default function RelatedServiceLinks({
   currentSlug,
   heading = "Explore related services",
-  description = "Strengthen internal linking between commercial pages so visitors and search engines can move through the service cluster naturally.",
+  description = "Move across our web, software, AI, and growth engineering tracks.",
 }: RelatedServiceLinksProps) {
   const items = serviceItems.filter((service) => service.slug !== currentSlug);
 
   return (
-    <section className="mt-16 rounded-[28px] border border-slate-200/70 bg-white p-6 sm:p-8 shadow-sm">
-      <p className="text-[0.72rem] font-extrabold uppercase tracking-[0.18em] text-[#111111]">
-        Related links
-      </p>
-      <h2 className="mt-3 text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
-        {heading}
-      </h2>
-      <p className="mt-3 max-w-3xl text-[#111111] leading-7">{description}</p>
-      <div className="mt-6 flex flex-wrap gap-3">
-        <Link
-          href="/"
-          className="inline-flex items-center rounded-full border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-[#111111] hover:text-[#111111]"
-        >
-          V2 Labs Global Home
-        </Link>
-        <Link
-          href="/services"
-          className="inline-flex items-center rounded-full bg-slate-900 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#111111]"
-        >
-          All services
-        </Link>
-        <Link
-          href="/blog"
-          className="inline-flex items-center rounded-full border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-[#111111] hover:text-[#111111]"
-        >
-          Blog hub
-        </Link>
-        <Link
-          href="/contact"
-          className="inline-flex items-center rounded-full border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-[#111111] hover:text-[#111111]"
-        >
-          Contact sales
-        </Link>
+    <section className="mt-14 v2-card">
+      <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0055DA]">Related Services</p>
+      <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-900">{heading}</h2>
+      <p className="mt-2 max-w-3xl text-sm text-slate-700 leading-relaxed">{description}</p>
+      <div className="mt-5 flex flex-wrap gap-2.5 text-sm font-bold">
+        <Link href="/" className="rounded-full border border-slate-200 px-4 py-2 text-slate-700 hover:border-slate-900">Home</Link>
+        <Link href="/services" className="rounded-full bg-slate-900 px-4 py-2 text-white hover:bg-[#0055DA]">All Services</Link>
+        <Link href="/plans" className="rounded-full border border-slate-200 px-4 py-2 text-slate-700 hover:border-slate-900">Pricing Plans</Link>
+        <Link href="/contact" className="rounded-full border border-slate-200 px-4 py-2 text-slate-700 hover:border-slate-900">Contact Sales</Link>
       </div>
-      <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-        {items.map((service) => {
-          const iconId = iconMap[service.slug] || "pulse";
-          return (
-            <Link
-              key={service.slug}
-              href={service.href}
-              className="rounded-2xl border border-slate-200 px-5 py-4 transition hover:border-[#111111] hover:bg-[#111111]/[0.03] group flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-6 h-6 rounded bg-[#111111]/5 flex items-center justify-center text-slate-800 group-hover:bg-[#111111] group-hover:text-white transition-all duration-200 shrink-0">
-                    <SpriteIcon id={iconId} className="w-3.5 h-3.5" />
-                  </div>
-                  <div className="text-sm font-black text-slate-900 group-hover:text-[#111111] transition-colors">
-                    {service.navLabel}
-                  </div>
-                </div>
-                <div className="text-sm leading-6 text-[#111111] line-clamp-2">
-                  {service.summary}
-                </div>
-              </div>
-            </Link>
-          );
-        })}
+      <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        {items.map((service) => (
+          <Link key={service.slug} href={service.href} className="v2-card-sm hover:border-[#0055DA]/40 transition-colors">
+            <div className="text-sm font-black text-slate-900">{service.navLabel}</div>
+            <div className="text-xs text-slate-600 mt-1">{service.summary}</div>
+          </Link>
+        ))}
       </div>
     </section>
   );

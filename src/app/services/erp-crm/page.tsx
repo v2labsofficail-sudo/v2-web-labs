@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -547,6 +549,33 @@ export default function ErpCrmPage() {
               <Link href="/contact" className="text-xs font-bold text-[#0055DA] hover:underline">
                 Consult on Distribution Architecture &rarr;
               </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* WHO IT'S FOR & PRICING LOGIC */}
+        <section id="pricing-logic" className="mb-20 md:mb-28 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="p-8 rounded-3xl border border-slate-200 bg-white shadow-sm">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-950 mb-3">Who Custom ERP &amp; CRM Is Built For</h2>
+            <p className="text-sm text-slate-700 leading-relaxed mb-4">
+              Custom ERP and CRM software is built for founders, plant managers, and operations heads whose teams have outgrown Excel sheets or are frustrated by compounding per-seat SaaS renewals.
+            </p>
+            <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-slate-700">
+              <li><strong>Manufacturing &amp; Trading SMEs:</strong> Teams tracking multi-godown stock, raw material BOM, vendor POs, and GST/Tally billing.</li>
+              <li><strong>High-Velocity Sales Teams:</strong> Agencies, clinics, and real estate teams routing Meta, Google, and WhatsApp leads automatically.</li>
+              <li><strong>Multi-Branch Operators:</strong> Companies needing role-based approvals, staff attendance, and unified executive reporting without seat limits.</li>
+            </ul>
+          </div>
+
+          <div className="p-8 rounded-3xl border border-slate-200 bg-white shadow-sm">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-950 mb-3">Fixed One-Time Pricing &amp; Proof Points</h2>
+            <p className="text-sm text-slate-700 leading-relaxed mb-4">
+              We build on fixed milestone pricing so your software budget stays predictable. Starting packages include Essential ERP (₹15,000 one-time) and Professional ERP (₹35,000 one-time), while multi-branch enterprise systems are scoped after a technical workflow audit.
+            </p>
+            <div className="space-y-2 text-xs sm:text-sm text-slate-700 bg-slate-50 border border-slate-200/70 rounded-2xl p-4">
+              <p><strong>Operational Time Saved:</strong> [CLIENT RESULT: e.g., weekly staff hours saved after automating stock &amp; invoice sync]</p>
+              <p><strong>License Fee Savings:</strong> [CLIENT RESULT: e.g., 3-year SaaS subscription cost avoided for a growing sales/ops team]</p>
+              <p><strong>Full Ownership:</strong> Complete source code, PostgreSQL schema, and private cloud setup handed over at launch.</p>
             </div>
           </div>
         </section>

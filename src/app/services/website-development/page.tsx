@@ -8,6 +8,47 @@ export default function WebsiteDevelopmentPage() {
       h1="Custom Website Development Company in Mumbai"
       subtitle="Engineered with Next.js, React & TypeScript for sub-second page speed, flawless responsive layouts, and organic search engine dominance."
       intro="At V2 Labs Global, we design and build bespoke business websites that combine modern aesthetics with high-velocity web engineering. Based in Mira Bhayandar, we help small businesses, established enterprises, and growing startups across Mumbai and Maharashtra transform their web presence into high-converting revenue drivers."
+      whoItsFor={{
+        summary: "Our custom website development service is built for organizations that treat their website as a primary lead-generation and credibility asset rather than an online brochure.",
+        audiences: [
+          {
+            title: "B2B Companies & Service Firms",
+            desc: "Consultancies, manufacturers, clinics, and agencies needing fast service pages, structured local SEO, and clean inquiry capture.",
+          },
+          {
+            title: "Startups & SaaS Founders",
+            desc: "Product teams launching high-converting marketing sites, documentation hubs, and interactive product demos on Next.js.",
+          },
+          {
+            title: "Brands Replacing Slow Templates",
+            desc: "Businesses migrating away from bloated page builders or fragile legacy sites toward sub-second React and TypeScript codebases.",
+          },
+        ],
+      }}
+      pricingLogic={{
+        summary: "Every website is delivered on fixed, one-time project pricing agreed in writing before engineering begins—with zero ongoing agency lock-in.",
+        factors: [
+          "Page count and layout complexity: from 3-page launch sites to 10+ page custom service architectures.",
+          "CMS and content model: static TypeScript routes versus headless WordPress, Sanity, or Strapi editing workflows.",
+          "Custom integrations: CRM webhooks, WhatsApp routing, booking calendars, or multi-language localization.",
+          "Migration scope: preserving existing ranking URLs with 301 redirect maps and structured JSON-LD schema.",
+        ],
+        startingNote: "Website packages start at ₹2,999 one-time for Starter landing sites, ₹7,999 for Business sites (up to 7 pages), and ₹14,999 for custom multi-page builds.",
+      }}
+      proofPoints={[
+        {
+          label: "Organic Lead Growth",
+          detail: "[CLIENT RESULT: e.g., percentage lift in qualified contact form and WhatsApp inquiries after relaunching on Next.js]",
+        },
+        {
+          label: "Mobile Speed & Vitals",
+          detail: "[CLIENT RESULT: e.g., reduction in mobile Largest Contentful Paint and bounce rate following template cleanup]",
+        },
+        {
+          label: "Full Asset Handover",
+          detail: "Complete Git source code, Figma design files, and search-ready metadata transferred directly to your ownership.",
+        },
+      ]}
       capabilities={[
         {
           title: "Next.js & React Engineering",
@@ -82,6 +123,14 @@ export default function WebsiteDevelopmentPage() {
         {
           question: "How long does a custom business website take to build?",
           answer: "Standard business websites typically launch within 2 to 4 weeks. Complex enterprise web platforms with custom databases and API integrations take 4 to 8 weeks."
+        },
+        {
+          question: "Do I own the website source code and domain after launch?",
+          answer: "Yes. You retain 100% ownership of your code repository, design assets, domain, and hosting account with zero recurring platform fees to V2 Labs Global."
+        },
+        {
+          question: "Are technical SEO and GA4 conversion tracking included?",
+          answer: "Yes. Every custom website includes semantic HTML headings, unique title and meta descriptions, XML sitemap generation, JSON-LD schema, and GA4/GTM event wiring."
         }
       ]}
       currentSlug="website-development"

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import RelatedServiceLinks from "@/components/RelatedServiceLinks";
 import AlternatingText from "@/components/AlternatingText";
@@ -223,6 +225,54 @@ export default function WebPlatformPage() {
           </div>
         </section>
 
+        {/* WHO IT'S FOR, PROCESS, PRICING LOGIC & PROOF POINTS */}
+        <section className="mb-16 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="p-7 rounded-3xl bg-white border border-slate-200/80 shadow-sm">
+            <h2 className="text-xl font-black text-slate-950 mb-3">Who Our Web Development Service Is For</h2>
+            <p className="text-sm text-slate-700 leading-relaxed mb-4">
+              We partner with Indian SMEs, funded startups, D2C brands, and international companies that need fast, search-ready web platforms without recurring agency retainers. Whether you need a corporate website, a custom Next.js portal, a WordPress CMS, or a Shopify storefront, our engineers build clean code you own outright.
+            </p>
+            <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-slate-700">
+              <li><strong>Growing B2B &amp; Service Brands:</strong> Lead-generation websites structured for Google Search, local Mumbai visibility, and fast inquiry routing.</li>
+              <li><strong>D2C &amp; E-Commerce Sellers:</strong> High-converting Shopify 2.0 and headless Next.js stores with UPI, Razorpay, and Shiprocket sync.</li>
+              <li><strong>Product &amp; Operations Teams:</strong> Custom dashboards, customer portals, and API-connected web applications.</li>
+            </ul>
+          </div>
+
+          <div className="p-7 rounded-3xl bg-white border border-slate-200/80 shadow-sm">
+            <h2 className="text-xl font-black text-slate-950 mb-3">Fixed One-Time Pricing Logic</h2>
+            <p className="text-sm text-slate-700 leading-relaxed mb-4">
+              Every project is quoted as a fixed one-time milestone fee agreed in writing before development starts. You never pay mandatory monthly software licensing fees to V2 Labs Global.
+            </p>
+            <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-slate-700 mb-4">
+              <li><strong>Starter Websites (from ₹2,999 one-time):</strong> Clean 1–3 page responsive landing sites with SSL, mobile speed, and WhatsApp/form capture.</li>
+              <li><strong>Business Websites (from ₹7,999 one-time):</strong> Up to 7 custom pages, SEO-ready architecture, Google Analytics, and WordPress or Next.js delivery.</li>
+              <li><strong>Custom Web Platforms (from ₹14,999 one-time):</strong> Custom UI/UX systems, CMS/blog engines, schema markup, and headless API integrations.</li>
+            </ul>
+            <p className="text-xs font-semibold text-slate-800 bg-slate-50 border border-slate-200/70 rounded-xl px-4 py-2.5">
+              Proof Points: [CLIENT RESULT: e.g., Core Web Vitals score lift and organic inquiry growth post-launch] • 100% Git repository &amp; asset ownership transferred on completion.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-16 relative z-10 p-7 rounded-3xl bg-white border border-slate-200/80 shadow-sm">
+          <h2 className="text-xl font-black text-slate-950 mb-4">Our 5-Stage Web Delivery Process</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 text-xs">
+            {[
+              { step: "01 Discovery", desc: "Audit existing pages, search rankings, conversion goals, and integration scope." },
+              { step: "02 Architecture", desc: "Plan URL structure, Figma wireframes, and Next.js / WordPress / Shopify stack." },
+              { step: "03 Engineering", desc: "Build responsive UI, semantic HTML, JSON-LD schema, and clean API endpoints." },
+              { step: "04 QA & Speed", desc: "Verify mobile Core Web Vitals, accessibility, 301 redirects, and form tracking." },
+              { step: "05 Launch", desc: "Deploy to Vercel or private VPS, submit sitemap, and hand over full source code." },
+            ].map((item) => (
+              <div key={item.step} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <h3 className="font-black text-[#0055DA] mb-1.5">{item.step}</h3>
+                <p className="text-slate-700 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* FAQ Section */}
         <FaqSection items={[
           {
@@ -231,7 +281,7 @@ export default function WebPlatformPage() {
           },
           {
             question: "Will my website be mobile-friendly and search engine optimized?",
-            answer: "Yes, every platform we deploy is custom-coded using semantic HTML5, lazy loading, lightweight styling sheets, and responsive flex grid containers. This ensures 100/100 Lighthouse performance and flawless mobile renders.",
+            answer: "Yes, every platform we deploy is custom-coded using semantic HTML5, lazy loading, lightweight styling sheets, and responsive flex grid containers. This ensures top Lighthouse performance and clean mobile rendering.",
           },
           {
             question: "Do you provide headless e-commerce development?",
@@ -240,6 +290,14 @@ export default function WebPlatformPage() {
           {
             question: "Can you migrate a legacy website to a modern tech stack?",
             answer: "Absolutely. We migrate legacy WordPress, PHP, or React sites to Next.js while preserving indexing value using proper 301 redirection maps and canonical headers alignment.",
+          },
+          {
+            question: "How is web development pricing structured at V2 Labs Global?",
+            answer: "Projects are priced as fixed one-time fees based on page count, platform (Next.js, WordPress, or Shopify), and custom integrations—starting from ₹2,999 for Starter sites and ₹7,999 for Business sites.",
+          },
+          {
+            question: "Do we own the source code and hosting after launch?",
+            answer: "Yes. Full source code, Figma design files, and deployment configurations belong to you on final payment, with zero recurring agency lock-in.",
           },
         ]} />
 

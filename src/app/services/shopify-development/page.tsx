@@ -8,6 +8,47 @@ export default function ShopifyDevelopmentPage() {
       h1="Shopify Website Development Services in Mumbai"
       subtitle="Bespoke Shopify 2.0 theme development, custom Liquid sections, ERP inventory integration, and checkout optimization that drives real revenue."
       intro="Selling online requires more than just an out-of-the-box template. Modern direct-to-consumer (D2C) brands and multi-channel retailers need high-speed storefronts, smooth mobile checkout funnels, and automated inventory logistics. V2 Labs Global delivers premier Shopify development in Mira Bhayandar and Mumbai, transforming storefronts into high-converting digital shopping engines."
+      whoItsFor={{
+        summary: "Our Shopify development track serves Indian and international retail brands that need fast mobile storefronts, clean Liquid 2.0 customization, and reliable backend fulfillment sync.",
+        audiences: [
+          {
+            title: "Launching D2C Brands",
+            desc: "Consumer brands launching their first curated catalog with UPI/Razorpay checkout, Shiprocket shipping, and WhatsApp order alerts.",
+          },
+          {
+            title: "Scaling Retail & Apparel Stores",
+            desc: "Growing merchants replacing heavy third-party apps with clean custom Liquid 2.0 sections to speed up mobile product pages.",
+          },
+          {
+            title: "Omnichannel & Wholesale Merchants",
+            desc: "Businesses connecting Shopify inventory and GST invoices directly with Tally, warehouse stock systems, or custom ERPs.",
+          },
+        ],
+      }}
+      pricingLogic={{
+        summary: "You pay a transparent one-time setup and engineering fee to V2 Labs Global—separate from Shopify's own monthly store plan and payment gateway transaction fees.",
+        factors: [
+          "Catalog size and variant structure: 20 starter SKUs versus 100+ SKUs or multi-option product configurators.",
+          "Theme depth: configuring a clean Shopify 2.0 storefront versus building bespoke Figma-to-Liquid sections and cart drawers.",
+          "Checkout & RTO controls: Razorpay/Cashfree setup, COD OTP verification, and courier tracking webhooks.",
+          "Backend automation: syncing orders, stock levels, and GST invoice PDFs with your ERP or accounting system.",
+        ],
+        startingNote: "E-Commerce Starter Store setups begin at ₹4,999 one-time (up to 20 products), Growth Stores at ₹9,999 (up to 105 products), and Enterprise Stores at ₹19,999.",
+      }}
+      proofPoints={[
+        {
+          label: "Mobile Storefront Speed",
+          detail: "[CLIENT RESULT: e.g., page load reduction and Core Web Vitals improvement after removing bloated Shopify apps]",
+        },
+        {
+          label: "Checkout & RTO Impact",
+          detail: "[CLIENT RESULT: e.g., conversion rate uplift or reduction in fake COD orders after OTP and checkout tuning]",
+        },
+        {
+          label: "Clean Theme Ownership",
+          detail: "Full ownership of custom Liquid 2.0 theme code, private app connectors, and store configuration.",
+        },
+      ]}
       capabilities={[
         {
           title: "Custom Shopify 2.0 Themes",
@@ -82,6 +123,14 @@ export default function ShopifyDevelopmentPage() {
         {
           question: "How do you improve Shopify page speed scores?",
           answer: "We audit and eliminate unused third-party JavaScript apps, optimize images with next-gen formats, implement lazy loading, and inline critical CSS to achieve top mobile page speed scores."
+        },
+        {
+          question: "How long does it take to launch a Shopify store?",
+          answer: "A Starter or Growth Shopify store typically launches in 1 to 2 weeks once product data and brand assets are ready. Custom Liquid 2.0 builds and ERP integrations take 3 to 5 weeks."
+        },
+        {
+          question: "Can you migrate our WooCommerce or custom store to Shopify without losing SEO?",
+          answer: "Yes. We migrate products, collections, customer records, and URL redirects (301 maps) alongside canonical tags and Product schema so your organic rankings stay intact."
         }
       ]}
       currentSlug="shopify-development"

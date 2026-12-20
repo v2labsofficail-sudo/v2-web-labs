@@ -428,15 +428,102 @@ export default function PlansClient({ activeTab }: { activeTab: string }) {
             </div>
           </div>
 
-          <div className="relative z-10 shrink-0">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-[#0055DA] hover:bg-[#0044B3] text-white rounded-full font-black text-xs uppercase tracking-widest transition-all duration-300 shadow-md shadow-[#0055DA]/20 hover:scale-[1.02]"
-            >
-              {currentMeta.ctaButton}
-              <SpriteIcon id="arrow-right" className="w-4 h-4" />
-            </Link>
+            <div className="relative z-10 shrink-0">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-[#0055DA] hover:bg-[#0044B3] text-white rounded-full font-black text-xs uppercase tracking-widest transition-all duration-300 shadow-md shadow-[#0055DA]/20 hover:scale-[1.02]"
+              >
+                {currentMeta.ctaButton}
+                <SpriteIcon id="arrow-right" className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-6 mt-14 space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="v2-card">
+            <h2 className="text-xl font-black text-slate-950 mb-3">
+              Who Our {currentMeta.tag} Plans Are Built For
+            </h2>
+            <p className="text-sm text-slate-700 leading-relaxed mb-3">
+              Every tier is structured for businesses in Mumbai, across India, and globally that prefer transparent fixed one-time project fees over unpredictable agency retainers.
+            </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+              <li><strong>Starter Tier:</strong> Ideal for first-time launches needing fast turnaround, clean mobile UX, and instant WhatsApp or checkout capture.</li>
+              <li><strong>Growth / Business Tier:</strong> Built for growing teams focused on SEO speed, richer catalog or CMS workflows, and higher conversion rates.</li>
+              <li><strong>Enterprise / Premium Tier:</strong> Tailored for multi-category catalogs, custom ERP/Tally sync, GST invoicing, and dedicated engineering SLAs.</li>
+            </ul>
+          </div>
+
+          <div className="v2-card">
+            <h2 className="text-xl font-black text-slate-950 mb-3">
+              How One-Time Pricing &amp; Delivery Works
+            </h2>
+            <p className="text-sm text-slate-700 leading-relaxed mb-3">
+              Listed prices cover design, engineering, technical SEO baseline, and launch support as a single fixed project fee. Domain registration, third-party hosting, or Shopify/SaaS platform subscriptions remain directly in your account.
+            </p>
+            <p className="text-xs sm:text-sm text-slate-700 v2-card-sm leading-relaxed">
+              <strong>Delivery &amp; Proof Points:</strong> 5-stage sprint process (Discovery, UI/UX, Build, QA &amp; Tracking, Handover) with [CLIENT RESULT: e.g., page load speed &amp; conversion improvement]. Full source code and store assets transfer to you upon completion.
+            </p>
+          </div>
+        </div>
+
+        <div className="v2-card">
+          <h2 className="text-xl font-black text-slate-950 mb-4">
+            {currentMeta.tag} Pricing &amp; Scope FAQs
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            {[
+              {
+                q: "Are there any recurring monthly fees payable to V2 Labs Global?",
+                a: "No. All plans listed here are fixed one-time project fees. Optional post-launch maintenance retainers are strictly opt-in.",
+              },
+              {
+                q: "What tech stack is used across your packages?",
+                a: "Depending on the plan, we build with Next.js, React, TypeScript, Tailwind CSS, Shopify 2.0 Liquid, WordPress/WooCommerce, and PostgreSQL.",
+              },
+              {
+                q: "Can we upgrade from Starter to Growth or Enterprise later?",
+                a: "Yes. Because you own the codebase and store configuration, you can expand pages, SKU limits, or ERP/CRM integrations anytime.",
+              },
+              {
+                q: "Are GST and payment gateway integrations included?",
+                a: "Yes. E-Commerce and ERP tiers support Razorpay, Cashfree, UPI, Shiprocket logistics, and automated GST tax invoicing.",
+              },
+              {
+                q: "How do we start once we pick a plan?",
+                a: "Select your plan button to open our scoped inquiry form or message us on WhatsApp (+91 70218 27910) for a fixed milestone timeline.",
+              },
+              {
+                q: "Do you work with international clients outside India?",
+                a: "Yes. We quote international projects in USD, EUR, GBP, or AED with fixed milestone scopes, NDAs on request, and full source-code handover.",
+              },
+            ].map((faq) => (
+              <div key={faq.q} className="v2-card-sm">
+                <h3 className="font-bold text-slate-950 mb-1">{faq.q}</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="v2-card">
+          <h2 className="text-xl font-black text-slate-950 mb-3">
+            Choosing the Right {currentMeta.tag} Architecture &amp; Tech Stack
+          </h2>
+          <p className="text-sm text-slate-700 leading-relaxed mb-3">
+            Selecting the wrong platform early leads to expensive rebuilds six months later. Our engineers match the stack directly to your catalog size, team workflow, and 24-month growth targets: Next.js 16 and React 19 for sub-second Core Web Vitals and SEO authority, Shopify 2.0 Liquid for rapid D2C merchandising and checkout conversion, WordPress and WooCommerce for editorial-heavy teams, and Node.js with PostgreSQL for custom portals, GST invoicing, and real-time ERP inventory synchronization.
+          </p>
+          <p className="text-sm text-slate-700 leading-relaxed mb-3">
+            Every package includes mobile-first QA testing, clean semantic HTML, SSL encryption, Google Analytics 4 conversion event tracking, and direct engineering handover. If your requirements span multiple categories—such as combining a Shopify store with a custom ERP inventory module or AI WhatsApp lead bot—let us know during scoping so we can combine deliverables into a single fixed milestone quote.
+          </p>
+          <p className="text-sm text-slate-700 leading-relaxed mb-3">
+            Whether you are launching your first online catalog with our ₹4,999 E-Commerce Starter Store or scaling multi-warehouse B2B and D2C fulfillment on our ₹19,999 Enterprise Store tier, our Mumbai team delivers production-tested checkout flows, clean URL architecture, fast mobile product filtering, and verified transactional emails ready for paid and organic traffic from day one.
+          </p>
+          <p className="text-sm text-slate-700 leading-relaxed">
+            Every store handover also includes admin video walkthroughs, product upload CSV templates, shipping zone configuration, GST tax slab setup, clean sitemaps, and post-launch QA verification across desktop and mobile browsers—ensuring your operations team can manage daily orders, refunds, and inventory updates confidently without ongoing developer dependency or surprise retainer fees.
+          </p>
         </div>
       </section>
     </div>

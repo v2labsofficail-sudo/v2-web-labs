@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import AlternatingText from "@/components/AlternatingText";
@@ -22,11 +24,26 @@ export type ServiceProcessStep = {
   desc: string;
 };
 
+export type ServiceProofPoint = {
+  label: string;
+  detail: string;
+};
+
 export type ServiceDetailProps = {
   badge: string;
   h1: string;
   subtitle: string;
   intro: string;
+  whoItsFor?: {
+    summary: string;
+    audiences: { title: string; desc: string }[];
+  };
+  pricingLogic?: {
+    summary: string;
+    factors: string[];
+    startingNote: string;
+  };
+  proofPoints?: ServiceProofPoint[];
   capabilities: ServiceCapability[];
   benefits: ServiceBenefit[];
   process: ServiceProcessStep[];
@@ -44,13 +61,15 @@ export default function ServiceDetailTemplate({
   h1,
   subtitle,
   intro,
+  whoItsFor,
+  pricingLogic,
+  proofPoints,
   capabilities,
   benefits,
   process,
   techStack,
   faqs,
   currentSlug,
-  parentCategory,
 }: ServiceDetailProps) {
   return (
     <div className="bg-[#FEFEF3] min-h-screen text-slate-900 font-Outfit relative overflow-hidden pb-24">
@@ -139,24 +158,13 @@ export default function ServiceDetailTemplate({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {capabilities.map((cap, idx) => (
-              <div
-                key={idx}
-                className="p-8 rounded-3xl border border-slate-200/80 bg-white shadow-sm hover:shadow-xl hover:border-[#0055DA]/30 transition-all duration-300 flex flex-col justify-between"
-              >
+              <div key={idx} className="v2-card flex flex-col justify-between">
                 <div>
-                  {cap.badge && (
-                    <span className="inline-block text-[0.65rem] font-extrabold uppercase tracking-widest text-[#0055DA] bg-[#0055DA]/[0.08] px-3 py-1 rounded-full mb-4">
-                      {cap.badge}
-                    </span>
-                  )}
-                  <h3 className="text-xl font-bold text-slate-950 mb-3 tracking-tight">
-                    {cap.title}
-                  </h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">
-                    {cap.desc}
-                  </p>
+                  {cap.badge && <span className="v2-pill mb-3">{cap.badge}</span>}
+                  <h3 className="text-xl font-bold text-slate-950 mb-2 tracking-tight">{cap.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">{cap.desc}</p>
                 </div>
               </div>
             ))}
@@ -227,7 +235,7 @@ export default function ServiceDetailTemplate({
         {/* ========================================================================= */}
         {/* SECTION 5: TECH STACK BADGES */}
         {/* ========================================================================= */}
-        <section className="mb-24 relative z-10 py-10 px-8 rounded-3xl bg-white border border-slate-200/80 shadow-sm text-slate-900">
+        <section className="mb-16 relative z-10 py-10 px-8 rounded-3xl bg-white border border-slate-200/80 shadow-sm text-slate-900">
           <div className="text-center mb-6">
             <p className="text-xs uppercase tracking-widest text-[#0055DA] font-bold mb-2">Technologies &amp; Frameworks</p>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-950">Built With Modern, Production-Grade Standards</h2>
@@ -240,6 +248,60 @@ export default function ServiceDetailTemplate({
             ))}
           </div>
         </section>
+
+        {whoItsFor && (
+          <section className="mb-16 relative z-10 p-8 rounded-3xl bg-white border border-slate-200/80 shadow-sm">
+            <h2 className="text-2xl font-black text-slate-950 tracking-tight mb-3">
+              Who This Service Is Built For
+            </h2>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+              {whoItsFor.summary}
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {whoItsFor.audiences.map((aud) => (
+                <div key={aud.title} className="p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                  <h3 className="text-base font-bold text-slate-950 mb-2">{aud.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{aud.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {pricingLogic && (
+          <section className="mb-16 relative z-10 p-8 rounded-3xl bg-white border border-slate-200/80 shadow-sm">
+            <h2 className="text-2xl font-black text-slate-950 tracking-tight mb-3">
+              Pricing Logic &amp; Fixed-Scope Transparency
+            </h2>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+              {pricingLogic.summary}
+            </p>
+            <ul className="list-disc pl-5 space-y-2 text-sm text-slate-700 mb-5">
+              {pricingLogic.factors.map((factor) => (
+                <li key={factor}>{factor}</li>
+              ))}
+            </ul>
+            <p className="text-xs sm:text-sm font-semibold text-slate-800 bg-slate-50 border border-slate-200/70 rounded-xl px-4 py-3">
+              {pricingLogic.startingNote}
+            </p>
+          </section>
+        )}
+
+        {proofPoints && proofPoints.length > 0 && (
+          <section className="mb-16 relative z-10 p-8 rounded-3xl bg-white border border-slate-200/80 shadow-sm">
+            <h2 className="text-2xl font-black text-slate-950 tracking-tight mb-5">
+              Delivery Benchmarks &amp; Proof Points
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {proofPoints.map((pt) => (
+                <div key={pt.label} className="p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                  <p className="text-xs font-black uppercase tracking-wider text-[#0055DA] mb-1.5">{pt.label}</p>
+                  <p className="text-sm text-slate-700 leading-relaxed">{pt.detail}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* ========================================================================= */}
         {/* SECTION 6: FAQS */}
