@@ -1,65 +1,36 @@
 ﻿import React from "react";
-import Link from "next/link";
-import SpriteIcon from "@/components/SpriteIcon";
 
-interface NodeItem {
-  id: string;
+interface WhyItem {
+  num: string;
   title: string;
   desc: string;
-  iconId: string;
+  badgeColor: string;
 }
 
-const LEFT_NODES: NodeItem[] = [
+const WHY_ITEMS: WhyItem[] = [
   {
-    id: "speed",
-    title: "Lightning-Fast Velocity",
-    desc: "Next.js 16 & edge architecture. Sub-second load times.",
-    iconId: "bolt",
+    num: "1",
+    title: "Fast, High-Converting Websites",
+    desc: "Built for instant loading, mobile responsiveness, and strong Google SEO so more visitors become paying customers.",
+    badgeColor: "bg-[#0055DA]",
   },
   {
-    id: "security",
-    title: "Enterprise Quality",
-    desc: "Strict TypeScript, automated CI/CD & zero technical debt.",
-    iconId: "shield",
+    num: "2",
+    title: "100% Website & Brand Ownership",
+    desc: "Full ownership of your website, domain, and custom digital assets with zero agency lock-in or hidden dependencies.",
+    badgeColor: "bg-[#1E6BFF]",
   },
   {
-    id: "slack",
-    title: "Direct Engineering Access",
-    desc: "Talk directly to senior lead engineers. No middlemen.",
-    iconId: "users",
+    num: "3",
+    title: "Clear Fixed Pricing & On-Time Launch",
+    desc: "Transparent one-time project pricing with regular progress previews and reliable launch timelines—no surprise costs.",
+    badgeColor: "bg-[#0A3D91]",
   },
   {
-    id: "roi",
-    title: "High-ROI Architecture",
-    desc: "Engineered to convert visitors into paying customers.",
-    iconId: "chart",
-  },
-];
-
-const RIGHT_NODES: NodeItem[] = [
-  {
-    id: "ownership",
-    title: "100% Code & IP Ownership",
-    desc: "Full Git source code, Figma files & zero vendor lock-in.",
-    iconId: "key",
-  },
-  {
-    id: "sprints",
-    title: "Predictable 2-Week Sprints",
-    desc: "Clear milestones with working code shipped every Friday.",
-    iconId: "sync",
-  },
-  {
-    id: "pricing",
-    title: "Transparent Fixed Pricing",
-    desc: "One-time milestone contracts. Never surprise billable hours.",
-    iconId: "wallet",
-  },
-  {
-    id: "vitals",
-    title: "98+ Core Web Vitals",
-    desc: "Google PageSpeed green scores & SEO-first structure.",
-    iconId: "pulse",
+    num: "4",
+    title: "Dedicated Web Support & Direct Access",
+    desc: "Work directly with our web team from strategy to launch and ongoing growth, with fast and responsive support.",
+    badgeColor: "bg-[#3B82F6]",
   },
 ];
 
@@ -67,77 +38,51 @@ export default function WhyChooseUsSection() {
   return (
     <section
       id="why-choose-us"
-      className="relative w-full py-16 sm:py-24 bg-[#FEFEF3] border-t border-slate-200/80 overflow-hidden text-slate-900"
+      className="relative w-full border-t border-slate-200/80 bg-white overflow-hidden"
     >
-      <div className="relative z-10 max-w-[1240px] mx-auto px-5 sm:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 shadow-xs mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#0055DA]" />
-            The V2 Standard
+      <div className="grid grid-cols-1 md:grid-cols-[40%_60%] lg:grid-cols-[42%_58%]">
+        {/* Left Brand-Blue Panel */}
+        <div className="bg-[#0055DA] text-white px-6 sm:px-10 md:pl-12 lg:pl-16 md:pr-16 py-12 sm:py-16 md:py-20 flex flex-col justify-center">
+          <div className="w-full md:max-w-[380px] md:ml-auto">
+            <h2 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.06] text-white mb-4">
+              Why
+              <br />
+              Choose
+              <br />
+              Us?
+            </h2>
+            <p className="text-blue-100 text-sm sm:text-base font-medium leading-relaxed max-w-[280px]">
+              Websites built for speed, growth, and lasting business results.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
-            Why Choose V2 Labs{" "}
-            <em className="font-serif italic font-normal tracking-normal pr-0.5 text-[#0055DA]">Global</em>
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            A single, senior engineering hub built to eliminate agency drag and deliver production-grade results.
-          </p>
         </div>
 
-        {/* Unified responsive 3-column layout (single DOM pass for mobile + desktop) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center">
-          {/* Center Hub (first on mobile, center column on desktop) */}
-          <div className="order-1 lg:order-2 lg:col-span-4 flex flex-col items-center justify-center px-2">
-            <div className="w-full max-w-[260px] lg:w-[240px] lg:h-[240px] rounded-3xl lg:rounded-full bg-white border-2 lg:border-4 border-slate-900 shadow-[0_12px_40px_rgba(0,0,0,0.08)] flex flex-col items-center justify-center text-center p-6 hover:border-[#0055DA] transition-colors">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#0055DA] mb-1">
-                V2 Labs Global
-              </span>
-              <p className="text-2xl font-black text-slate-900 tracking-tight leading-tight mb-3">
-                Why Choose Us?
-              </p>
-              <Link
-                href="/contact"
-                aria-label="Talk to V2 Labs Global about your web or software project"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0055DA] hover:bg-[#0042AF] text-white text-[11px] font-bold uppercase tracking-wider shadow-sm transition-colors"
-              >
-                <span>Let&apos;s Talk</span>
-                <SpriteIcon id="arrow-right" className="w-3 h-3" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Left 4 Nodes */}
-          <div className="order-2 lg:order-1 lg:col-span-4 flex flex-col gap-4">
-            {LEFT_NODES.map((item) => (
+        {/* Right White Panel with Seam-Overlapping Numbered Circles */}
+        <div className="bg-white py-10 sm:py-12 md:py-16 px-5 sm:px-8 md:pl-0 md:pr-10 lg:pr-16 flex flex-col justify-center">
+          <div className="w-full md:max-w-[660px] flex flex-col gap-7 sm:gap-8">
+            {WHY_ITEMS.map((item) => (
               <div
-                key={item.id}
-                className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs hover:border-[#0055DA]/50 transition-colors lg:text-right"
+                key={item.num}
+                className="flex items-start sm:items-center gap-4 sm:gap-6 md:gap-7"
               >
-                <div className="flex items-center lg:justify-end gap-3 mb-1">
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#0055DA] flex items-center justify-center shrink-0 border border-blue-100 lg:order-2">
-                    <SpriteIcon id={item.iconId} className="w-4 h-4" />
-                  </div>
-                  <p className="font-bold text-slate-900 text-sm lg:order-1">{item.title}</p>
+                {/* Number Circle (inline on mobile, centered on panel seam on md+) */}
+                <div
+                  className={`w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] md:-ml-[36px] rounded-full border-[5px] border-white ${item.badgeColor} text-white flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(0,85,218,0.22)] relative z-10`}
+                >
+                  <span className="text-xl sm:text-2xl font-extrabold leading-none select-none">
+                    {item.num}
+                  </span>
                 </div>
-                <p className="text-slate-500 text-xs leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
 
-          {/* Right 4 Nodes */}
-          <div className="order-3 lg:order-3 lg:col-span-4 flex flex-col gap-4">
-            {RIGHT_NODES.map((item) => (
-              <div
-                key={item.id}
-                className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs hover:border-[#0055DA]/50 transition-colors text-left"
-              >
-                <div className="flex items-center gap-3 mb-1">
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#0055DA] flex items-center justify-center shrink-0 border border-blue-100">
-                    <SpriteIcon id={item.iconId} className="w-4 h-4" />
-                  </div>
-                  <p className="font-bold text-slate-900 text-sm">{item.title}</p>
+                {/* Content */}
+                <div className="min-w-0">
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-950 tracking-tight leading-snug mb-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
-                <p className="text-slate-500 text-xs leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>

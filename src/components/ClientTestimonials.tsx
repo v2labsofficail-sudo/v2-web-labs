@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 interface TestimonialItem {
   id: string;
@@ -8,6 +9,7 @@ interface TestimonialItem {
   service: string;
   rating: number;
   quote: string;
+  avatar?: string;
 }
 
 const CLIENT_REVIEWS: TestimonialItem[] = [
@@ -55,12 +57,12 @@ const CLIENT_REVIEWS: TestimonialItem[] = [
 
 function RatingStars({ rating }: { rating: number }) {
   return (
-    <div className="inline-flex items-center gap-0.5 text-sm leading-none" aria-label={`${rating} out of 5 stars`}>
+    <div className="inline-flex items-center gap-0.5 text-xs leading-none" aria-label={`${rating} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, idx) => (
         <span
           key={idx}
           aria-hidden="true"
-          className={idx < rating ? "text-[#F59E0B]" : "text-slate-200"}
+          className={idx < rating ? "text-[#FBBF24]" : "text-white/25"}
         >
           &#9733;
         </span>
@@ -73,11 +75,11 @@ export default function ClientTestimonials() {
   return (
     <section
       id="client-reviews"
-      className="py-16 sm:py-22 bg-[#FEFEF3] border-t border-slate-200/70 relative overflow-hidden select-none"
+      className="py-14 sm:py-16 bg-[#FEFEF3] border-t border-slate-200/70 relative overflow-hidden"
     >
       <div className="max-w-[1260px] mx-auto px-5 sm:px-8">
         {/* Centered Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0055DA] mb-3">
             Testimonials
           </p>
@@ -90,68 +92,70 @@ export default function ClientTestimonials() {
         </div>
       </div>
 
-      {/* Client Reviews Row (Single DOM pass — no cloned slides) */}
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch py-4">
-          {CLIENT_REVIEWS.map((review) => (
-            <article
-              key={review.id}
-              className="w-full flex flex-col justify-between"
-              style={{
-                filter: "drop-shadow(0 12px 28px rgba(15, 23, 42, 0.06))",
-              }}
+      {/* Moving Horizontal Marquee of Overlapping-Avatar Blue Testimonial Cards */}
+      <div className="relative w-full overflow-hidden pt-11 pb-4">
+        {/* Soft Side Fades */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-20 bg-gradient-to-r from-[#FEFEF3] to-transparent z-10"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-[#FEFEF3] to-transparent z-10"
+        />
+
+        <div className="flex w-max animate-client-reviews-marquee">
+          {[0, 1].map((trackIdx) => (
+            <div
+              key={trackIdx}
+              aria-hidden={trackIdx === 1}
+              className="flex shrink-0 items-stretch gap-8 pr-8"
             >
-              {/* Upper Card Body */}
-              <div className="flex-1 bg-white rounded-t-[24px] rounded-bl-[22px] p-6 pb-6 flex flex-col justify-between">
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <span
-                    aria-hidden="true"
-                    className="text-4xl leading-none font-serif font-bold text-slate-300 select-none"
-                  >
-                    &ldquo;
-                  </span>
-                  <div className="flex items-center gap-2">
+              {CLIENT_REVIEWS.map((review) => (
+                <article
+                  key={`${trackIdx}-${review.id}`}
+                  className="group relative w-[280px] sm:w-[315px] lg:w-[335px] shrink-0 bg-[#0055DA] text-white pt-14 pb-6 px-5 sm:px-6 flex flex-col justify-between shadow-[0_14px_30px_rgba(0,85,218,0.16)] transition-transform duration-300 hover:-translate-y-1"
+                >
+                  {/* Overlapping Top-Left White Circular Avatar */}
+                  <div className="absolute -top-9 -left-4 w-20 h-20 rounded-full border-[5px] border-[#FEFEF3] bg-white overflow-hidden flex items-center justify-center shadow-[0_6px_16px_rgba(15,23,42,0.10)]">
+                    {review.avatar ? (
+                      <Image
+                        src={review.avatar}
+                        alt={`${review.name} — ${review.brand}`}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <span className="text-lg font-black tracking-wider text-[#0055DA] select-none">
+                        {review.initials}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Top-Right Rating Pill */}
+                  <div className="absolute top-4 right-5 flex items-center gap-1.5">
                     <RatingStars rating={review.rating} />
-                    <span className="text-[11px] font-bold text-slate-500 tabular-nums">
+                    <span className="text-[11px] font-bold text-blue-100 tabular-nums">
                       {review.rating}/5
                     </span>
                   </div>
-                </div>
 
-                <p className="text-[0.9rem] text-slate-800 leading-[1.65] font-medium whitespace-normal">
-                  &ldquo;{review.quote}&rdquo;
-                </p>
-              </div>
-
-              {/* Stepped Bottom Row: Cutout Author Info on Left + White Tail on Right */}
-              <div className="flex items-stretch min-h-[76px]">
-                <div className="shrink-0 max-w-[78%] pt-3 pr-4 pb-1 flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-full bg-[#0055DA] text-white font-bold text-xs tracking-wider flex items-center justify-center shrink-0 shadow-xs">
-                    {review.initials}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-extrabold text-slate-950 leading-tight truncate">
+                  {/* Client Header & Quote */}
+                  <div>
+                    <h3 className="text-[0.95rem] font-extrabold uppercase tracking-[0.11em] text-white leading-snug">
                       {review.name}
-                    </p>
-                    <p className="text-xs font-semibold text-slate-500 leading-tight truncate mt-0.5">
+                    </h3>
+                    <p className="text-[11px] font-semibold text-blue-100/90 mt-0.5 mb-3">
                       {review.brand} &bull; {review.service}
                     </p>
+                    <p className="text-[0.84rem] text-white/95 leading-[1.6] font-normal">
+                      &ldquo;{review.quote}&rdquo;
+                    </p>
                   </div>
-                </div>
-
-                {/* Seamless White Right Tail with Concave Inner Corner */}
-                <div className="flex-1 min-w-[44px] bg-white rounded-bl-[22px] rounded-br-[24px] relative">
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0 -left-[20px] w-[20px] h-[20px] pointer-events-none"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 0% 100%, transparent 20px, #ffffff 20.5px)",
-                    }}
-                  />
-                </div>
-              </div>
-            </article>
+                </article>
+              ))}
+            </div>
           ))}
         </div>
       </div>

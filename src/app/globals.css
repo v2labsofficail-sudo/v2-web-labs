@@ -137,6 +137,24 @@
   }
 }
 
+@keyframes client-reviews-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-client-reviews-marquee {
+  animation: client-reviews-marquee 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-client-reviews-marquee:hover {
+  animation-play-state: paused;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
