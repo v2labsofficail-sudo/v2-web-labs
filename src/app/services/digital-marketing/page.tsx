@@ -69,6 +69,12 @@ export default function DigitalMarketingPage() {
               View all services
             </Link>
             <Link
+              href="/digital-marketing-agency-mira-bhayandar"
+              className="inline-flex items-center rounded-full border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-[#111111] hover:text-[#111111]"
+            >
+              Mira Road &amp; Bhayandar Agency
+            </Link>
+            <Link
               href="/blog/category/digital-marketing"
               className="inline-flex items-center rounded-full border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:border-[#111111] hover:text-[#111111]"
             >

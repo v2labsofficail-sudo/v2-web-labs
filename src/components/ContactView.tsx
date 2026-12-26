@@ -4,6 +4,7 @@ import Image from "next/image";
 import ProjectInquiryForm from "@/components/ProjectInquiryForm";
 import SpriteIcon from "@/components/SpriteIcon";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { FaqAccordionList } from "@/components/FaqSection";
 import { trackEvent } from "@/lib/analytics";
 import type { PlanPreset } from "@/lib/plan-presets";
 
@@ -147,41 +148,36 @@ export default function ContactView({ initialPlan }: { initialPlan: PlanPreset |
           </ol>
         </div>
 
-        <div className="v2-card">
+        <div>
           <h2 className="text-2xl font-black text-slate-950 mb-5">Common Pre-Sales Questions</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            {[
+          <FaqAccordionList
+            items={[
               {
-                q: "How quickly will I hear back after submitting the form?",
-                a: "We respond to every project inquiry within 24 hours on working days (Mon–Sat, 9 AM–6 PM IST), or faster via WhatsApp on +91 70218 27910.",
+                question: "How quickly will I hear back after submitting the form?",
+                answer: "We respond to every project inquiry within 24 hours on working days (Mon–Sat, 9 AM–6 PM IST), or faster via WhatsApp on +91 70218 27910.",
               },
               {
-                q: "Do you work on fixed project fees or monthly retainers?",
-                a: "We work primarily on fixed one-time project fees agreed in writing before work starts, so you are never locked into mandatory software subscriptions.",
+                question: "Do you work on fixed project fees or monthly retainers?",
+                answer: "We work primarily on fixed one-time project fees agreed in writing before work starts, so you are never locked into mandatory software subscriptions.",
               },
               {
-                q: "Can we sign an NDA before sharing business workflows?",
-                a: "Yes. Contracts and mutual Non-Disclosure Agreements (NDAs) are available on request before our technical scoping call.",
+                question: "Can we sign an NDA before sharing business workflows?",
+                answer: "Yes. Contracts and mutual Non-Disclosure Agreements (NDAs) are available on request before our technical scoping call.",
               },
               {
-                q: "Do you work with clients outside Mumbai and India?",
-                a: "Yes. While headquartered in Mira Bhayandar, Mumbai, we serve clients across India and international time zones in English via email, WhatsApp, and Google Meet.",
+                question: "Do you work with clients outside Mumbai and India?",
+                answer: "Yes. While headquartered in Mira Bhayandar, Mumbai, we serve clients across India and international time zones in English via email, WhatsApp, and Google Meet.",
               },
               {
-                q: "Who owns the source code and design files?",
-                a: "You receive 100% ownership of the source code, database schemas, and design assets upon final milestone payment.",
+                question: "Who owns the source code and design files?",
+                answer: "You receive 100% ownership of the source code, database schemas, and design assets upon final milestone payment.",
               },
               {
-                q: "What payment methods do you accept?",
-                a: "Indian clients can pay via UPI or bank transfer (NEFT/RTGS/IMPS); international clients can pay via bank wire or Wise/Stripe depending on invoice currency.",
+                question: "What payment methods do you accept?",
+                answer: "Indian clients can pay via UPI or bank transfer (NEFT/RTGS/IMPS); international clients can pay via bank wire or Wise/Stripe depending on invoice currency.",
               },
-            ].map((faq) => (
-              <div key={faq.q} className="v2-card-sm">
-                <h3 className="font-bold text-slate-950 mb-1.5">{faq.q}</h3>
-                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
-          </div>
+            ]}
+          />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

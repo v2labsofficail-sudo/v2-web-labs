@@ -58,7 +58,7 @@ const PROCESS_STEPS = [
 const INDUSTRIES = [
   { name: "Food & Restaurants", image: "/industry_food.png", alt: "Custom food ordering and restaurant management software interface" },
   { name: "Manufacturing", image: "/industry_manufacturing.png", alt: "Manufacturing ERP inventory and production automation system" },
-  { name: "Real Estate", image: "/industry_real_estate.png", alt: "Real estate property portal and lead CRM web platform" },
+  { name: "Real Estate", image: "/industry_real_estate.jpg", alt: "Real estate property portal and lead CRM web platform" },
   { name: "Entertainment", image: "/industry_entertainment.png", alt: "Media streaming and entertainment web platform showcase" },
   {
     name: "Education",
@@ -294,7 +294,7 @@ export default function HomeView({ faqs }: { faqs: { question: string; answer: s
       </section>
 
       {/* VISUAL SHOWCASE: DIGITAL DOMINANCE */}
-      <section className="py-10 md:py-14 bg-[#FEFEF3] text-slate-900 overflow-hidden border-t border-slate-200/60">
+      <section className="hidden md:block py-10 md:py-14 bg-[#FEFEF3] text-slate-900 overflow-hidden border-t border-slate-200/60">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-8 md:mb-10">
             <p className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tighter uppercase font-Outfit text-slate-950">

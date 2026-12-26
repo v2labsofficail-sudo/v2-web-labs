@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BlogCard, { type BlogCardPost } from "@/components/BlogCard";
 import SpriteIcon from "@/components/SpriteIcon";
+import { FaqAccordionList } from "@/components/FaqSection";
 import type { BlogPost } from "@/lib/blog-data";
 
 const categoryCtaConfig = {
@@ -122,14 +123,7 @@ export default function BlogPostView({
           {post.faqs && post.faqs.length > 0 && (
             <section className="mt-14 border-t border-slate-200/70 pt-10">
               <h2 className="text-2xl font-black text-slate-950 tracking-tight mb-6">Frequently Asked Questions</h2>
-              <div className="space-y-4">
-                {post.faqs.map((faq, idx) => (
-                  <div key={idx} className="v2-card-sm bg-white">
-                    <h3 className="text-base font-extrabold text-slate-950 mb-1.5">Q: {faq.question}</h3>
-                    <p className="text-sm font-medium text-slate-600 leading-relaxed">{faq.answer}</p>
-                  </div>
-                ))}
-              </div>
+              <FaqAccordionList items={post.faqs} />
             </section>
           )}
 

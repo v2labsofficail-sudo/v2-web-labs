@@ -102,6 +102,7 @@ export const publicRoutes = [
   "/services/digital-marketing",
   "/locations/bhayandar",
   "/locations/mira-bhayandar",
+  "/digital-marketing-agency-mira-bhayandar",
 ] as const;
 
 export function absoluteUrl(path = "/") {

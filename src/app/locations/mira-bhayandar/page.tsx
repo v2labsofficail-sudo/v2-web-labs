@@ -36,8 +36,8 @@ export default function MiraBhayandarPage() {
     {
       title: "SEO, GEO & Digital Marketing",
       desc: "Full-funnel organic search optimization, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), and high-ROI Google & Meta Ads management.",
-      link: "/services/digital-marketing",
-      anchorText: "Digital Marketing"
+      link: "/digital-marketing-agency-mira-bhayandar",
+      anchorText: "Mira Road & Bhayandar Digital Marketing"
     },
     {
       title: "Branding, UI/UX & Motion Creatives",
@@ -97,7 +97,7 @@ export default function MiraBhayandarPage() {
                 Enterprise Engineering for Mira Bhayandar Businesses
               </h2>
               <p className="text-[#111111] text-sm sm:text-base leading-relaxed mb-6 font-medium">
-                V2 Labs Global provides end-to-end digital engineering across **Mira Bhayandar**, including key commercial and residential corridors: **Mira Road, Bhayandar, Kashimira, Golden Nest, Indralok, Navghar**, and nearby industrial hubs. We eliminate operational bottlenecks by writing clean Next.js/React code, creating relational database schemas, and deploying secure systems on cloud edge CDNs.
+                V2 Labs Global provides end-to-end digital engineering across <strong>Mira Bhayandar</strong>, including key commercial and residential corridors: <strong>Mira Road, Bhayandar, Kashimira, Golden Nest, Indralok, Navghar</strong>, and nearby industrial hubs. We eliminate operational bottlenecks by writing clean Next.js/React code, creating relational database schemas, and deploying secure systems on cloud edge CDNs.
               </p>
               <p className="text-[#111111] text-sm sm:text-base leading-relaxed font-medium mb-6">
                 From retail enterprises and healthcare clinics to industrial manufacturers and modern online startups, we engineer solutions designed around genuine user intent, fast Core Web Vitals, and measurable business growth.

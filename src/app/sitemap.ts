@@ -26,6 +26,9 @@ const priorityRoutes = new Set<string>([
   "/services/digital-marketing",
   "/services/saas-product",
   "/services/video-motion",
+  "/digital-marketing-agency-mira-bhayandar",
+  "/locations/mira-bhayandar",
+  "/locations/bhayandar",
 ]);
 
 export default function sitemap(): MetadataRoute.Sitemap {

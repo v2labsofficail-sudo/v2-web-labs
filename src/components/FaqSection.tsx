@@ -11,6 +11,68 @@ type FaqSectionProps = {
   items: FaqItem[];
 };
 
+type FaqAccordionListProps = {
+  items: FaqItem[];
+  className?: string;
+};
+
+/**
+ * Renders a direct, card-free FAQ list with an accessible open/close + / - toggle.
+ */
+export function FaqAccordionList({ items, className = "" }: FaqAccordionListProps) {
+  const [openIndex, setOpenIndex] = React.useState<number | null>(0);
+
+  return (
+    <div className={`w-full divide-y divide-slate-200/80 border-y border-slate-200/80 ${className}`.trim()}>
+      {items.map((item, idx) => {
+        const isOpen = openIndex === idx;
+        return (
+          <div key={item.question} className="py-1">
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              onClick={() => setOpenIndex(isOpen ? null : idx)}
+              className="group w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none"
+            >
+              <h3
+                className={`font-bold text-base sm:text-lg leading-snug transition-colors duration-200 ${
+                  isOpen ? "text-[#0055DA]" : "text-slate-950 group-hover:text-[#0055DA]"
+                }`}
+              >
+                {item.question}
+              </h3>
+              <span
+                aria-hidden="true"
+                className={`relative flex h-7 w-7 shrink-0 items-center justify-center transition-colors duration-200 ${
+                  isOpen ? "text-[#0055DA]" : "text-slate-700 group-hover:text-[#0055DA]"
+                }`}
+              >
+                <span className="h-[2px] w-3.5 rounded-full bg-current" />
+                <span
+                  className={`absolute h-3.5 w-[2px] rounded-full bg-current transition-all duration-200 ${
+                    isOpen ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"
+                  }`}
+                />
+              </span>
+            </button>
+            <div
+              className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className="pb-5 pr-8 text-sm sm:text-[0.95rem] text-slate-600 leading-relaxed font-medium">
+                  {item.answer}
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function FaqSection({ items }: FaqSectionProps) {
   return (
     <section className="mb-24 relative z-10 max-w-[1100px] mx-auto">
@@ -26,31 +88,7 @@ export default function FaqSection({ items }: FaqSectionProps) {
         </p>
       </div>
 
-      <div className="space-y-3.5 max-w-[850px]">
-        {items.map((item, idx) => (
-          <details
-            key={idx}
-            open={idx === 0}
-            className="group border border-slate-200/90 hover:border-slate-300 open:border-[#0055DA] rounded-2xl bg-white transition-colors duration-200 overflow-hidden shadow-[0_2px_8px_rgba(15,23,42,0.02)] open:shadow-[0_10px_28px_rgba(0,85,218,0.07)]"
-          >
-            <summary className="list-none [&::-webkit-details-marker]:hidden w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
-              <span className="font-bold text-sm sm:text-base text-slate-950 group-open:text-[#0055DA] transition-colors">
-                {item.question}
-              </span>
-              <span
-                aria-hidden="true"
-                className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-slate-100 text-slate-700 group-open:bg-[#0055DA] group-open:text-white font-bold text-sm transition-colors"
-              >
-                <span className="group-open:hidden">+</span>
-                <span className="hidden group-open:inline">&minus;</span>
-              </span>
-            </summary>
-            <div className="border-t border-slate-100 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-              {item.answer}
-            </div>
-          </details>
-        ))}
-      </div>
+      <FaqAccordionList items={items} className="max-w-[850px]" />
     </section>
   );
 }

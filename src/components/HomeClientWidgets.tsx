@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import SpriteIcon from "@/components/SpriteIcon";
+import { FaqAccordionList } from "@/components/FaqSection";
 
 export function MouseTrackingAnimation() {
   const containerRef = React.useRef<HTMLDivElement>(null);
@@ -468,31 +469,5 @@ export function DigitalDominanceShowcase() {
 }
 
 export function HomeFaqAccordion({ items }: { items: { question: string; answer: string }[] }) {
-  return (
-    <div className="w-full flex flex-col gap-3.5">
-      {items.map((faq, idx) => (
-        <details
-          key={faq.question}
-          open={idx === 0}
-          className="group rounded-2xl border border-slate-200/90 hover:border-slate-300 open:border-[#0055DA] bg-white transition-colors duration-200 overflow-hidden shadow-[0_2px_8px_rgba(15,23,42,0.02)] open:shadow-[0_10px_28px_rgba(0,85,218,0.07)]"
-        >
-          <summary className="list-none [&::-webkit-details-marker]:hidden w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer select-none">
-            <h3 className="font-bold text-sm sm:text-base leading-snug text-slate-950 group-open:text-[#0055DA] transition-colors duration-200">
-              {faq.question}
-            </h3>
-            <span
-              aria-hidden="true"
-              className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 text-slate-700 group-open:bg-[#0055DA] group-open:text-white font-bold text-sm transition-colors duration-200"
-            >
-              <span className="group-open:hidden">+</span>
-              <span className="hidden group-open:inline">&minus;</span>
-            </span>
-          </summary>
-          <p className="text-xs sm:text-sm leading-relaxed text-slate-600 font-medium px-5 sm:px-6 pb-5 pt-3 border-t border-slate-100">
-            {faq.answer}
-          </p>
-        </details>
-      ))}
-    </div>
-  );
+  return <FaqAccordionList items={items} />;
 }

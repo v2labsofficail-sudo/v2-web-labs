@@ -52,6 +52,7 @@ export default function Footer() {
               <li><Link href="/services/ai-automation">AI Automations &amp; Agents</Link></li>
               <li><Link href="/services/erp-development">Custom ERP &amp; CRM</Link></li>
               <li><Link href="/services/seo-services">SEO &amp; Organic Growth</Link></li>
+              <li><Link href="/digital-marketing-agency-mira-bhayandar">Mira Road &amp; Bhayandar SEO</Link></li>
             </ul>
           </div>
 

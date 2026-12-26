@@ -6,6 +6,7 @@ import AlternatingText from "@/components/AlternatingText";
 import PricingTiersGrid from "@/components/PricingTiersGrid";
 import SpriteIcon from "@/components/SpriteIcon";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { FaqAccordionList } from "@/components/FaqSection";
 import { trackEvent } from "@/lib/analytics";
 import { pricingCategories } from "@/lib/site-data";
 import {
@@ -478,43 +479,38 @@ export default function PlansClient({ activeTab }: { activeTab: string }) {
           </div>
         </div>
 
-        <div className="v2-card">
+        <div>
           <h2 className="text-xl font-black text-slate-950 mb-4">
             {currentMeta.tag} Pricing &amp; Scope FAQs
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            {[
+          <FaqAccordionList
+            items={[
               {
-                q: "Are there any recurring monthly fees payable to V2 Labs Global?",
-                a: "No. All plans listed here are fixed one-time project fees. Optional post-launch maintenance retainers are strictly opt-in.",
+                question: "Are there any recurring monthly fees payable to V2 Labs Global?",
+                answer: "No. All plans listed here are fixed one-time project fees. Optional post-launch maintenance retainers are strictly opt-in.",
               },
               {
-                q: "What tech stack is used across your packages?",
-                a: "Depending on the plan, we build with Next.js, React, TypeScript, Tailwind CSS, Shopify 2.0 Liquid, WordPress/WooCommerce, and PostgreSQL.",
+                question: "What tech stack is used across your packages?",
+                answer: "Depending on the plan, we build with Next.js, React, TypeScript, Tailwind CSS, Shopify 2.0 Liquid, WordPress/WooCommerce, and PostgreSQL.",
               },
               {
-                q: "Can we upgrade from Starter to Growth or Enterprise later?",
-                a: "Yes. Because you own the codebase and store configuration, you can expand pages, SKU limits, or ERP/CRM integrations anytime.",
+                question: "Can we upgrade from Starter to Growth or Enterprise later?",
+                answer: "Yes. Because you own the codebase and store configuration, you can expand pages, SKU limits, or ERP/CRM integrations anytime.",
               },
               {
-                q: "Are GST and payment gateway integrations included?",
-                a: "Yes. E-Commerce and ERP tiers support Razorpay, Cashfree, UPI, Shiprocket logistics, and automated GST tax invoicing.",
+                question: "Are GST and payment gateway integrations included?",
+                answer: "Yes. E-Commerce and ERP tiers support Razorpay, Cashfree, UPI, Shiprocket logistics, and automated GST tax invoicing.",
               },
               {
-                q: "How do we start once we pick a plan?",
-                a: "Select your plan button to open our scoped inquiry form or message us on WhatsApp (+91 70218 27910) for a fixed milestone timeline.",
+                question: "How do we start once we pick a plan?",
+                answer: "Select your plan button to open our scoped inquiry form or message us on WhatsApp (+91 70218 27910) for a fixed milestone timeline.",
               },
               {
-                q: "Do you work with international clients outside India?",
-                a: "Yes. We quote international projects in USD, EUR, GBP, or AED with fixed milestone scopes, NDAs on request, and full source-code handover.",
+                question: "Do you work with international clients outside India?",
+                answer: "Yes. We quote international projects in USD, EUR, GBP, or AED with fixed milestone scopes, NDAs on request, and full source-code handover.",
               },
-            ].map((faq) => (
-              <div key={faq.q} className="v2-card-sm">
-                <h3 className="font-bold text-slate-950 mb-1">{faq.q}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
-          </div>
+            ]}
+          />
         </div>
 
         <div className="v2-card">

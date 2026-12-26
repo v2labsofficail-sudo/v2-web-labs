@@ -4,6 +4,7 @@ import Link from "next/link";
 import RelatedServiceLinks from "@/components/RelatedServiceLinks";
 import AlternatingText from "@/components/AlternatingText";
 import SpriteIcon from "@/components/SpriteIcon";
+import { FaqAccordionList } from "@/components/FaqSection";
 import type { CaseStudy } from "@/lib/project-data";
 
 export default function CaseStudyView({ project }: { project: CaseStudy }) {
@@ -145,33 +146,28 @@ export default function CaseStudyView({ project }: { project: CaseStudy }) {
           </div>
         </section>
 
-        <section className="mb-14 v2-card">
+        <section className="mb-14">
           <h2 className="text-xl font-black text-slate-950 mb-4">Project Implementation FAQs</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            {[
+          <FaqAccordionList
+            items={[
               {
-                q: `How long does a build like ${project.title} typically take?`,
-                a: "Focused MVP architectures launch in 4 to 8 weeks across structured two-week sprints, while full multi-integration platforms roll out in 8 to 14 weeks.",
+                question: `How long does a build like ${project.title} typically take?`,
+                answer: "Focused MVP architectures launch in 4 to 8 weeks across structured two-week sprints, while full multi-integration platforms roll out in 8 to 14 weeks.",
               },
               {
-                q: "Can you adapt this architecture to our existing workflows and APIs?",
-                a: "Yes. Every database schema, role permission, and webhook bridge (Google, Microsoft, Razorpay, Stripe, WhatsApp, or ERP) is customized to your operational rules.",
+                question: "Can you adapt this architecture to our existing workflows and APIs?",
+                answer: "Yes. Every database schema, role permission, and webhook bridge (Google, Microsoft, Razorpay, Stripe, WhatsApp, or ERP) is customized to your operational rules.",
               },
               {
-                q: "Do we own the source code and cloud environment?",
-                a: "Yes. All source code, Figma UI files, and deployment scripts belong 100% to your company with zero lock-in.",
+                question: "Do we own the source code and cloud environment?",
+                answer: "Yes. All source code, Figma UI files, and deployment scripts belong 100% to your company with zero lock-in.",
               },
               {
-                q: "How is pricing structured for similar custom software projects?",
-                a: "We quote fixed one-time milestone fees after a technical discovery session so your budget is predictable from day one.",
+                question: "How is pricing structured for similar custom software projects?",
+                answer: "We quote fixed one-time milestone fees after a technical discovery session so your budget is predictable from day one.",
               },
-            ].map((faq) => (
-              <div key={faq.q} className="v2-card-sm">
-                <h3 className="font-bold text-slate-950 mb-1">{faq.q}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
-          </div>
+            ]}
+          />
         </section>
 
         <section className="mb-14 v2-card text-center py-10">
